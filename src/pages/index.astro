@@ -2,134 +2,279 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 
-// 把 src/content/styles/ 下的 markdown 全部读出来，按 order 排序。
-// 注意：这里没有任何"手写列表"——加一个 .md 文件，首页就自动多一张卡。
 const styles = (await getCollection('styles')).sort(
   (a, b) => a.data.order - b.data.order
 );
+
+// 统计数字全部从内容里算出来，不手写——加一个风格，数字自己变。
+const totalColors = styles.reduce((n, s) => n + s.data.palette.length, 0);
 ---
 
 <Base title="美学风格分享站 · 风格库">
   <section class="hero">
-    <p class="kicker">Aesthetic Index · {styles.length} Styles</p>
-    <h1>把「美」拆成<br />可以抄的参数</h1>
-    <p class="lede">
-      每种风格都有它的年代、色板、字体和版式习惯。这里把它们拆开摆好，
-      你看中哪个，照着搬就行。
-    </p>
+    <div class="hero__lead">
+      <p class="kicker">Index · Vol. 01</p>
+      <h1>把「美」拆成<br />可以抄的参数</h1>
+    </div>
+
+    <div class="hero__side">
+      <p class="hero__note">
+        每种风格都有它的年代、色板、字体和版式习惯。这里把它们拆开摆好，
+        你看中哪个，照着搬——不用再从“感觉”开始。
+      </p>
+      <dl class="stats">
+        <div>
+          <dt>收录风格</dt>
+          <dd>{String(styles.length).padStart(2, '0')}</dd>
+        </div>
+        <div>
+          <dt>色值</dt>
+          <dd>{String(totalColors).padStart(2, '0')}</dd>
+        </div>
+      </dl>
+    </div>
   </section>
 
-  <ul class="grid">
-    {
-      styles.map((style) => (
-        <li>
-          <a class="card" href={`/styles/${style.id}/`}>
-            <div class="swatches">
-              {style.data.palette.slice(0, 5).map((color) => (
-                <span style={`background:${color.hex}`} title={color.name} />
-              ))}
-            </div>
-            <h2>{style.data.name}</h2>
-            <p class="en">{style.data.nameEn}</p>
-            <p class="tag">{style.data.tagline}</p>
-            <p class="era">
-              {style.data.era} · {style.data.origin}
-            </p>
-          </a>
-        </li>
-      ))
-    }
-  </ul>
+  <section class="index">
+    <div class="index__head">
+      <span>No.</span>
+      <span>风格</span>
+      <span>年代</span>
+      <span>色板</span>
+      <span></span>
+    </div>
+
+    <ul class="rows">
+      {
+        styles.map((style, i) => (
+          <li>
+            <a class="row" href={`/styles/${style.id}/`}>
+              <span class="row__no">{String(i + 1).padStart(2, '0')}</span>
+
+              <span class="row__name">
+                <span class="row__zh">{style.data.name}</span>
+                <span class="row__en">{style.data.nameEn}</span>
+                <span class="row__tag">{style.data.tagline}</span>
+              </span>
+
+              <span class="row__era">{style.data.era}</span>
+
+              <span class="row__palette">
+                {style.data.palette.slice(0, 5).map((color) => (
+                  <i style={`background:${color.hex}`} title={color.name} />
+                ))}
+              </span>
+
+              <span class="row__go" aria-hidden="true">
+                →
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
 </Base>
 
 <style>
+  /* ---------- 首屏：不对称两栏，标题压左，说明压右下 ---------- */
   .hero {
-    padding: 64px 0 48px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: var(--space-6);
+    align-items: end;
+    padding: var(--space-6) 0 var(--space-5);
+  }
+
+  .hero__lead .kicker {
+    margin-bottom: var(--space-3);
   }
 
   h1 {
     margin: 0;
-    font-size: clamp(34px, 5.2vw, 54px);
-    line-height: 1.18;
+    font-family: var(--serif);
+    font-size: var(--text-display);
     font-weight: 600;
-    letter-spacing: -0.01em;
+    line-height: var(--leading-tight);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
   }
 
-  .lede {
-    margin: 24px 0 0;
-    max-width: 46ch;
-    font-size: 16px;
-    line-height: 1.85;
-    color: #3b3b3b;
+  .hero__note {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.9;
+    color: #3d3a32;
   }
 
-  .grid {
+  .stats {
+    display: flex;
+    gap: var(--space-4);
+    margin: var(--space-4) 0 0;
+    padding-top: var(--space-2);
+    border-top: var(--line);
+  }
+
+  .stats div {
+    display: flex;
+    flex-direction: column-reverse; /* 数字在上，标签在下 */
+    gap: 2px;
+  }
+
+  .stats dt {
+    font-family: var(--mono);
+    font-size: var(--text-meta);
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  .stats dd {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 30px;
+    line-height: 1.1;
+  }
+
+  /* ---------- 目录：像一本图录的索引页 ---------- */
+  .index__head,
+  .row {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 20px;
+    grid-template-columns: 56px minmax(0, 1fr) 150px 132px 24px;
+    gap: var(--space-3);
+    align-items: center;
+  }
+
+  .index__head {
+    padding-bottom: var(--space-1);
+    border-bottom: 1px solid var(--ink);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .rows {
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .card {
-    display: block;
-    height: 100%;
-    padding: 22px;
-    border: 1px solid var(--line);
-    background: #fff;
-    text-decoration: none;
-    transition:
-      border-color 0.18s ease,
-      transform 0.18s ease;
+  .rows li + li .row {
+    border-top: var(--line);
   }
 
-  .card:hover {
-    border-color: var(--ink);
-    transform: translateY(-2px);
+  .row {
+    padding: var(--space-3) 0;
+    transition: background-color var(--fast) var(--ease);
   }
 
-  .swatches {
-    display: flex;
-    height: 44px;
-    margin-bottom: 18px;
-    border: 1px solid var(--line);
+  .row:hover {
+    background: #f3f1ea;
   }
 
-  .swatches span {
-    flex: 1;
-  }
-
-  h2 {
-    margin: 0;
-    font-size: 22px;
-    font-weight: 600;
-    letter-spacing: 0.01em;
-  }
-
-  .en {
-    margin: 4px 0 0;
+  .row__no {
     font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.08em;
+    font-size: var(--text-meta);
+    letter-spacing: 0.12em;
+    color: var(--accent);
+  }
+
+  .row__name {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .row__zh {
+    justify-self: start;
+    font-family: var(--serif);
+    font-size: var(--text-title);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    /* 下划线用渐变画，hover 时从左展开 */
+    background-image: linear-gradient(var(--accent), var(--accent));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0 1px;
+    transition: background-size var(--slow) var(--ease);
+  }
+
+  .row:hover .row__zh {
+    background-size: 100% 1px;
+  }
+
+  .row__en {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--muted);
   }
 
-  .tag {
-    margin: 14px 0 0;
-    font-size: 14px;
-    line-height: 1.7;
-    color: #3b3b3b;
+  .row__tag {
+    font-family: var(--sans);
+    font-size: 13px;
+    color: #555248;
   }
 
-  .era {
-    margin: 18px 0 0;
-    padding-top: 14px;
-    border-top: 1px solid var(--line);
+  .row__era {
     font-family: var(--mono);
-    font-size: 11px;
+    font-size: var(--text-meta);
     letter-spacing: 0.04em;
     color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .row__palette {
+    display: flex;
+    gap: 3px;
+  }
+
+  .row__palette i {
+    width: 20px;
+    height: 20px;
+    display: block;
+    border: 1px solid rgb(0 0 0 / 0.08);
+  }
+
+  .row__go {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--muted);
+    transition:
+      transform var(--fast) var(--ease),
+      color var(--fast) var(--ease);
+  }
+
+  .row:hover .row__go {
+    transform: translateX(5px);
+    color: var(--accent);
+  }
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width: 900px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+      padding: var(--space-5) 0 var(--space-4);
+    }
+  }
+
+  @media (max-width: 720px) {
+    .index__head,
+    .row {
+      grid-template-columns: 40px minmax(0, 1fr) 20px;
+    }
+
+    .index__head span:nth-child(3),
+    .index__head span:nth-child(4),
+    .row__era,
+    .row__palette {
+      display: none;
+    }
   }
 </style>

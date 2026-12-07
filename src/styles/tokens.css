@@ -1,0 +1,52 @@
+/* ============================================================
+   设计变量（design tokens）
+   全站只认这里的值。想换整体气质，改这个文件就够——
+   页面里不许出现硬编码的颜色、字号、间距。
+   ============================================================ */
+
+:root {
+  /* ---------- 颜色：一共只有 4 个 ---------- */
+  --paper: #faf9f6; /* 纸：页面底色，暖白不是纯白 */
+  --ink: #16150f; /* 墨：正文，近黑不是 #000 */
+  --muted: #6e6a5e; /* 灰：次要信息、标注 */
+  --accent: #b4401f; /* 朱：只给编号、hover、下划线 */
+
+  /* ---------- 字体：3 个角色 ---------- */
+  --serif: ui-serif, "Source Han Serif SC", "Noto Serif SC", "Songti SC",
+    SimSun, Georgia, "Times New Roman", serif;
+  --sans: ui-sans-serif, "Source Han Sans SC", "Noto Sans SC", "PingFang SC",
+    "Microsoft YaHei", system-ui, sans-serif;
+  --mono: ui-monospace, "JetBrains Mono", Consolas, "Courier New", monospace;
+
+  /* ---------- 字阶：4 级，比例约 1.4 ---------- */
+  --text-display: clamp(44px, 7vw, 76px); /* 首页主标题 */
+  --text-title: clamp(24px, 3vw, 34px); /* 区块/详情标题 */
+  --text-body: 16px;
+  --text-meta: 11px; /* 等宽标签 */
+
+  /* ---------- 行高 ---------- */
+  --leading-tight: 1.05;
+  --leading-body: 1.85;
+
+  /* ---------- 间距：8 的倍数，全站只用这 6 个 ---------- */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 40px;
+  --space-5: 64px;
+  --space-6: 96px;
+
+  /* ---------- 线 / 圆角 / 阴影 ---------- */
+  --line: 1px solid #e3dfd2;
+  --radius: 0; /* 编辑物不圆角 */
+  --shadow: none; /* 层级靠线，不靠阴影 */
+
+  /* ---------- 动效：只有两档 ---------- */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --fast: 180ms;
+  --slow: 320ms;
+
+  /* ---------- 版心 ---------- */
+  --max: 1120px;
+  --gutter: 24px;
+}
