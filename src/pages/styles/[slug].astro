@@ -33,6 +33,8 @@ const {
   visual,
 } = style.data;
 const no = String(index + 1).padStart(2, '0');
+// 底部跑马灯：把风格关键词拼成一行，用来"填满"页面下沿
+const ticker = [...traits, era, origin, nameEn].join('  ·  ');
 ---
 
 <Base title={`${name} · 美学风格分享站`} description={tagline} visual={visual}>
@@ -42,123 +44,133 @@ const no = String(index + 1).padStart(2, '0');
       <span class="folio">{no} / {String(total).padStart(2, '0')}</span>
     </div>
 
-    <header class="masthead">
-      <p class="kicker">{era} · {origin}</p>
-      <h1>{name}</h1>
-      <p class="en">{nameEn}</p>
-      <p class="tagline">{tagline}</p>
-    </header>
+    <!-- ① 标题 + 规格：一屏上半部分说清"是什么" -->
+    <div class="head">
+      <header class="masthead">
+        <p class="kicker">{era} · {origin}</p>
+        <h1>{name}</h1>
+        <p class="en">{nameEn}</p>
+        <p class="tagline">{tagline}</p>
+      </header>
 
-    <!-- 样式稿：用这个风格自己的语言画一块"示例版面" -->
-    {
-      visual === 'bauhaus' && (
-        <section class="specimen specimen--bauhaus" aria-label="包豪斯样式稿">
-          <div class="bh-circle" />
-          <div class="bh-tri" />
-          <div class="bh-bar" />
-          <div class="bh-square" />
-          <p class="bh-caption">Komposition · 1923</p>
-        </section>
-      )
-    }
-
-    {
-      visual === 'swiss' && (
-        <section class="specimen specimen--swiss" aria-label="瑞士风格样式稿">
-          <div class="sw-rule" />
-          <p class="sw-cap">Helvetica / Grid Systems</p>
-          <p class="sw-body">
-            左对齐、顶对齐、别居中。12 栏网格先定，内容再往里放。
-          </p>
-          <p class="sw-num">1957</p>
-        </section>
-      )
-    }
-
-    {
-      visual === 'y2k' && (
-        <section class="specimen specimen--y2k" aria-label="Y2K 样式稿">
-          <div class="y-blob" />
-          <div class="y-glass">
-            <span>Y2K</span>
+      <aside class="specs">
+        <dl>
+          <div>
+            <dt>年代</dt>
+            <dd>{era}</dd>
           </div>
-          <p class="y-caption">future.exe — 2000</p>
-        </section>
-      )
-    }
+          <div>
+            <dt>发源地</dt>
+            <dd>{origin}</dd>
+          </div>
+          <div>
+            <dt>字体</dt>
+            <dd>{fonts.join('；')}</dd>
+          </div>
+          {
+            refs.length > 0 && (
+              <div>
+                <dt>代表作</dt>
+                <dd>{refs.join('；')}</dd>
+              </div>
+            )
+          }
+        </dl>
+      </aside>
+    </div>
 
-    {
-      visual === 'brutal' && (
-        <section class="specimen specimen--brutal" aria-label="粗野主义样式稿">
-          <div class="br-slab br-slab-1" />
-          <div class="br-slab br-slab-2" />
-          <div class="br-slab br-slab-3" />
-          <p class="br-type">Concrete</p>
-        </section>
-      )
-    }
-
-    <!-- 色板：通栏色带 -->
-    <section class="band" aria-label="色板">
+    <!-- ② 样式稿 + 色板：并排，占满一屏中段 -->
+    <div class="demo">
       {
-        palette.map((color) => (
-          <div class="swatch">
-            <span class="chip" style={`background:${color.hex}`} />
-            <span class="hex">{color.hex.toUpperCase()}</span>
-            <span class="cname">{color.name}</span>
-          </div>
-        ))
+        visual === 'bauhaus' && (
+          <section class="specimen specimen--bauhaus" aria-label="包豪斯样式稿">
+            <div class="bh-circle" />
+            <div class="bh-tri" />
+            <div class="bh-bar" />
+            <div class="bh-square" />
+            <p class="bh-caption">Komposition · 1923</p>
+          </section>
+        )
       }
-    </section>
 
-    <section class="specs">
-      <dl>
-        <div>
-          <dt>年代</dt>
-          <dd>{era}</dd>
-        </div>
-        <div>
-          <dt>发源地</dt>
-          <dd>{origin}</dd>
-        </div>
-        <div>
-          <dt>字体</dt>
-          <dd>{fonts.join('；')}</dd>
-        </div>
-        {
-          refs.length > 0 && (
-            <div>
-              <dt>代表作</dt>
-              <dd>{refs.join('；')}</dd>
+      {
+        visual === 'swiss' && (
+          <section class="specimen specimen--swiss" aria-label="瑞士风格样式稿">
+            <div class="sw-rule" />
+            <p class="sw-cap">Helvetica / Grid Systems</p>
+            <p class="sw-body">
+              左对齐、顶对齐、别居中。12 栏网格先定，内容再往里放。
+            </p>
+            <p class="sw-num">1957</p>
+          </section>
+        )
+      }
+
+      {
+        visual === 'y2k' && (
+          <section class="specimen specimen--y2k" aria-label="Y2K 样式稿">
+            <div class="y-blob" />
+            <div class="y-glass">
+              <span>Y2K</span>
             </div>
-          )
-        }
-      </dl>
-    </section>
+            <p class="y-caption">future.exe — 2000</p>
+          </section>
+        )
+      }
 
-    <section class="prose">
-      <Content />
-    </section>
+      {
+        visual === 'brutal' && (
+          <section class="specimen specimen--brutal" aria-label="粗野主义样式稿">
+            <div class="br-slab br-slab-1" />
+            <div class="br-slab br-slab-2" />
+            <div class="br-slab br-slab-3" />
+            <p class="br-type">Concrete</p>
+          </section>
+        )
+      }
 
-    <section class="traits">
-      <h2 class="section-label">形式特征</h2>
-      <ol>
+      <section class="band" aria-label="色板">
         {
-          traits.map((trait, i) => (
-            <li>
-              <span class="t-no">{String(i + 1).padStart(2, '0')}</span>
-              <span class="t-text">{trait}</span>
-            </li>
+          palette.map((color) => (
+            <div class="swatch">
+              <span class="chip" style={`background:${color.hex}`} />
+              <span class="hex">{color.hex.toUpperCase()}</span>
+              <span class="cname">{color.name}</span>
+            </div>
           ))
         }
-      </ol>
-    </section>
+      </section>
+    </div>
+
+    <!-- ③ 特征 + 正文：两栏，正文走杂志式双栏 -->
+    <div class="body">
+      <section class="traits">
+        <h2 class="section-label">形式特征</h2>
+        <ol>
+          {
+            traits.map((trait, i) => (
+              <li>
+                <span class="t-no">{String(i + 1).padStart(2, '0')}</span>
+                <span class="t-text">{trait}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section class="prose">
+        <Content />
+      </section>
+    </div>
+
+    <!-- ④ 底部跑马灯 -->
+    <p class="ticker" aria-hidden="true">{ticker}</p>
 
     <nav class="next" aria-label="下一件">
       <a href={`/styles/${next.id}/`}>
         <span class="next__label">下一件</span>
         <span class="next__name">{next.data.name}</span>
-        <span class="next__arrow" aria-hidden="true">→</span>
+        <span class="next__arrow">→</span>
       </a>
     </nav>
   </article>
@@ -166,14 +178,14 @@ const no = String(index + 1).padStart(2, '0');
 
 <style>
   .style {
-    padding-top: var(--space-3);
+    padding-top: var(--space-2);
   }
 
   .topbar {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    padding-bottom: var(--space-2);
+    padding-bottom: 6px;
     border-bottom: var(--line);
   }
 
@@ -183,55 +195,97 @@ const no = String(index + 1).padStart(2, '0');
     font-size: var(--text-meta);
     letter-spacing: 0.1em;
     color: var(--muted);
-    transition: color var(--fast) var(--ease);
   }
 
   .back:hover {
     color: var(--accent);
   }
 
-  .masthead {
-    padding: var(--space-5) 0 var(--space-4);
+  /* ---------- ① 标题 + 规格 ---------- */
+  .head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.9fr);
+    gap: var(--space-4);
+    align-items: start;
+    padding: var(--space-3) 0 var(--space-2);
   }
 
   h1 {
-    margin: var(--space-3) 0 0;
+    margin: 6px 0 0;
     font-family: var(--serif);
-    font-size: clamp(52px, 10vw, 108px);
+    font-size: clamp(34px, 4.2vw, 52px);
     font-weight: 600;
-    line-height: 0.98;
-    letter-spacing: -0.03em;
+    line-height: 1;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
   .en {
-    margin: var(--space-2) 0 0;
+    margin: 6px 0 0;
     font-family: var(--mono);
-    font-size: 11px;
+    font-size: 10px;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--muted);
   }
 
   .tagline {
-    margin: var(--space-4) 0 0;
-    max-width: 24ch;
+    margin: var(--space-2) 0 0;
+    max-width: 38ch;
     font-family: var(--serif);
-    font-size: clamp(20px, 2.4vw, 26px);
-    line-height: 1.65;
+    font-size: 15px;
+    line-height: 1.55;
     color: var(--text-soft);
+  }
+
+  .specs dl {
+    margin: 0;
+    border-top: var(--line);
+  }
+
+  .specs dl > div {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: var(--space-2);
+    padding: 6px 0;
+    border-bottom: var(--line);
+  }
+
+  .specs dt {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-top: 3px;
+  }
+
+  .specs dd {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  /* ---------- ② 样式稿 + 色板 ---------- */
+  .demo {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: var(--space-3);
+    align-items: stretch;
+    margin-bottom: var(--space-3);
   }
 
   .band {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-    margin-top: var(--space-5);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-content: stretch;
     border: var(--line);
   }
 
   .swatch {
     display: grid;
-    grid-template-rows: 150px auto auto;
+    grid-template-rows: 1fr auto auto;
     border-left: var(--line);
   }
 
@@ -241,124 +295,107 @@ const no = String(index + 1).padStart(2, '0');
 
   .chip {
     display: block;
+    min-height: 56px;
   }
 
   .hex {
-    padding: var(--space-1) var(--space-2) 0;
+    padding: 5px 6px 0;
     font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.04em;
+    font-size: 9px;
+    letter-spacing: 0.02em;
   }
 
   .cname {
-    padding: 2px var(--space-2) var(--space-2);
+    padding: 0 6px 5px;
     font-family: var(--sans);
-    font-size: 12px;
+    font-size: 10px;
     color: var(--muted);
   }
 
-  .specs {
-    margin-top: var(--space-5);
-  }
-
-  .specs dl {
-    margin: 0;
-  }
-
-  .specs dl > div {
+  /* ---------- ③ 特征 + 正文 ---------- */
+  .body {
     display: grid;
-    grid-template-columns: 120px minmax(0, 1fr);
-    gap: var(--space-3);
-    padding: var(--space-2) 0;
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    gap: var(--space-4);
+    align-items: start;
+    padding-top: var(--space-2);
     border-top: var(--line);
   }
 
-  .specs dl > div:last-child {
-    border-bottom: var(--line);
-  }
-
-  .specs dt {
-    padding-top: 4px;
-    font-family: var(--mono);
-    font-size: var(--text-meta);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .specs dd {
-    margin: 0;
-    font-family: var(--sans);
-    font-size: 15px;
-    line-height: 1.75;
-  }
-
-  .prose {
-    max-width: 66ch;
-    margin-top: var(--space-5);
-  }
-
-  .prose :global(p) {
-    margin: 0 0 var(--space-3);
-    font-size: 17px;
-    line-height: 1.95;
-    color: var(--text-soft);
-  }
-
-  .prose :global(p:first-child) {
-    font-size: 20px;
-    line-height: 1.85;
-  }
-
-  .prose :global(strong) {
-    font-weight: 700;
-  }
-
   .section-label {
-    margin: 0 0 var(--space-2);
+    margin: 0 0 6px;
     font-family: var(--mono);
-    font-size: var(--text-meta);
+    font-size: 9px;
     font-weight: 400;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--muted);
   }
 
-  .traits {
-    margin-top: var(--space-5);
-  }
-
   .traits ol {
     margin: 0;
     padding: 0;
     list-style: none;
-    border-top: var(--line);
   }
 
   .traits li {
     display: grid;
-    grid-template-columns: 48px minmax(0, 1fr);
-    gap: var(--space-3);
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 10px;
     align-items: baseline;
-    padding: var(--space-2) 0;
+    padding: 5px 0;
     border-bottom: var(--line);
   }
 
   .t-no {
     font-family: var(--mono);
-    font-size: var(--text-meta);
-    letter-spacing: 0.1em;
+    font-size: 9px;
     color: var(--accent);
   }
 
   .t-text {
-    font-size: 16px;
-    line-height: 1.7;
+    font-size: 12px;
+    line-height: 1.55;
   }
 
-  .next {
-    margin-top: var(--space-6);
+  /* 杂志式双栏：长文在两栏里流动，页面更"满" */
+  .prose {
+    column-count: 2;
+    column-gap: var(--space-4);
+    column-rule: var(--line);
+  }
+
+  .prose :global(p) {
+    margin: 0 0 10px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text-soft);
+    break-inside: avoid;
+  }
+
+  .prose :global(p:first-child) {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .prose :global(strong) {
+    font-weight: 700;
+  }
+
+  /* ---------- ④ 跑马灯 ---------- */
+  .ticker {
+    margin: var(--space-3) 0 0;
+    padding: 6px 0;
     border-top: var(--line);
+    border-bottom: var(--line);
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .next a {
@@ -366,12 +403,13 @@ const no = String(index + 1).padStart(2, '0');
     grid-template-columns: auto 1fr auto;
     gap: var(--space-3);
     align-items: baseline;
-    padding: var(--space-3) 0;
+    padding: var(--space-2) 0;
+    border-top: 0;
   }
 
   .next__label {
     font-family: var(--mono);
-    font-size: var(--text-meta);
+    font-size: 9px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--muted);
@@ -379,8 +417,7 @@ const no = String(index + 1).padStart(2, '0');
 
   .next__name {
     font-family: var(--serif);
-    font-size: var(--text-title);
-    transition: color var(--fast) var(--ease);
+    font-size: 18px;
   }
 
   .next a:hover .next__name {
@@ -389,29 +426,29 @@ const no = String(index + 1).padStart(2, '0');
 
   .next__arrow {
     font-family: var(--mono);
+    font-size: 13px;
     color: var(--muted);
-    transition:
-      transform var(--fast) var(--ease),
-      color var(--fast) var(--ease);
+    transition: transform var(--fast) var(--ease);
   }
 
   .next a:hover .next__arrow {
-    transform: translateX(6px);
+    transform: translateX(5px);
     color: var(--accent);
   }
 
-  @media (max-width: 720px) {
-    .band {
-      grid-template-columns: repeat(2, 1fr);
+  @media (max-width: 900px) {
+    .head,
+    .demo,
+    .body {
+      grid-template-columns: 1fr;
     }
 
-    .swatch {
-      border-left: 0;
-      border-top: var(--line);
+    .prose {
+      column-count: 1;
     }
 
-    .specs dl > div {
-      grid-template-columns: 88px minmax(0, 1fr);
+    h1 {
+      font-size: clamp(30px, 8vw, 40px);
     }
   }
 </style>

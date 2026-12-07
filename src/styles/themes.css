@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    主题层：每个风格详情页按它自己的视觉系统重绘。
    做法只有一条原则——**只换变量，不换结构**。
    页面的骨架（标题/色板/规格/正文/特征/下一页）永远一样，
@@ -26,8 +26,9 @@
 .specimen--bauhaus {
   position: relative;
   overflow: hidden;
-  height: clamp(240px, 34vw, 380px);
-  margin: var(--space-5) 0 0;
+  height: 100%;
+  min-height: 170px;
+  margin: var(--space-3) 0 0;
   background-color: #f1ede2;
   background-image:
     repeating-linear-gradient(to right, #111 0 1px, transparent 1px 100%),
@@ -41,47 +42,47 @@
 }
 
 .bh-circle {
-  width: clamp(140px, 20vw, 230px);
+  height: 74%;
   aspect-ratio: 1;
   border-radius: 50%;
   background: #d62828;
-  left: 6%;
-  top: 12%;
+  left: 5%;
+  top: 13%;
 }
 
 .bh-tri {
-  width: clamp(130px, 19vw, 210px);
+  height: 70%;
   aspect-ratio: 1;
   background: #1b4d9b;
   clip-path: polygon(50% 0, 100% 100%, 0 100%);
   right: 26%;
-  top: 8%;
+  top: 6%;
 }
 
 .bh-bar {
-  height: clamp(40px, 6vw, 64px);
-  width: 46%;
+  height: 15%;
+  width: 36%;
   background: #f4c430;
   left: 0;
-  bottom: 16%;
+  bottom: 0;
 }
 
 .bh-square {
-  width: clamp(80px, 11vw, 128px);
+  height: 50%;
   aspect-ratio: 1;
   background: #111;
-  right: 8%;
-  bottom: 12%;
+  right: 7%;
+  top: 14%;
   transform: rotate(12deg);
 }
 
 .bh-caption {
-  left: 6%;
+  right: 4%;
   bottom: 4%;
   margin: 0;
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.2em;
+  font-size: 9px;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: #111;
 }
@@ -106,8 +107,9 @@
 .specimen--swiss {
   position: relative;
   overflow: hidden;
-  height: clamp(240px, 34vw, 380px);
-  margin: var(--space-5) 0 0;
+  height: 100%;
+  min-height: 170px;
+  margin: var(--space-3) 0 0;
   background:
     repeating-linear-gradient(
       to right,
@@ -122,10 +124,10 @@
 .sw-num {
   position: absolute;
   left: 4%;
-  top: 30%;
+  top: 26%;
   margin: 0;
   font-family: var(--sans);
-  font-size: clamp(88px, 15vw, 168px);
+  font-size: clamp(46px, 6.6vw, 84px);
   font-weight: 700;
   line-height: 0.82;
   letter-spacing: -0.05em;
@@ -196,8 +198,9 @@
 .specimen--y2k {
   position: relative;
   overflow: hidden;
-  height: clamp(240px, 34vw, 380px);
-  margin: var(--space-5) 0 0;
+  height: 100%;
+  min-height: 170px;
+  margin: var(--space-3) 0 0;
   background:
     radial-gradient(
       60% 80% at 30% 40%,
@@ -216,8 +219,8 @@
 .y-blob {
   position: absolute;
   left: 6%;
-  top: 18%;
-  width: clamp(140px, 20vw, 240px);
+  top: 16%;
+  height: 66%;
   aspect-ratio: 1;
   border-radius: 50%;
   background: conic-gradient(
@@ -238,7 +241,7 @@
   position: absolute;
   right: 8%;
   top: 22%;
-  padding: 28px 36px;
+  padding: 16px 22px;
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.07);
@@ -248,7 +251,7 @@
 
 .y-glass span {
   font-family: var(--sans);
-  font-size: clamp(40px, 6vw, 76px);
+  font-size: clamp(26px, 3.2vw, 42px);
   font-weight: 800;
   letter-spacing: 0.06em;
   color: transparent;
@@ -296,8 +299,9 @@
 .specimen--brutal {
   position: relative;
   overflow: hidden;
-  height: clamp(240px, 34vw, 380px);
-  margin: var(--space-5) 0 0;
+  height: 100%;
+  min-height: 170px;
+  margin: var(--space-3) 0 0;
   background-color: #d8d5cd;
   background-image: repeating-linear-gradient(
     90deg,
@@ -342,10 +346,14 @@
   bottom: 6%;
   margin: 0;
   font-family: var(--serif);
-  font-size: clamp(40px, 8vw, 96px);
+  font-size: clamp(26px, 3.8vw, 50px);
   line-height: 0.9;
   letter-spacing: -0.02em;
   text-transform: uppercase;
   color: #141414;
   mix-blend-mode: multiply;
 }
+
+
+
+
