@@ -188,6 +188,11 @@
   border-color: #23252f;
 }
 
+/* 深色底上小字会发灰（视觉错觉），导语直接给到接近纯白 */
+[data-visual="y2k"] .style .tagline {
+  color: #eef0f7;
+}
+
 .specimen--y2k {
   position: relative;
   overflow: hidden;
