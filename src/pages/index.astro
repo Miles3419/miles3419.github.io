@@ -1,4 +1,4 @@
----
+﻿---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 
@@ -40,6 +40,7 @@ const totalColors = styles.reduce((n, s) => n + s.data.palette.length, 0);
       <span>No.</span>
       <span>风格</span>
       <span>年代</span>
+      <span>预览</span>
       <span>色板</span>
       <span></span>
     </div>
@@ -59,6 +60,11 @@ const totalColors = styles.reduce((n, s) => n + s.data.palette.length, 0);
 
               <span class="row__era">{style.data.era}</span>
 
+              <span
+                class={`row__mini mini mini--${style.data.visual}`}
+                aria-hidden="true"
+              />
+
               <span class="row__palette">
                 {style.data.palette.slice(0, 5).map((color) => (
                   <i style={`background:${color.hex}`} title={color.name} />
@@ -74,6 +80,8 @@ const totalColors = styles.reduce((n, s) => n + s.data.palette.length, 0);
       }
     </ul>
   </section>
+
+  
 </Base>
 
 <style>
@@ -140,7 +148,7 @@ const totalColors = styles.reduce((n, s) => n + s.data.palette.length, 0);
   .index__head,
   .row {
     display: grid;
-    grid-template-columns: 56px minmax(0, 1fr) 150px 132px 24px;
+    grid-template-columns: 56px minmax(0, 1fr) 140px 96px 120px 24px;
     gap: var(--space-3);
     align-items: center;
   }
@@ -241,6 +249,153 @@ const totalColors = styles.reduce((n, s) => n + s.data.palette.length, 0);
     border: 1px solid rgb(0 0 0 / 0.08);
   }
 
+  /* ---------- 每行的风格预览：96×54 的小样例 ---------- */
+  .mini {
+    display: block;
+    position: relative;
+    width: 96px;
+    height: 54px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+
+  /* 包豪斯：纸底 + 红圆 + 蓝三角 */
+  .mini--bauhaus {
+    background: #f1ede2;
+  }
+
+  .mini--bauhaus::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 9px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #d62828;
+  }
+
+  .mini--bauhaus::after {
+    content: "";
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    width: 30px;
+    height: 30px;
+    background: #1b4d9b;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
+  /* 瑞士：白底 + 竖网格 + 红杠 + 黑色文字条 */
+  .mini--swiss {
+    background:
+      repeating-linear-gradient(to right, #ececec 0 1px, transparent 1px 12px)
+      #fff;
+  }
+
+  .mini--swiss::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 11px;
+    width: 44px;
+    height: 5px;
+    background: #e2231a;
+  }
+
+  .mini--swiss::after {
+    content: "";
+    position: absolute;
+    left: 8px;
+    bottom: 11px;
+    width: 52px;
+    height: 9px;
+    background: #111;
+  }
+
+  /* Y2K：黑底 + 青紫光 + 铬球 */
+  .mini--y2k {
+    background:
+      radial-gradient(
+        70% 80% at 25% 35%,
+        rgba(0, 229, 255, 0.35),
+        transparent 70%
+      ),
+      radial-gradient(
+        60% 70% at 80% 70%,
+        rgba(176, 38, 255, 0.35),
+        transparent 70%
+      ),
+      #07070c;
+    border-color: #23252f;
+  }
+
+  .mini--y2k::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 12px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: conic-gradient(
+      from 210deg,
+      #ffffff,
+      #9aa3b8,
+      #4a5163,
+      #e9eefb,
+      #7d879c,
+      #ffffff
+    );
+    box-shadow: 0 0 14px rgba(0, 229, 255, 0.4);
+  }
+
+  .mini--y2k::after {
+    content: "";
+    position: absolute;
+    right: 9px;
+    top: 15px;
+    width: 34px;
+    height: 22px;
+    border: 1px solid rgba(0, 229, 255, 0.7);
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  /* 粗野：水泥底 + 两块错位板 */
+  .mini--brutal {
+    background:
+      repeating-linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.04) 0 2px,
+        transparent 2px 5px
+      )
+      #d8d5cd;
+    border: 2px solid #141414;
+  }
+
+  .mini--brutal::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 7px;
+    width: 38px;
+    height: 24px;
+    border: 2px solid #141414;
+    background: #cfccc3;
+  }
+
+  .mini--brutal::after {
+    content: "";
+    position: absolute;
+    right: 7px;
+    bottom: 7px;
+    width: 30px;
+    height: 22px;
+    border: 2px solid #141414;
+    background: #8f8b82;
+  }
+
   .row__go {
     font-family: var(--mono);
     font-size: 14px;
@@ -272,9 +427,13 @@ const totalColors = styles.reduce((n, s) => n + s.data.palette.length, 0);
 
     .index__head span:nth-child(3),
     .index__head span:nth-child(4),
+    .index__head span:nth-child(5),
     .row__era,
+    .row__mini,
     .row__palette {
       display: none;
     }
   }
 </style>
+
+

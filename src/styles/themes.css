@@ -122,7 +122,7 @@
 .sw-num {
   position: absolute;
   left: 4%;
-  bottom: 4%;
+  top: 30%;
   margin: 0;
   font-family: var(--sans);
   font-size: clamp(88px, 15vw, 168px);
@@ -172,9 +172,9 @@
 [data-visual="y2k"] {
   --paper: #07070c;
   --ink: #eef0f7;
-  --muted: #8d93a8;
+  --muted: #a7adc0;
   --accent: #00e5ff;
-  --text-soft: #c8cde0;
+  --text-soft: #dfe3ef;
   --rule: #23252f;
   --line: 1px solid #23252f;
   --serif: "Bahnschrift", "Segoe UI", "PingFang SC", "Microsoft YaHei",
