@@ -4,6 +4,7 @@ nameEn: Y2K Futurism
 era: 1997–2004
 origin: 欧美 / 日本 · iMac G3（1998）、Matrix（1999）
 tagline: 铬合金、透明塑料，和"未来终于来了"的兴奋
+visual: y2k
 palette:
   - { hex: '#C8CCD0', name: 液态铬 }
   - { hex: '#00E5FF', name: 荧光青 }

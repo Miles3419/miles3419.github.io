@@ -10,6 +10,8 @@
   --ink: #16150f; /* 墨：正文，近黑不是 #000 */
   --muted: #6e6a5e; /* 灰：次要信息、标注 */
   --accent: #b4401f; /* 朱：只给编号、hover、下划线 */
+  --text-soft: #33302a; /* 导语 / 正文的次级色 */
+  --rule: #e3dfd2; /* 细线的颜色 */
 
   /* ---------- 字体：3 个角色 ---------- */
   --serif: ui-serif, "Source Han Serif SC", "Noto Serif SC", "Songti SC",

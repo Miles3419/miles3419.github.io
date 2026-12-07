@@ -4,6 +4,7 @@ nameEn: Bauhaus
 era: 1919–1933
 origin: 德国 · 魏玛 / 德绍
 tagline: 形式追随功能，把世界还原成圆、方、三角
+visual: bauhaus
 palette:
   - { hex: '#D62828', name: 包豪斯红 }
   - { hex: '#F4C430', name: 芥末黄 }

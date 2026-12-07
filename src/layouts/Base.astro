@@ -1,16 +1,20 @@
 ---
-// 全站外壳。两种东西在这里：① 引入设计变量和基础样式 ② 页头/页脚/版心
+// 全站外壳。三件事：① 引入设计变量/基础样式/主题 ② 页头页脚 ③ 给 body 打上"当前风格"的标记
 import '../styles/tokens.css';
 import '../styles/base.css';
+import '../styles/themes.css';
 
 interface Props {
   title: string;
   description?: string;
+  /** 详情页用它切换整套视觉系统；首页保持 editorial */
+  visual?: 'editorial' | 'bauhaus' | 'swiss' | 'y2k' | 'brutal';
 }
 
 const {
   title,
   description = '把「美」拆成可以抄的参数：色板、字体、版式、参考图。',
+  visual = 'editorial',
 } = Astro.props;
 ---
 
@@ -23,7 +27,7 @@ const {
     <meta name="description" content={description} />
   </head>
 
-  <body>
+  <body data-visual={visual}>
     <header class="site-head">
       <div class="wrap site-head__inner">
         <a class="brand" href="/">美学风格分享站</a>

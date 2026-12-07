@@ -4,6 +4,7 @@ nameEn: Swiss / International Typographic Style
 era: 1950s–1970s
 origin: 瑞士 · 巴塞尔 / 苏黎世
 tagline: 网格是秩序的语法，留白也是内容
+visual: swiss
 palette:
   - { hex: '#E2231A', name: 瑞士红 }
   - { hex: '#111111', name: 墨黑 }

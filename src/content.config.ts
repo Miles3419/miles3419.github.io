@@ -12,6 +12,9 @@ const styles = defineCollection({
     era: z.string(), // 活跃年代
     origin: z.string(), // 发源地 / 代表人物语境
     tagline: z.string(), // 一句话概括，卡片上显示
+    visual: z
+      .enum(['editorial', 'bauhaus', 'swiss', 'y2k', 'brutal'])
+      .default('editorial'), // 这个风格自己的"视觉系统"，决定详情页长什么样
     palette: z
       .array(
         z.object({

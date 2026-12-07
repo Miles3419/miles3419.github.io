@@ -4,6 +4,7 @@ nameEn: Brutalism
 era: 1950s–1970s
 origin: 英国 · Alison & Peter Smithson
 tagline: 混凝土不装修，结构就是装饰
+visual: brutal
 palette:
   - { hex: '#8A8B8C', name: 裸混凝土 }
   - { hex: '#2B2B2B', name: 阴影黑 }

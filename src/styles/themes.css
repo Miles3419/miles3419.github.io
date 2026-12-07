@@ -1,0 +1,346 @@
+/* ============================================================
+   主题层：每个风格详情页按它自己的视觉系统重绘。
+   做法只有一条原则——**只换变量，不换结构**。
+   页面的骨架（标题/色板/规格/正文/特征/下一页）永远一样，
+   换的是：颜色、字体、线的粗细、纸的质感、以及一块"样式稿"。
+   ============================================================ */
+
+/* ------------------------------------------------------------------
+   1. 包豪斯 — 三原色 + 几何 + 黑线
+   ------------------------------------------------------------------ */
+[data-visual="bauhaus"] {
+  --paper: #f1ede2;
+  --ink: #111111;
+  --muted: #6b6357;
+  --accent: #d62828;
+  --text-soft: #221f1a;
+  --rule: #111111;
+  --line: 2px solid #111111;
+  --serif: "Futura", "Century Gothic", "Avenir Next", "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  --sans: "Futura", "Century Gothic", "PingFang SC", "Microsoft YaHei",
+    sans-serif;
+}
+
+/* 包豪斯的样式稿：圆 / 三角 / 色条 / 斜方块，压在黑色网格上 */
+.specimen--bauhaus {
+  position: relative;
+  overflow: hidden;
+  height: clamp(240px, 34vw, 380px);
+  margin: var(--space-5) 0 0;
+  background-color: #f1ede2;
+  background-image:
+    repeating-linear-gradient(to right, #111 0 1px, transparent 1px 100%),
+    repeating-linear-gradient(to bottom, #111 0 1px, transparent 1px 100%);
+  background-size: 25% 100%, 100% 33.333%;
+  border: 2px solid #111;
+}
+
+.specimen--bauhaus > * {
+  position: absolute;
+}
+
+.bh-circle {
+  width: clamp(140px, 20vw, 230px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #d62828;
+  left: 6%;
+  top: 12%;
+}
+
+.bh-tri {
+  width: clamp(130px, 19vw, 210px);
+  aspect-ratio: 1;
+  background: #1b4d9b;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  right: 26%;
+  top: 8%;
+}
+
+.bh-bar {
+  height: clamp(40px, 6vw, 64px);
+  width: 46%;
+  background: #f4c430;
+  left: 0;
+  bottom: 16%;
+}
+
+.bh-square {
+  width: clamp(80px, 11vw, 128px);
+  aspect-ratio: 1;
+  background: #111;
+  right: 8%;
+  bottom: 12%;
+  transform: rotate(12deg);
+}
+
+.bh-caption {
+  left: 6%;
+  bottom: 4%;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #111;
+}
+
+/* ------------------------------------------------------------------
+   2. 瑞士国际主义 — 白纸 + 网格 + 一个大数字
+   ------------------------------------------------------------------ */
+[data-visual="swiss"] {
+  --paper: #ffffff;
+  --ink: #111111;
+  --muted: #6f6f6f;
+  --accent: #e2231a;
+  --text-soft: #1a1a1a;
+  --rule: #111111;
+  --line: 1px solid #111111;
+  --serif: "Helvetica Neue", Helvetica, Arial, "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  --sans: "Helvetica Neue", Helvetica, Arial, "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+}
+
+.specimen--swiss {
+  position: relative;
+  overflow: hidden;
+  height: clamp(240px, 34vw, 380px);
+  margin: var(--space-5) 0 0;
+  background:
+    repeating-linear-gradient(
+      to right,
+      #e8e8e8 0 1px,
+      transparent 1px 8.3333%
+    )
+    #fff;
+  border-top: 1px solid #111;
+  border-bottom: 1px solid #111;
+}
+
+.sw-num {
+  position: absolute;
+  left: 4%;
+  bottom: 4%;
+  margin: 0;
+  font-family: var(--sans);
+  font-size: clamp(88px, 15vw, 168px);
+  font-weight: 700;
+  line-height: 0.82;
+  letter-spacing: -0.05em;
+  color: #111;
+}
+
+.sw-rule {
+  position: absolute;
+  left: 4%;
+  top: 12%;
+  width: 22%;
+  height: 10px;
+  background: #e2231a;
+}
+
+.sw-cap {
+  position: absolute;
+  right: 4%;
+  top: 11%;
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #111;
+}
+
+.sw-body {
+  position: absolute;
+  right: 4%;
+  top: 22%;
+  margin: 0;
+  width: 30%;
+  font-family: var(--sans);
+  font-size: 12px;
+  line-height: 1.6;
+  color: #333;
+}
+
+/* ------------------------------------------------------------------
+   3. Y2K — 黑底 + 铬 + 荧光
+   ------------------------------------------------------------------ */
+[data-visual="y2k"] {
+  --paper: #07070c;
+  --ink: #eef0f7;
+  --muted: #8d93a8;
+  --accent: #00e5ff;
+  --text-soft: #c8cde0;
+  --rule: #23252f;
+  --line: 1px solid #23252f;
+  --serif: "Bahnschrift", "Segoe UI", "PingFang SC", "Microsoft YaHei",
+    sans-serif;
+  --sans: "Bahnschrift", "Segoe UI", "PingFang SC", "Microsoft YaHei",
+    sans-serif;
+}
+
+[data-visual="y2k"] .site-head,
+[data-visual="y2k"] .site-foot {
+  border-color: #23252f;
+}
+
+.specimen--y2k {
+  position: relative;
+  overflow: hidden;
+  height: clamp(240px, 34vw, 380px);
+  margin: var(--space-5) 0 0;
+  background:
+    radial-gradient(
+      60% 80% at 30% 40%,
+      rgba(0, 229, 255, 0.18),
+      transparent 70%
+    ),
+    radial-gradient(
+      50% 70% at 75% 60%,
+      rgba(176, 38, 255, 0.22),
+      transparent 70%
+    ),
+    #07070c;
+  border: 1px solid #23252f;
+}
+
+.y-blob {
+  position: absolute;
+  left: 6%;
+  top: 18%;
+  width: clamp(140px, 20vw, 240px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 210deg,
+    #ffffff,
+    #9aa3b8,
+    #4a5163,
+    #e9eefb,
+    #7d879c,
+    #ffffff
+  );
+  box-shadow:
+    inset -18px -22px 40px rgba(0, 0, 0, 0.55),
+    0 0 60px rgba(0, 229, 255, 0.25);
+}
+
+.y-glass {
+  position: absolute;
+  right: 8%;
+  top: 22%;
+  padding: 28px 36px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.y-glass span {
+  font-family: var(--sans);
+  font-size: clamp(40px, 6vw, 76px);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: transparent;
+  -webkit-text-stroke: 2px #00e5ff;
+  text-shadow: 0 0 24px rgba(0, 229, 255, 0.55);
+}
+
+.y-caption {
+  position: absolute;
+  left: 6%;
+  bottom: 6%;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #00e5ff;
+}
+
+/* ------------------------------------------------------------------
+   4. 粗野主义 — 水泥 + 黑框 + 重字
+   ------------------------------------------------------------------ */
+[data-visual="brutal"] {
+  --paper: #d8d5cd;
+  --ink: #141414;
+  --muted: #55524c;
+  --accent: #b5462f;
+  --text-soft: #1a1a1a;
+  --rule: #141414;
+  --line: 3px solid #141414;
+  --serif: "Impact", "Haettenschweiler", "Arial Black", "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  --sans: "Arial Black", "Impact", "PingFang SC", "Microsoft YaHei",
+    sans-serif;
+}
+
+[data-visual="brutal"] h1 {
+  text-transform: uppercase;
+}
+
+[data-visual="brutal"] .site-head {
+  border-bottom: 3px solid #141414;
+}
+
+.specimen--brutal {
+  position: relative;
+  overflow: hidden;
+  height: clamp(240px, 34vw, 380px);
+  margin: var(--space-5) 0 0;
+  background-color: #d8d5cd;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.035) 0 2px,
+    transparent 2px 6px
+  );
+  border: 3px solid #141414;
+}
+
+.specimen--brutal > .br-slab {
+  position: absolute;
+  border: 3px solid #141414;
+  background: #cfccc3;
+}
+
+.br-slab-1 {
+  left: 4%;
+  top: 10%;
+  width: 44%;
+  height: 52%;
+}
+
+.br-slab-2 {
+  left: 26%;
+  top: 36%;
+  width: 40%;
+  height: 46%;
+  background: #b9b5ab;
+}
+
+.br-slab-3 {
+  right: 4%;
+  top: 16%;
+  width: 22%;
+  height: 68%;
+  background: #8f8b82;
+}
+
+.br-type {
+  position: absolute;
+  left: 6%;
+  bottom: 6%;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(40px, 8vw, 96px);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #141414;
+  mix-blend-mode: multiply;
+}
