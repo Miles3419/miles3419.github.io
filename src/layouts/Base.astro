@@ -1,0 +1,144 @@
+---
+// 全站外壳：所有页面都套这一层。改这里 = 改全站。
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = '把「美」拆成可以抄的参数：色板、字体、版式、参考图。',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+  </head>
+
+  <body>
+    <header class="site-head">
+      <a class="brand" href="/">美学风格分享站</a>
+      <nav class="nav">
+        <a href="/">风格库</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <slot />
+    </main>
+
+    <footer class="site-foot">
+      <span>一个还在长的小站 · 内容手工整理</span>
+      <span>v0.2</span>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  /* 全站的设计变量：颜色、字体、间距。
+     以后想换整体气质，改这里就够，不用翻每个页面。 */
+  :root {
+    --paper: #faf9f6;
+    --ink: #16150f;
+    --muted: #6e6a5e;
+    --line: #e3dfd2;
+    --accent: #b4401f;
+
+    --serif: ui-serif, "Source Han Serif SC", "Noto Serif SC", "Songti SC",
+      SimSun, Georgia, serif;
+    --sans: ui-sans-serif, "Source Han Sans SC", "Noto Sans SC",
+      "Microsoft YaHei", system-ui, sans-serif;
+    --mono: ui-monospace, "JetBrains Mono", Consolas, monospace;
+
+    --gutter: 24px;
+    --max: 1080px;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  .site-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 28px var(--gutter) 18px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .brand {
+    font-size: 15px;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+
+  .nav a {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .nav a:hover {
+    color: var(--accent);
+  }
+
+  .page {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+  }
+
+  .site-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    max-width: var(--max);
+    margin: 80px auto 0;
+    padding: 20px var(--gutter) 40px;
+    border-top: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+
+  .kicker {
+    margin: 0 0 20px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+</style>
