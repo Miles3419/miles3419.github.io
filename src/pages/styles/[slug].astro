@@ -207,6 +207,39 @@ const ticker = [...traits, era, origin, nameEn].join('  ·  ');
       </div>
     </div>
 
+    {
+      visual === 'bauhaus' && (
+        <section class="bh-icons" aria-label="包豪斯图形符号表">
+          <svg viewBox="0 0 720 240" role="img" aria-label="几何符号网格">
+            <rect width="720" height="240" fill="#f1ede2" />
+            <circle cx="60" cy="60" r="42" fill="#d62828" />
+            <polygon points="180,18 222,102 138,102" fill="#f4c430" />
+            <path d="M256,102 A86,86 0 0 1 342,16 L342,102 Z" fill="#1b4d9b" />
+            <path d="M420,16 h16 v34 h34 v16 h-34 v34 h-16 v-34 h-34 v-16 h34 z" fill="#111" />
+            <polygon points="540,16 584,60 540,104 496,60" fill="#f4c430" />
+            <g stroke="#d62828" stroke-width="9">
+              <line x1="620" y1="104" x2="700" y2="24" />
+              <line x1="636" y1="104" x2="700" y2="40" />
+              <line x1="652" y1="104" x2="700" y2="56" />
+            </g>
+            <path d="M16,224 A44,44 0 0 1 104,224 Z" fill="#1b4d9b" />
+            <circle cx="180" cy="180" r="30" fill="none" stroke="#d62828" stroke-width="14" />
+            <polygon points="300,136 312,164 342,164 318,182 326,212 300,194 274,212 282,182 258,164 288,164" fill="#111" />
+            <g fill="#f4c430">
+              <rect x="380" y="140" width="16" height="70" />
+              <rect x="404" y="140" width="16" height="70" />
+              <rect x="428" y="140" width="16" height="70" />
+            </g>
+            <rect x="496" y="140" width="88" height="88" fill="#1b4d9b" />
+            <g fill="#111">
+              <circle cx="640" cy="152" r="9" /><circle cx="664" cy="152" r="9" /><circle cx="688" cy="152" r="9" />
+              <circle cx="640" cy="180" r="9" /><circle cx="664" cy="180" r="9" /><circle cx="688" cy="180" r="9" />
+              <circle cx="640" cy="208" r="9" /><circle cx="664" cy="208" r="9" /><circle cx="688" cy="208" r="9" />
+            </g>
+          </svg>
+        </section>
+      )
+    }
     <p class="ticker" aria-hidden="true">{ticker}</p>
 
     <nav class="next" aria-label="下一件">
@@ -702,5 +735,17 @@ const ticker = [...traits, era, origin, nameEn].join('  ·  ');
 
   [data-visual="swiss"].style--strip .specimen {
     height: clamp(200px, 24vw, 260px);
+  }
+
+  /* ---------- 包豪斯：几何符号网格（参考 Joost Schmidt 那张符号表） ---------- */
+  .bh-icons {
+    margin: var(--space-3) 0 0;
+    border: 2px solid #111;
+  }
+
+  .bh-icons svg {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 </style>
