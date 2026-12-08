@@ -1,0 +1,192 @@
+# 美学风格分享站
+
+把「美」拆成可以抄的参数：一种风格长什么样、由哪几个参数构成、怎么复现。
+每种风格一页，内容全部来自 markdown，加一种风格 = 加一个文件。
+
+---
+
+## 一、跑起来
+
+```bash
+cd aesthetic-site
+npm install          # 第一次
+npm run dev          # 开发：http://127.0.0.1:4321
+npm run build        # 构建：产物在 dist/
+npm run preview      # 预览构建产物
+```
+
+---
+
+## 二、页面结构
+
+```
+/                              一级页：介绍这个站（怎么用、目录、关于）
+/styles/                       风格库：四宫格，每格是那个风格自己的视觉语言
+/styles/bauhaus/               二级页：包豪斯
+/styles/swiss-international/   二级页：瑞士国际主义
+/styles/y2k/                   二级页：Y2K 千禧未来
+/styles/brutalism/             二级页：粗野主义
+```
+
+**站头是吸顶的**，右上角常驻「风格库 / 关于」，任何页面都能随时跳回选风格。
+
+---
+
+## 三、加一种新风格（三步）
+
+### 第 1 步：新建内容文件
+
+`src/content/styles/你的slug.md`（slug 就是网址最后一段，用英文小写连字符）：
+
+```md
+---
+name: 孟菲斯
+nameEn: Memphis
+era: 1981–1988
+origin: 意大利 · 米兰
+tagline: 反规则，把装饰重新放回桌面
+visual: bauhaus            # 见下面「visual 取值」
+palette:
+  - { hex: '#F5F3EF', name: 石灰白 }
+  - { hex: '#D62828', name: 孟菲斯红 }
+  - { hex: '#1B4D9B', name: 普鲁士蓝 }
+fonts:
+  - Bodoni；中文替代：思源宋体
+traits:
+  - 不对称、故意错位
+  - 高饱和撞色 + 黑白格
+  - 装饰性图案重新合法
+  - 几何与手绘混用
+refs:
+  - Memphis Group 1981 首展
+order: 5
+---
+
+正文（markdown）。这一段会渲染成二级页的「简介」，建议四段：
+① 它是什么、怎么来的
+② 怎么认出来
+③ 怎么用
+④ 容易翻车的地方
+```
+
+**字段说明**
+
+| 字段 | 必填 | 说明 |
+|---|---|---|
+| `name` / `nameEn` | ✅ | 中文名 / 英文名 |
+| `era` / `origin` | ✅ | 年代 / 发源地，会显示在标题区与规格表 |
+| `tagline` | ✅ | 一句话定位（不超过 20 字最好） |
+| `visual` | ✅ | 用哪套视觉，见下表 |
+| `palette` | ✅ | 至少 3 个色块，`hex` 必须写 `#RRGGBB` |
+| `fonts` | ✅ | 至少 1 条字体建议（含中文替代） |
+| `traits` | ✅ | 至少 3 条形式特征，二级页会自动编号 |
+| `refs` | 可选 | 代表作 |
+| `order` | ✅ | 排序号，决定首页目录顺序和「下一件」 |
+
+`visual` 现在有四个取值：`bauhaus` / `swiss` / `y2k` / `brutal`。
+**新风格先用现成的其中一个**，页面就能跑起来；想要它有自己的版式，见第 3 步。
+
+### 第 2 步：给它一张封面图（可选）
+
+1. 图片放到 `public/img/<slug>/ref-1.jpg`（横构图或 3:4 竖构图都行）
+2. 打开 `src/pages/styles/index.astro`，在顶部 `cover` 对象里加一行：
+
+```ts
+const cover = {
+  // ...
+  memphis: { img: '/img/memphis/ref-1.jpg', alt: '孟菲斯展览海报' },
+};
+```
+
+不加快封面图也能跑，只是四宫格里那一格没有图。
+
+### 第 3 步（可选）：给它独立的版式
+
+如果新风格需要和其他四个不一样的骨架，做两件事：
+
+1. 新建 `src/components/pages/Memphis.astro`（可以复制一个现成的改）
+2. 在 `src/pages/styles/[slug].astro` 里加一个分支：
+
+```astro
+{
+  visual === 'memphis' ? (
+    <Memphis name={name} ... >
+      <Content />
+    </Memphis>
+  ) : visual === 'y2k' ? (
+    // ...原有分支
+```
+
+同时在 `src/content.config.ts` 的 `visual` 枚举里加上 `'memphis'`。
+
+---
+
+## 四、改视觉 / 改颜色
+
+- 全站基础变量（纸色、墨色、字体、间距）：`src/styles/tokens.css`
+- 每个风格的主题覆盖（`[data-visual="xxx"]` 开头）：`src/styles/themes.css`
+- 站头站脚：`src/layouts/Base.astro` + `src/styles/base.css`
+
+---
+
+## 五、几个必须知道的坑
+
+### 1. 改了 `.astro` 里的样式没生效 → 重启 dev server
+
+```bash
+# Ctrl+C 停掉，然后
+rm -rf .astro          # 删缓存（Windows: rmdir /s /q .astro）
+npm run dev
+```
+
+Astro 的 scoped CSS 在文件被外部工具（脚本、编辑器批量替换）改动后经常不重新编译，
+**改完样式页面没变化，先重启，再怀疑代码**。
+
+### 2. `git checkout -- 文件` 会撤销该文件的全部未提交改动
+
+不是「撤销上一步」，是「回到上次提交」。改到一半的文件会被整份改回去。
+
+```bash
+git status                 # 先看改了什么
+git diff 文件名             # 看具体改动
+git checkout -- 文件名      # 确认要丢弃才执行
+```
+
+### 3. 图片版权
+
+`public/img/` 下的例图多是设计师原作（魏因加特、卡森、鲁德尼克等），
+**仅作教学引用**。要商用必须换成自己拍的或取得授权的素材，否则是侵权。
+
+### 4. 图片别太大
+
+单张控制在 **300KB 以内**、宽度 **900px 左右**就够。
+图片总量到 MB 级时，滚动会开始卡（尤其 Y2K 那种带颗粒和发光的页面）。
+
+---
+
+## 六、上线
+
+1. 把 `astro.config.mjs` 里的 `site` 改成真实域名
+2. `npm run build`，把 `dist/` 部署到任意静态托管（Vercel / Cloudflare Pages / Netlify）
+3. 托管平台填：构建命令 `npm run build`，输出目录 `dist`
+
+---
+
+## 七、目录速查
+
+```
+src/
+  content/styles/*.md        每种风格一个文件（内容唯一来源）
+  content.config.ts          内容字段的校验规则
+  layouts/Base.astro         全站外壳：站头、站脚、注入主题
+  pages/index.astro          一级页（介绍站）
+  pages/styles/index.astro   风格库（四宫格）
+  pages/styles/[slug].astro  二级页分发器：按 visual 选择模板
+  components/pages/*.astro   四个独立模板（Brutal / Bauhaus / Swiss / Y2k）
+  styles/tokens.css          设计变量
+  styles/base.css            重置 + 站头站脚
+  styles/themes.css          每个风格的覆盖样式
+public/
+  img/<style>/               各风格例图
+  design/                    MiniMax 出的原始设计稿与 HTML（存档，不参与构建）
+```
