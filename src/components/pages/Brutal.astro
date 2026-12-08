@@ -59,9 +59,30 @@ const sheet = `SHEET ${no}`;
       </div>
     </header>
 
-    <!-- 图文穿插：文字块与图块交替，图不占主导 -->
-    <div class="mix">
-      <section class="module span-7">
+    <!-- 海报墙：四张完整不裁切 -->
+    <section class="posters">
+      <figure class="poster">
+        <img src="/img/brutal/ref-weingart.jpg" alt="Wolfgang Weingart 的 Kunstkredit Basel 1976–77 海报" loading="lazy" />
+        <figcaption><span class="pn">01</span>魏因加特 · Kunstkredit Basel 1976–77</figcaption>
+      </figure>
+      <figure class="poster">
+        <img src="/img/brutal/ref-carson.jpg" alt="David Carson 的 Ray Gun 杂志版式" loading="lazy" />
+        <figcaption><span class="pn">02</span>大卫·卡森 · Ray Gun 版式</figcaption>
+      </figure>
+      <figure class="poster">
+        <img src="/img/brutal/ref-rudnick.jpg" alt="David Rudnick 的 Warehouse Series Turbo 海报" loading="lazy" />
+        <figcaption><span class="pn">03</span>大卫·鲁德尼克 · Warehouse Series</figcaption>
+      </figure>
+      <figure class="poster">
+        <img src="/img/brutal/ref-bbw.jpg" alt="Bloomberg Businessweek 的 Brutal-ism 封面" loading="lazy" />
+        <figcaption><span class="pn">04</span>Bloomberg Businessweek · Brutal-ism</figcaption>
+      </figure>
+    </section>
+    <p class="credit">图片：设计师原作，教学引用</p>
+
+    <!-- 数据：2×2 铺满 -->
+    <div class="mix2">
+      <section class="module">
         <h2 class="module__head">
           <span class="idx">01</span><span class="cn">规格表</span><span class="idx">SPEC</span>
         </h2>
@@ -80,17 +101,7 @@ const sheet = `SHEET ${no}`;
         </div>
       </section>
 
-      <figure class="plate span-5">
-        <img src="/img/brutal/ref-weingart.jpg" alt="Wolfgang Weingart 设计的 Kunstkredit Basel 1976–77 海报" loading="lazy" />
-        <figcaption><span class="pn">01</span>魏因加特 · Kunstkredit Basel 1976–77 海报<br /><span class="credit">图片：设计师原作，教学引用</span></figcaption>
-      </figure>
-
-      <figure class="plate span-5">
-        <img src="/img/brutal/ref-carson.jpg" alt="David Carson 的 Ray Gun 杂志版式" loading="lazy" />
-        <figcaption><span class="pn">02</span>大卫·卡森 · Ray Gun 杂志版式</figcaption>
-      </figure>
-
-      <section class="module span-7">
+      <section class="module">
         <h2 class="module__head">
           <span class="idx">02</span><span class="cn">色板</span><span class="idx">PALETTE</span>
         </h2>
@@ -113,7 +124,7 @@ const sheet = `SHEET ${no}`;
         </div>
       </section>
 
-      <section class="module span-7">
+      <section class="module">
         <h2 class="module__head">
           <span class="idx">03</span><span class="cn">形式特征</span><span class="idx">FEATURES</span>
         </h2>
@@ -126,28 +137,21 @@ const sheet = `SHEET ${no}`;
         </div>
       </section>
 
-      <figure class="plate span-5">
-        <img src="/img/brutal/ref-rudnick.jpg" alt="David Rudnick 的 Warehouse Series Turbo 海报" loading="lazy" />
-        <figcaption><span class="pn">03</span>大卫·鲁德尼克 · Warehouse Series 海报</figcaption>
-      </figure>
-
-      <section class="module span-8">
+      <section class="module">
         <h2 class="module__head">
           <span class="idx">04</span><span class="cn">简介</span><span class="idx">NOTES</span>
         </h2>
         <div class="module__body">
           <div class="notes"><slot /></div>
+          <div class="sheetbox">
+            <span class="big">{nameEn.toUpperCase()}</span>
+            <span class="rule"></span>
+            <span>{sheet}</span>
+            <span>REV.02</span>
+            <span class="dim">{era}</span>
+          </div>
         </div>
       </section>
-
-      <div class="sheetbox span-4">
-        <span class="big">{nameEn.toUpperCase()}</span>
-        <span class="rule"></span>
-        <span>{sheet}</span>
-        <span>REV.02</span>
-        <span class="dim">{era}</span>
-        <span class="dim">{origin}</span>
-      </div>
     </div>
     <div class="marquee">
       <div class="marquee__track">
@@ -990,5 +994,104 @@ const sheet = `SHEET ${no}`;
     font-size: 9.5px;
     letter-spacing: 0.08em;
     color: var(--ink-dim);
+  }
+
+  /* ============================================================
+     海报墙：四张完整不裁切，一屏抓住人
+     ============================================================ */
+  .posters {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+    align-items: start;
+  }
+
+  .poster {
+    margin: 0;
+    border: 3px solid var(--accent);
+    background: #0d0d0d;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .poster img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .poster figcaption {
+    display: flex;
+    gap: 6px;
+    padding: 6px 8px 7px;
+    border-top: 1px solid var(--hair);
+    font-family: var(--mono);
+    font-size: 9.5px;
+    line-height: 1.45;
+    letter-spacing: 0.03em;
+    color: var(--ink-dim);
+  }
+
+  .poster .pn {
+    color: var(--accent);
+  }
+
+  .credit {
+    margin: 8px 0 0;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    color: var(--ink-dim);
+    text-align: right;
+  }
+
+  /* 数据区：2×2 铺满 */
+  .mix2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+    align-items: stretch;
+  }
+
+  .mix2 .module {
+    border: 3px solid var(--accent);
+    background: var(--panel);
+    padding: 10px 12px 12px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mix2 .module__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .mix2 .sheetbox {
+    margin-top: auto;
+  }
+
+  .mix2 .notes {
+    column-count: 2;
+    column-gap: 20px;
+    column-rule: 1px solid var(--hair);
+    margin-bottom: 12px;
+  }
+
+  .mix2 .notes :global(p) {
+    break-inside: avoid;
+  }
+
+  @media (max-width: 1080px) {
+    .posters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 700px) {
+    .mix2 { grid-template-columns: 1fr; }
+    .mix2 .notes { column-count: 1; }
   }
 </style>
