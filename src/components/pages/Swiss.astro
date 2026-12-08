@@ -44,6 +44,10 @@ const sheet = `SHEET ${no} / ${String(total).padStart(2, '0')}`;
           <div><dt>年代</dt><dd>{era}</dd></div>
           <div><dt>发源地</dt><dd>{origin}</dd></div>
         </dl>
+      <figure class="plate slot-hero">
+        <div class="slot slot--img"><img src="/img/swiss/ref-3.jpg" alt="瑞士国际主义版式表格：网格、细线与红色色块" /></div>
+        <figcaption class="cap"><b>图 03</b><span>12 栏网格与单一红块：Müller-Brockmann 那套施工规范的当代版本</span></figcaption>
+      </figure>
       </header>
 
       <figure class="plate slot-a">
@@ -58,10 +62,7 @@ const sheet = `SHEET ${no} / ${String(total).padStart(2, '0')}`;
     </div>
 
     <div class="row">
-      <figure class="plate slot-c">
-        <div class="slot slot--img"><img src="/img/swiss/ref-3.jpg" alt="瑞士国际主义版式表格：网格、细线与红色色块" /></div>
-        <figcaption class="cap"><b>图 03</b><span>12 栏网格与单一红块：Müller-Brockmann 那套施工规范的当代版本</span></figcaption>
-      </figure>
+
 
       <section class="mod spec">
         <h2 class="mod__head"><span class="cn">规格表</span><span class="en">Spec</span></h2>
@@ -264,7 +265,7 @@ const sheet = `SHEET ${no} / ${String(total).padStart(2, '0')}`;
 
   .slot-a { grid-column: 6 / 9; }
   .slot-b { grid-column: 9 / 13; }
-  .slot-c { grid-column: 1 / 5; }
+
 
   .plate {
     margin: 0;
@@ -283,13 +284,32 @@ const sheet = `SHEET ${no} / ${String(total).padStart(2, '0')}`;
     overflow: hidden;
   }
 
+  /* 图位按图片自身比例撑开：不裁切、不撑出多余空白 */
+  .slot--img {
+    flex: 0 0 auto;
+    height: auto;
+    min-height: 0;
+    background: transparent;
+    border: 0;
+    overflow: visible;
+  }
+
   .slot--img img {
     display: block;
     width: 100%;
-    height: 100%;
-    min-height: 248px;
-    object-fit: cover;
-    filter: grayscale(0.15) contrast(1.02);
+    height: auto;
+    object-fit: contain;
+    filter: grayscale(0.12) contrast(1.02);
+  }
+
+  .slot-hero {
+    margin-top: 14px;
+  }
+
+  .slot-hero .slot--img img {
+    max-height: 300px;
+    width: auto;
+    max-width: 100%;
   }
 
   .slot span {
@@ -354,7 +374,7 @@ const sheet = `SHEET ${no} / ${String(total).padStart(2, '0')}`;
     font-weight: 400;
   }
 
-  .spec { grid-column: 5 / 9; }
+  .spec { grid-column: 1 / 7; }
   .spec table {
     width: 100%;
     border-collapse: collapse;
@@ -388,7 +408,7 @@ const sheet = `SHEET ${no} / ${String(total).padStart(2, '0')}`;
     white-space: nowrap;
   }
 
-  .pal { grid-column: 9 / 13; }
+  .pal { grid-column: 7 / 13; }
 
   .pal__list {
     list-style: none;
@@ -532,7 +552,7 @@ const sheet = `SHEET ${no} / ${String(total).padStart(2, '0')}`;
     .hero { grid-column: 1 / 13; }
     .slot-a { grid-column: 1 / 7; }
     .slot-b { grid-column: 7 / 13; }
-    .slot-c { grid-column: 1 / 7; }
+    .slot-hero { grid-column: 1 / 13; }
     .spec { grid-column: 7 / 13; }
     .pal { grid-column: 1 / 7; }
     .feats { grid-column: 7 / 13; }
