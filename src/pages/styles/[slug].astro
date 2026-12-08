@@ -40,7 +40,9 @@ const ticker = [...traits, era, origin, nameEn].join('  ·  ');
   <article class="style">
     <div class="topbar">
       <a class="back" href="/">← 风格库</a>
-      <span class="folio">{no} / {String(total).padStart(2, '0')}</span>
+      <span class="folio">
+        {visual === 'brutal' ? 'SHEET ' : ''}{no} / {String(total).padStart(2, '0')}{visual === 'brutal' ? ' · REV.02' : ''}
+      </span>
     </div>
 
     <div class="grid">
@@ -86,17 +88,45 @@ const ticker = [...traits, era, origin, nameEn].join('  ·  ');
 
         <section class="block">
           <h2 class="label">色板</h2>
-          <ul class="band">
-            {
-              palette.map((color) => (
-                <li class="swatch">
-                  <span class="chip" style={`background:${color.hex}`} />
-                  <span class="hex">{color.hex.toUpperCase()}</span>
-                  <span class="cname">{color.name}</span>
-                </li>
-              ))
-            }
-          </ul>
+          {
+            visual === 'brutal' ? (
+              <table class="band-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>色名</th>
+                    <th>HEX</th>
+                    <th>样块</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {palette.map((color, i) => (
+                    <tr>
+                      <td>{String(i + 1).padStart(2, '0')}</td>
+                      <td>{color.name}</td>
+                      <td>{color.hex.toUpperCase()}</td>
+                      <td>
+                        <span
+                          class="swatch-block"
+                          style={`background:${color.hex}`}
+                        />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : (
+              <ul class="band">
+                {palette.map((color) => (
+                  <li class="swatch">
+                    <span class="chip" style={`background:${color.hex}`} />
+                    <span class="hex">{color.hex.toUpperCase()}</span>
+                    <span class="cname">{color.name}</span>
+                  </li>
+                ))}
+              </ul>
+            )
+          }
         </section>
       </div>
 
@@ -354,6 +384,35 @@ const ticker = [...traits, era, origin, nameEn].join('  ·  ');
     color: var(--muted);
   }
 
+
+  /* ---------- 粗野：色板做成真表格（ID / 色名 / HEX / 样块） ---------- */
+  .band-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--mono);
+    font-size: 10px;
+  }
+
+  .band-table th,
+  .band-table td {
+    padding: 5px 6px;
+    border: 2px solid #141414;
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  .band-table th {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .band-table .swatch-block {
+    display: block;
+    width: 100%;
+    height: 20px;
+    border: 1px solid #141414;
+  }
   /* ---------- 形式特征 ---------- */
   .traits {
     margin: 0;
