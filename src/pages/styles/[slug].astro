@@ -37,7 +37,7 @@ const ticker = [...traits, era, origin, nameEn].join('  ·  ');
 ---
 
 <Base title={`${name} · 美学风格分享站`} description={tagline} visual={visual}>
-  <article class={`style${visual === 'y2k' ? ' style--dash' : ''}`}>
+  <article class={`style${visual === 'y2k' ? ' style--dash' : ''}${visual === 'bauhaus' ? ' style--strip' : ''}`}>
     <div class="topbar">
       <a class="back" href="/">← 风格库</a>
       <span class="folio">
@@ -610,5 +610,66 @@ const ticker = [...traits, era, origin, nameEn].join('  ·  ');
   .style--dash .prose :global(p) {
     font-size: 11px;
     line-height: 1.65;
+  }
+
+  /* ============================================================
+     包豪斯：按 MiniMax v3 稿把下方数据排成「四栏条带」
+     规格 / 色板 / 形式特征 / 简介 并排，一屏看完
+     ============================================================ */
+  @media (min-width: 901px) {
+    .style--strip .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-areas:
+        "hero hero hero hero"
+        "art art art art"
+        "spec band traits prose";
+      gap: 0;
+      border-top: 2px solid #111;
+    }
+
+    .style--strip .col {
+      display: contents;
+    }
+
+    .style--strip .hero {
+      grid-area: hero;
+      padding-bottom: 14px;
+    }
+
+    .style--strip .col--left > .block:nth-of-type(1) {
+      grid-area: spec;
+    }
+
+    .style--strip .col--left > .block:nth-of-type(2) {
+      grid-area: band;
+    }
+
+    .style--strip .col--right > .block:nth-of-type(2) {
+      grid-area: traits;
+    }
+
+    .style--strip .col--right > .block:nth-of-type(3) {
+      grid-area: prose;
+    }
+
+    /* 样式稿：独立一条通栏，放在标题和数据条带之间 */
+    .style--strip .col--right > .block:nth-of-type(1) {
+      grid-area: art;
+    }
+
+    .style--strip .block {
+      padding: 10px 12px;
+      border-left: 2px solid #111;
+    }
+
+    .style--strip .block:first-of-type {
+      border-left: 0;
+    }
+
+    .style--strip .specimen {
+      height: 200px;
+      margin-top: 0;
+    }
   }
 </style>
