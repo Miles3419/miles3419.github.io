@@ -27,27 +27,35 @@ const tailShort = y2.slice(-2);
   <main class="page">
     <div class="tribar"><span class="r"></span><span class="y"></span><span class="b"></span></div>
 
-    <header class="head">
-      <div class="head__main">
-        <h1 class="head__title">{name}</h1>
-        <p class="head__latin">{nameEn.toUpperCase()}</p>
-        <p class="head__tag">{tagline}</p>
-        <dl class="head__meta">
-          <div><dt>年代</dt><dd>{era}</dd></div>
-          <div><dt>发源地</dt><dd>{origin}</dd></div>
-        </dl>
-      </div>
-
-      <div class="head__side">
-        <div class="rows">
-          <b>WEIMAR</b> 1919<br />
-          <b>DESSAU</b> 1925<br />
-          <b>BERLIN</b> 1932
-        </div>
-        <div class="year">{headShort}<i>{y1.slice(-2)}</i>—{tailShort}</div>
-        <div class="tri"></div>
-      </div>
+    <header class="hero-bar">
+      <h1 class="hero-bar__title">{name}</h1>
+      <p class="hero-bar__latin">{nameEn.toUpperCase()}</p>
+      <p class="hero-bar__tag">{tagline}</p>
+      <p class="hero-bar__meta">{era} · {origin}</p>
     </header>
+
+    <!-- 首屏：作品先出 -->
+    <section class="block plates">
+      <h2 class="block__head"><span class="sq"></span><span class="cn">图例</span><span class="en">Plates</span></h2>
+      <div class="plates__row">
+        <figure class="plate">
+          <img src="/img/bauhaus/ref-1.jpg" alt="BAUHAUS AUSSTELLUNG 1923 展览海报，对角线构成" loading="lazy" />
+          <figcaption class="plate__cap"><span class="sq"></span><span>图 01 — 展览海报：黑对角线切分版面，红黄蓝三色块咬合</span></figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="/img/bauhaus/ref-2.jpg" alt="GRAPHIC DESIGN 符号表海报，几何图形网格" loading="lazy" />
+          <figcaption class="plate__cap"><span class="sq"></span><span>图 02 — 符号表：圆、方、三角与条纹排成方格，重复而不对称</span></figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="/img/bauhaus/ref-3.jpg" alt="四联包豪斯展览海报合集" loading="lazy" />
+          <figcaption class="plate__cap"><span class="sq"></span><span>图 03 — 四联海报：同一套几何语法，四种构图分配</span></figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="/img/bauhaus/ref-4.jpg" alt="包豪斯家具与灯具海报，蓝黄红三色分区" loading="lazy" />
+          <figcaption class="plate__cap"><span class="sq"></span><span>图 04 — 家具与灯具：色块分区 + 单线勾物，功能即装饰</span></figcaption>
+        </figure>
+      </div>
+    </section>
 
     <section class="collage" aria-label="几何构成拼贴">
       <span class="g v" style="left:8%;"></span>
@@ -116,27 +124,7 @@ const tailShort = y2.slice(-2);
       <div class="notes__body"><slot /></div>
     </section>
 
-    <section class="block plates">
-      <h2 class="block__head"><span class="sq"></span><span class="cn">图例</span><span class="en">Plates</span></h2>
-      <div class="plates__row">
-        <figure class="plate">
-          <img src="/img/bauhaus/ref-1.jpg" alt="BAUHAUS AUSSTELLUNG 1923 展览海报，对角线构成" loading="lazy" />
-          <figcaption class="plate__cap"><span class="sq"></span><span>图 01 — 展览海报：黑对角线切分版面，红黄蓝三色块咬合</span></figcaption>
-        </figure>
-        <figure class="plate">
-          <img src="/img/bauhaus/ref-2.jpg" alt="GRAPHIC DESIGN 符号表海报，几何图形网格" loading="lazy" />
-          <figcaption class="plate__cap"><span class="sq"></span><span>图 02 — 符号表：圆、方、三角与条纹排成方格，重复而不对称</span></figcaption>
-        </figure>
-        <figure class="plate">
-          <img src="/img/bauhaus/ref-3.jpg" alt="四联包豪斯展览海报合集" loading="lazy" />
-          <figcaption class="plate__cap"><span class="sq"></span><span>图 03 — 四联海报：同一套几何语法，四种构图分配</span></figcaption>
-        </figure>
-        <figure class="plate">
-          <img src="/img/bauhaus/ref-4.jpg" alt="包豪斯家具与灯具海报，蓝黄红三色分区" loading="lazy" />
-          <figcaption class="plate__cap"><span class="sq"></span><span>图 04 — 家具与灯具：色块分区 + 单线勾物，功能即装饰</span></figcaption>
-        </figure>
-      </div>
-    </section>
+
 
     <div class="ticker">
       <div class="ticker__marks"><span class="r"></span><span class="y"></span><span class="b"></span></div>
@@ -681,4 +669,49 @@ const tailShort = y2.slice(-2);
   @media (max-width: 720px) {
     .plates__row { grid-template-columns: 1fr; }
   }
+
+  /* ---------- 首屏：紧凑标题条（作品优先） ---------- */
+  .hero-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 18px;
+    padding: 10px 0 12px;
+    border-bottom: var(--rule);
+    margin-bottom: 14px;
+  }
+
+  .hero-bar__title {
+    margin: 0;
+    font-size: clamp(34px, 4.4vw, 52px);
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-bar__latin {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.42em;
+    color: var(--red);
+  }
+
+  .hero-bar__tag {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    padding-left: 10px;
+    border-left: 4px solid var(--red);
+  }
+
+  .hero-bar__meta {
+    margin: 0 0 0 auto;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+    opacity: 0.75;
+  }
+
+  .plates { margin-bottom: 18px; }
 </style>
