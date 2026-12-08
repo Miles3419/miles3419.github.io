@@ -479,3 +479,131 @@
 [data-visual="y2k"] .chip {
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
 }
+/* ============================================================
+   按 MiniMax 设计稿对齐：粗野（数据表/控制台）与 Y2K（玻璃面板）
+   ============================================================ */
+
+/* --- 粗野：荧光笔压在定位句上 --- */
+[data-visual="brutal"] .tagline {
+  display: inline;
+  box-shadow: inset 0 -0.4em 0 #e8e35a;
+  padding: 0 2px;
+}
+
+/* 粗野：规格表做成真表格的感觉（表头线加粗） */
+[data-visual="brutal"] .specs {
+  border-top: 3px solid #141414;
+}
+
+[data-visual="brutal"] .specs > div {
+  border-bottom: 1px solid #141414;
+}
+
+/* 粗野：样式稿改成"控制台"——去掉混凝土板，换成等宽代码 + 输入条 + 按钮 */
+[data-visual="brutal"] .specimen--brutal {
+  background: #8a8b8c;
+  border: 4px solid #141414;
+}
+
+[data-visual="brutal"] .specimen--brutal > .br-slab {
+  display: none;
+}
+
+[data-visual="brutal"] .br-type {
+  left: 16px;
+  top: 18px;
+  bottom: auto;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-transform: none;
+  mix-blend-mode: normal;
+  color: #141414;
+}
+
+[data-visual="brutal"] .br-type::before {
+  content: "</> 系统默认字体 + 等宽 Courier\n";
+  white-space: pre;
+  display: block;
+  margin-bottom: 10px;
+}
+
+/* 两条"输入框" */
+[data-visual="brutal"] .specimen--brutal::before {
+  content: "提交";
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  width: 64px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  background: #cfccc3;
+  border: 2px solid #141414;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: #141414;
+}
+
+[data-visual="brutal"] .specimen--brutal::after {
+  content: "了解更多";
+  position: absolute;
+  left: 92px;
+  bottom: 16px;
+  width: 96px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #141414;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: #141414;
+}
+
+/* --- Y2K：右栏三块做成玻璃面板 --- */
+[data-visual="y2k"] .col--right > .block {
+  padding: 14px;
+  border: 1px solid rgba(0, 229, 255, 0.28);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 28px rgba(0, 229, 255, 0.08);
+}
+
+/* Y2K：年代 / 发源地做成胶囊 */
+[data-visual="y2k"] .metaline span {
+  padding: 3px 10px;
+  border: 1px solid rgba(0, 229, 255, 0.45);
+  border-radius: 999px;
+  background: rgba(0, 229, 255, 0.08);
+  color: #bff4ff;
+}
+
+/* Y2K：样式稿里补一个 START 按钮 */
+[data-visual="y2k"] .specimen--y2k::after {
+  content: "START UP";
+  position: absolute;
+  right: 7%;
+  bottom: 12%;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 229, 255, 0.85);
+  background: rgba(0, 229, 255, 0.14);
+  color: #d6fbff;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.45);
+}
+/* 修正：控制台标签不要多出换行符，也不显示 "Concrete" 原文 */
+[data-visual="brutal"] .br-type {
+  font-size: 0;
+}
+
+[data-visual="brutal"] .br-type::before {
+  content: "</> 系统默认字体 + 等宽 Courier";
+  font-size: 13px;
+  margin-bottom: 0;
+}
