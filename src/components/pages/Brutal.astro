@@ -134,17 +134,11 @@ const sheet = `SHEET ${no}`;
       </div>
 
             <aside class="rail">
-        <figure class="plate">
-          <img src="/img/brutal/brutal-1.jpg" alt="粗野主义高层建筑仰视，混凝土表面有模板孔洞" loading="lazy" />
-          <figcaption><span class="pn">01</span>高层仰视 · 模板孔洞</figcaption>
+        <figure class="plate plate--empty"><div class="ph"><span>待补图</span></div><figcaption><span class="pn">01</span>高层仰视 · 模板孔洞</figcaption>
         </figure>
-        <figure class="plate">
-          <img src="/img/brutal/brutal-2.jpg" alt="混凝土阳台重复单元的斜向阴影" loading="lazy" />
-          <figcaption><span class="pn">02</span>重复单元 · 斜向硬阴影</figcaption>
+        <figure class="plate plate--empty"><div class="ph"><span>待补图</span></div><figcaption><span class="pn">02</span>重复单元 · 斜向硬阴影</figcaption>
         </figure>
-        <figure class="plate">
-          <img src="/img/brutal/brutal-3.jpg" alt="粗野主义公共建筑立面，天空占上方三分之一" loading="lazy" />
-          <figcaption><span class="pn">03</span>公共立面 · 天空占三分之一</figcaption>
+        <figure class="plate plate--empty"><div class="ph"><span>待补图</span></div><figcaption><span class="pn">03</span>公共立面 · 天空占三分之一</figcaption>
         </figure>
       </aside>
     </div>
@@ -746,5 +740,42 @@ const sheet = `SHEET ${no}`;
       flex: 1 1 0;
       min-width: 0;
     }
+  }
+
+  /* 空图位：等用户给图后直接换成 <img> */
+  .plate--empty .ph {
+    display: grid;
+    place-items: center;
+    height: 140px;
+    border-bottom: 1px solid var(--hair);
+    background: repeating-linear-gradient(
+      45deg,
+      rgba(217, 214, 207, 0.05) 0 6px,
+      transparent 6px 12px
+    );
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--ink-dim);
+  }
+
+  /* 03 形式特征：把三条特征撑满模块高度，吃掉底部空白 */
+  .features {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .features :global(li) {
+    flex: 1;
+    align-items: center;
+    font-size: 15px;
+    padding: 0;
+  }
+
+  .features .n {
+    height: 22px;
+    padding: 2px 7px 0;
+    font-size: 12px;
   }
 </style>
