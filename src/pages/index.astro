@@ -6,307 +6,333 @@ const styles = (await getCollection('styles')).sort(
   (a, b) => a.data.order - b.data.order
 );
 
-/** 每个风格在首页上的"封面图" */
-const cover: Record<string, { img: string; alt: string }> = {
-  brutal: { img: '/img/brutal/ref-weingart.jpg', alt: '魏因加特海报' },
-  bauhaus: { img: '/img/bauhaus/ref-1.jpg', alt: '包豪斯展览海报' },
-  swiss: { img: '/img/swiss/ref-1.jpg', alt: '瑞士网格海报' },
-  y2k: { img: '/img/y2k/ref-1.jpg', alt: 'Y2K 荧光海报' },
-};
+const total = styles.length;
+const traits = styles.reduce((n, s) => n + s.data.traits.length, 0);
 ---
 
-<Base title="美学风格分享站 · 四种风格，四种语法" visual="editorial">
-  <section class="quad">
-    {
-      styles.map((s, i) => {
-        const d = s.data;
-        const no = String(i + 1).padStart(2, '0');
-        const c = cover[d.visual] ?? { img: '', alt: '' };
-        return (
-          <a class={`cell cell--${d.visual}`} href={`/styles/${s.id}/`}>
-            <div class="cell__text">
-              <p class="cell__no">
-                <span>{no}</span>
-                <span>{d.visual.toUpperCase()}</span>
-              </p>
-              <h2 class="cell__name">{d.name}</h2>
-              <p class="cell__en">{d.nameEn}</p>
-              <p class="cell__tag">{d.tagline}</p>
-              <p class="cell__meta">
-                {d.era} · {d.origin}
-              </p>
-              <p class="cell__go">进入 <span>→</span></p>
-            </div>
-            <div class="cell__art">
-              <img src={c.img} alt={c.alt} loading="lazy" />
-            </div>
-          </a>
-        );
-      })
-    }
+<Base title="美学风格分享站 · 把「美」拆成可以抄的参数">
+  <!-- ① 开头：这是什么 -->
+  <section class="hero">
+    <p class="kicker">Vol. 01 · {String(total).padStart(2, '0')} 种风格 · 持续增补</p>
+    <h1>把「美」拆成<br />可以抄的参数</h1>
+    <p class="lede">
+      这里不做风格赏析，只做拆解：一种风格长什么样、由哪几个参数构成、
+      怎么在自己的东西里复现。每种风格一页，看完就能上手。
+    </p>
+    <p class="cta">
+      <a class="btn" href="/styles/">进入风格库 <span>→</span></a>
+      <span class="cta__note">目前 {total} 种：包豪斯 / 瑞士国际主义 / Y2K / 粗野主义</span>
+    </p>
+  </section>
+
+  <!-- ② 怎么用 -->
+  <section class="how">
+    <h2 class="sec">怎么用这一站</h2>
+    <ol class="steps">
+      <li>
+        <span class="n">01</span>
+        <h3>先认</h3>
+        <p>每个风格页顶部都有一句定位和一张样式稿：先弄清它解决什么问题、长什么样。</p>
+      </li>
+      <li>
+        <span class="n">02</span>
+        <h3>再看参数</h3>
+        <p>色板给十六进制、规格表给字体与代表作、形式特征给五条可执行的判断标准。</p>
+      </li>
+      <li>
+        <span class="n">03</span>
+        <h3>最后抄</h3>
+        <p>照着色板和五条特征做，基本不会跑偏；每页末尾还有「容易翻车的地方」。</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ③ 四个风格 -->
+  <section class="index">
+    <h2 class="sec">风格库</h2>
+    <ul class="rows">
+      {
+        styles.map((s, i) => (
+          <li>
+            <a href={`/styles/${s.id}/`}>
+              <span class="no">{String(i + 1).padStart(2, '0')}</span>
+              <span class="nm">{s.data.name}</span>
+              <span class="en">{s.data.nameEn}</span>
+              <span class="era">{s.data.era}</span>
+              <span class="chips">
+                {s.data.palette.slice(0, 4).map((c) => (
+                  <i style={`background:${c.hex}`} />
+                ))}
+              </span>
+              <span class="arrow">→</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="index__meta">
+      共 {total} 种风格 · {traits} 条形式特征 · 每条都可以直接拿去对照自己的作品
+    </p>
+  </section>
+
+  <!-- ④ 诚实说明 -->
+  <section class="about" id="about">
+    <h2 class="sec">关于这一站</h2>
+    <div class="about__body">
+      <p>
+        这是一个还在长的个人项目。内容手工整理，风格页的视觉各自模仿它描述的那套语言——
+        包豪斯页是包豪斯的版式，瑞士页是瑞士的网格，Y2K 页是 Y2K 的质感。
+      </p>
+      <p>
+        页内例图用的是设计师原作（魏因加特、卡森、鲁德尼克等），仅作教学引用；
+        如果你要把它用于商业项目，请替换成自己拍的照片或取得授权的素材。
+      </p>
+      <p class="about__next">
+        下一步：继续加风格、补每页的实拍例图、把「怎么抄」写成可以复制的代码片段。
+      </p>
+    </div>
   </section>
 </Base>
 
 <style>
-  /* ============ 首屏四宫格：一屏看懂四种风格 ============ */
-  .quad {
-    /* 满版出血：四宫格贴到窗口边缘 */
-    width: 100vw;
-    margin-left: calc(50% - 50vw);
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr;
-    min-height: calc(100vh - 120px);
-    border-top: 1px solid var(--rule);
-    border-left: 1px solid var(--rule);
+  /* ---------- ① 开头 ---------- */
+  .hero {
+    padding: var(--space-4) 0 var(--space-5);
+    border-bottom: var(--rule);
   }
 
-  .cell {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr);
-    gap: 18px;
-    align-items: stretch;
-    padding: 22px 20px 18px;
-    border-right: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
-    overflow: hidden;
-    text-decoration: none;
-  }
-
-  .cell__text {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
-
-  .cell__no {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    margin: 0;
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.22em;
-    opacity: 0.7;
-  }
-
-  .cell__name {
-    margin: 10px 0 0;
-    font-size: clamp(30px, 3.2vw, 46px);
-    line-height: 1;
-    font-weight: 800;
+  .hero h1 {
+    margin: var(--space-2) 0 0;
+    font-family: var(--serif);
+    font-size: clamp(38px, 5.6vw, 72px);
+    line-height: 0.98;
+    font-weight: 600;
     letter-spacing: -0.02em;
   }
 
-  .cell__en {
-    margin: 8px 0 0;
-    font-family: var(--mono);
-    font-size: 10.5px;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    opacity: 0.65;
+  .lede {
+    max-width: 40ch;
+    margin: var(--space-3) 0 0;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text-soft);
   }
 
-  .cell__tag {
-    margin: 14px 0 0;
-    font-size: 13.5px;
-    line-height: 1.55;
-    max-width: 24ch;
+  .cta {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: var(--space-3) 0 0;
   }
 
-  .cell__meta {
-    margin: 10px 0 0;
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.04em;
-    opacity: 0.6;
-  }
-
-  .cell__go {
-    margin: auto 0 0;
-    padding-top: 14px;
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 16px;
+    border: 1px solid var(--ink);
     font-family: var(--mono);
     font-size: 11px;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
   }
 
-  .cell__go span {
-    display: inline-block;
+  .btn span {
     transition: transform 0.2s ease;
   }
 
-  .cell:hover .cell__go span {
-    transform: translateX(6px);
+  .btn:hover {
+    background: var(--ink);
+    color: var(--paper);
   }
 
-  .cell__art {
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    min-width: 0;
-    overflow: hidden;
+  .btn:hover span {
+    transform: translateX(5px);
   }
 
-  .cell__art img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    max-height: 100%;
-    object-fit: cover;
-    object-position: center top;
-    transition: transform 0.4s ease;
+  .cta__note {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    color: var(--muted);
   }
 
-  .cell:hover .cell__art img {
-    transform: scale(1.03);
-  }
-
-  /* ---------- 粗野：红底黑字白框 ---------- */
-  .cell--brutal {
-    background: #c8102e;
-    color: #0a0a0a;
-  }
-
-  .cell--brutal .cell__name {
+  /* ---------- 区块标题 ---------- */
+  .sec {
+    margin: 0 0 var(--space-2);
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
-    letter-spacing: -0.03em;
+    color: var(--muted);
   }
 
-  .cell--brutal .cell__art img {
-    border: 3px solid #0a0a0a;
-    box-shadow: 7px 7px 0 #0a0a0a;
+  /* ---------- ② 怎么用 ---------- */
+  .how {
+    padding: var(--space-4) 0;
+    border-bottom: var(--rule);
   }
 
-  /* ---------- 包豪斯：米白 + 三原色 ---------- */
-  .cell--bauhaus {
-    background: #f5f3ef;
-    color: #1a1a1a;
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  .cell--bauhaus .cell__no span:first-child {
-    display: inline-grid;
-    place-items: center;
-    width: 20px;
-    height: 20px;
-    background: #d62828;
-    color: #f5f3ef;
-    border-radius: 50%;
+  .steps li {
+    padding-top: 10px;
+    border-top: 2px solid var(--ink);
   }
 
-  .cell--bauhaus .cell__art img {
-    border: 2px solid #1a1a1a;
+  .steps .n {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--accent);
   }
 
-  .cell--bauhaus .cell__go {
-    color: #1b4d9b;
-    font-weight: 700;
+  .steps h3 {
+    margin: 6px 0 0;
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 600;
   }
 
-  /* ---------- 瑞士：白底 + 细网格 + 红块 ---------- */
-  .cell--swiss {
-    background: #ffffff;
-    color: #111111;
+  .steps p {
+    margin: 8px 0 0;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--text-soft);
   }
 
-  .cell--swiss::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background-image: repeating-linear-gradient(
-      to right,
-      #ececec 0 1px,
-      transparent 1px 8.3333%
-    );
+  /* ---------- ③ 风格库 ---------- */
+  .index {
+    padding: var(--space-4) 0;
+    border-bottom: var(--rule);
   }
 
-  .cell--swiss .cell__text,
-  .cell--swiss .cell__art {
-    position: relative;
-    z-index: 1;
+  .rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: var(--rule);
   }
 
-  .cell--swiss .cell__name {
-    font-weight: 800;
-    letter-spacing: -0.04em;
+  .rows a {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1.4fr) minmax(0, 1fr) 130px 96px 20px;
+    gap: var(--space-2);
+    align-items: baseline;
+    padding: 12px 0;
+    border-bottom: var(--rule);
   }
 
-  .cell--swiss .cell__no span:first-child {
-    color: #e2231a;
+  .rows a:hover {
+    background: rgba(0, 0, 0, 0.03);
   }
 
-  .cell--swiss .cell__art img {
-    border: 1px solid #111111;
+  .rows a:hover .nm {
+    color: var(--accent);
   }
 
-  /* ---------- Y2K：黑底 + 酸黄绿 ---------- */
-  .cell--y2k {
-    background: #0b0b08;
-    color: #d9e6b8;
+  .no,
+  .en,
+  .era {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
   }
 
-  .cell--y2k::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.22;
-    mix-blend-mode: overlay;
-    background-image:
-      radial-gradient(rgba(255, 255, 255, 0.8) 0.5px, transparent 0.6px),
-      radial-gradient(rgba(0, 0, 0, 0.9) 0.5px, transparent 0.6px);
-    background-size: 3px 3px, 4px 4px;
+  .nm {
+    font-family: var(--serif);
+    font-size: 19px;
+    transition: color 0.15s ease;
   }
 
-  .cell--y2k .cell__text,
-  .cell--y2k .cell__art {
-    position: relative;
-    z-index: 1;
+  .chips {
+    display: flex;
+    gap: 3px;
+    align-self: center;
   }
 
-  .cell--y2k .cell__name {
-    background-image: linear-gradient(
-      180deg,
-      #ffffff 0%,
-      #f0ffb0 20%,
-      #d4ff00 42%,
-      #5c6b0a 50%,
-      #f6ffd8 56%,
-      #b9d400 78%,
-      #6f7f00 100%
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    filter: drop-shadow(0 0 18px rgba(212, 255, 0, 0.35));
+  .chips i {
+    display: block;
+    width: 16px;
+    height: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.18);
   }
 
-  .cell--y2k .cell__go {
-    color: #d4ff00;
+  .arrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
   }
 
-  .cell--y2k .cell__art img {
-    border-radius: 10px;
-    border: 1px solid rgba(212, 255, 0, 0.5);
-    box-shadow: 0 0 26px rgba(212, 255, 0, 0.25);
+  .index__meta {
+    margin: 10px 0 0;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    color: var(--muted);
   }
 
-  /* ---------- 窄屏：单列 ---------- */
-  @media (max-width: 1000px) {
-    .quad {
+  /* ---------- ④ 关于 ---------- */
+  .about {
+    padding: var(--space-4) 0 var(--space-5);
+  }
+
+  .about__body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2) var(--space-4);
+    max-width: 900px;
+  }
+
+  .about__body p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: var(--text-soft);
+  }
+
+  .about__next {
+    grid-column: 1 / -1;
+    padding-top: var(--space-2);
+    border-top: var(--rule);
+    font-family: var(--mono);
+    font-size: 11px !important;
+    color: var(--muted) !important;
+  }
+
+  @media (max-width: 900px) {
+    .steps {
       grid-template-columns: 1fr;
-      grid-template-rows: repeat(4, minmax(320px, auto));
-      min-height: 0;
+      gap: var(--space-3);
     }
-  }
 
-  @media (max-width: 640px) {
-    .cell {
+    .rows a {
+      grid-template-columns: 32px minmax(0, 1fr) 20px;
+      grid-template-areas:
+        'no nm arrow'
+        'no en arrow';
+      row-gap: 2px;
+    }
+
+    .rows .no { grid-area: no; }
+    .rows .nm { grid-area: nm; }
+    .rows .en { grid-area: en; }
+    .rows .arrow { grid-area: arrow; }
+    .rows .era,
+    .rows .chips { display: none; }
+
+    .about__body {
       grid-template-columns: 1fr;
-      grid-template-rows: 200px auto;
-      padding: 18px 16px 16px;
     }
   }
 </style>
