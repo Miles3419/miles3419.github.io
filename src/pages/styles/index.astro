@@ -45,6 +45,12 @@ const cover: Record<string, { img: string; alt: string }> = {
       })
     }
   </section>
+
+  <!-- 过渡条：接住最下面两格的底色，向下渐隐成纸色 -->
+  <div class="fade" aria-hidden="true">
+    <span class="fade__y2k"></span>
+    <span class="fade__brutal"></span>
+  </div>
 </Base>
 
 <style>
@@ -287,6 +293,27 @@ const cover: Record<string, { img: string; alt: string }> = {
     border-radius: 10px;
     border: 1px solid rgba(212, 255, 0, 0.5);
     box-shadow: 0 0 26px rgba(212, 255, 0, 0.25);
+  }
+
+  /* ---------- 过渡条：两列各自从上方格子的底色渐隐到纸色 ---------- */
+  .fade {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 76px;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+  }
+
+  .fade span {
+    display: block;
+  }
+
+  .fade__y2k {
+    background: linear-gradient(180deg, #0b0b08 0%, #0b0b08 30%, rgba(11, 11, 8, 0.5) 62%, #faf9f6 100%);
+  }
+
+  .fade__brutal {
+    background: linear-gradient(180deg, #c8102e 0%, #c8102e 30%, rgba(200, 16, 46, 0.5) 62%, #faf9f6 100%);
   }
 
   /* ---------- 窄屏：单列 ---------- */
