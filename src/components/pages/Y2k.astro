@@ -614,4 +614,33 @@ body::before{
     border-radius: 3px;
     box-shadow: 0 0 14px rgba(212, 255, 0, 0.5);
   }
+
+  /* ---------- 可读性修正：图注太小太暗，被颗粒吃掉 ---------- */
+  .cap {
+    font-size: 12.5px !important;
+    line-height: 1.7 !important;
+    color: #f0f7e2 !important;
+    letter-spacing: 0.01em !important;
+    background: rgba(6, 7, 4, 0.82);
+    border-left: 2px solid rgba(212, 255, 0, 0.6);
+    padding: 7px 9px 8px;
+    border-radius: 0 4px 4px 0;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
+  }
+
+  .cap b {
+    color: #d4ff00 !important;
+    font-size: 11px !important;
+    letter-spacing: 0.06em;
+    padding: 1px 5px;
+    border: 1px solid rgba(212, 255, 0, 0.45);
+    border-radius: 3px;
+    background: rgba(212, 255, 0, 0.08);
+  }
+
+  /* 图注所在区域不叠颗粒，保证字干净 */
+  .plate {
+    position: relative;
+    z-index: 2;
+  }
 </style>
