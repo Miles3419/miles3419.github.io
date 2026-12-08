@@ -46,11 +46,20 @@ const ticker = [...traits, era, origin, nameEn].join('  ·  ');
 
     <!-- ① 标题 + 规格：一屏上半部分说清"是什么" -->
     <div class="head">
-      <header class="masthead">
+      <header class="hero">
         <p class="kicker">{era} · {origin}</p>
-        <h1>{name}</h1>
+        <h1 class="hero__title">{name}</h1>
         <p class="en">{nameEn}</p>
         <p class="tagline">{tagline}</p>
+        {
+          visual === 'y2k' && (
+            <div class="hero__pills">
+              <span>{era}</span>
+              <span>NO. {no}</span>
+              <span>ONLINE</span>
+            </div>
+          )
+        }
       </header>
 
       <aside class="specs">
@@ -210,7 +219,7 @@ const ticker = [...traits, era, origin, nameEn].join('  ·  ');
     padding: var(--space-3) 0 var(--space-2);
   }
 
-  h1 {
+  .hero__title {
     margin: 6px 0 0;
     font-family: var(--serif);
     font-size: clamp(34px, 4.2vw, 52px);
@@ -360,9 +369,7 @@ const ticker = [...traits, era, origin, nameEn].join('  ·  ');
 
   /* 杂志式双栏：长文在两栏里流动，页面更"满" */
   .prose {
-    column-count: 2;
-    column-gap: var(--space-4);
-    column-rule: var(--line);
+    column-count: 1;
   }
 
   .prose :global(p) {

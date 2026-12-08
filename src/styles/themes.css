@@ -357,3 +357,129 @@
 
 
 
+
+/* ============================================================
+   主题级标题区：每个风格的第一眼，必须一眼认出来
+   ============================================================ */
+
+/* 包豪斯：三原色横条 + 方形符号 */
+[data-visual="bauhaus"] .hero {
+  position: relative;
+}
+
+[data-visual="bauhaus"] .hero::after {
+  content: "";
+  display: block;
+  height: 16px;
+  margin-top: 16px;
+  background: linear-gradient(
+    90deg,
+    #d62828 0 33.333%,
+    #f4c430 33.333% 66.666%,
+    #1b4d9b 66.666% 100%
+  );
+}
+
+[data-visual="bauhaus"] .kicker::before {
+  content: "■ ";
+  color: #d62828;
+}
+
+[data-visual="bauhaus"] .hero__title {
+  letter-spacing: -0.035em;
+}
+
+/* 瑞士：可见的竖网格 + 一枚红色方块 */
+[data-visual="swiss"] .hero {
+  background-image: repeating-linear-gradient(
+    to right,
+    #e8e8e8 0 1px,
+    transparent 1px 8.3333%
+  );
+}
+
+[data-visual="swiss"] .hero::after {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 10px;
+  margin-top: 16px;
+  background: #e2231a;
+}
+
+[data-visual="swiss"] .hero__title {
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+
+/* Y2K：铬合金渐变字 + 胶囊标签 */
+[data-visual="y2k"] .hero__title {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #cfd8ea 40%,
+    #7d879c 52%,
+    #eef3ff 62%,
+    #9aa3b8 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 20px rgba(0, 229, 255, 0.35));
+}
+
+[data-visual="y2k"] .hero__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+[data-visual="y2k"] .hero__pills span {
+  padding: 4px 12px;
+  border: 1px solid rgba(0, 229, 255, 0.55);
+  border-radius: 999px;
+  background: rgba(0, 229, 255, 0.08);
+  color: #bff4ff;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* 粗野：标题装进黑框，荧光笔压在字上，硬阴影 */
+[data-visual="brutal"] .hero {
+  padding: 14px 16px 18px;
+  border: 3px solid #141414;
+  background: #d8d5cd;
+  box-shadow: 7px 7px 0 #141414;
+}
+
+[data-visual="brutal"] .hero__title {
+  display: inline-block;
+  box-shadow: inset 0 -0.36em 0 #e8e35a;
+}
+
+[data-visual="brutal"] .kicker {
+  text-transform: uppercase;
+}
+
+/* 主题级微调：让数据区也带上各自的性格 */
+[data-visual="y2k"] .band,
+[data-visual="y2k"] .traits {
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+[data-visual="y2k"] .chip {
+  border-radius: 6px;
+}
+
+[data-visual="bauhaus"] .t-no {
+  font-weight: 700;
+}
+/* Y2K：深底上的黑卡会"消失"，给每块色卡一圈内描边 */
+[data-visual="y2k"] .chip {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
