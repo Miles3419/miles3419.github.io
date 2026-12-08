@@ -81,13 +81,13 @@ const sheet = `SHEET ${no}`;
       </section>
 
       <figure class="plate span-5">
-        <div class="ph"><span>图 01 待补</span></div>
-        <figcaption><span class="pn">01</span>高层仰视 · 模板孔洞与竖向体量</figcaption>
+        <img src="/img/brutal/ref-weingart.jpg" alt="Wolfgang Weingart 设计的 Kunstkredit Basel 1976–77 海报" loading="lazy" />
+        <figcaption><span class="pn">01</span>魏因加特 · Kunstkredit Basel 1976–77 海报<br /><span class="credit">图片：设计师原作，教学引用</span></figcaption>
       </figure>
 
       <figure class="plate span-5">
-        <div class="ph"><span>图 02 待补</span></div>
-        <figcaption><span class="pn">02</span>重复单元 · 斜向硬阴影</figcaption>
+        <img src="/img/brutal/ref-carson.jpg" alt="David Carson 的 Ray Gun 杂志版式" loading="lazy" />
+        <figcaption><span class="pn">02</span>大卫·卡森 · Ray Gun 杂志版式</figcaption>
       </figure>
 
       <section class="module span-7">
@@ -127,8 +127,8 @@ const sheet = `SHEET ${no}`;
       </section>
 
       <figure class="plate span-5">
-        <div class="ph"><span>图 03 待补</span></div>
-        <figcaption><span class="pn">03</span>公共立面 · 天空占三分之一</figcaption>
+        <img src="/img/brutal/ref-rudnick.jpg" alt="David Rudnick 的 Warehouse Series Turbo 海报" loading="lazy" />
+        <figcaption><span class="pn">03</span>大卫·鲁德尼克 · Warehouse Series 海报</figcaption>
       </figure>
 
       <section class="module span-8">
@@ -937,9 +937,9 @@ const sheet = `SHEET ${no}`;
   .mix .plate img {
     display: block;
     width: 100%;
-    flex: 1;
-    min-height: 150px;
+    height: 230px;
     object-fit: cover;
+    object-position: center top;
     filter: grayscale(0.3) contrast(1.05);
   }
 
@@ -979,5 +979,16 @@ const sheet = `SHEET ${no}`;
     .mix { grid-template-columns: repeat(6, minmax(0, 1fr)); }
     .span-4, .span-5, .span-7, .span-8 { grid-column: span 6; }
     .span-8 .notes { column-count: 1; }
+  }
+
+
+
+  .credit {
+    display: block;
+    margin-top: 10px;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    color: var(--ink-dim);
   }
 </style>
