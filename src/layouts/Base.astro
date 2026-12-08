@@ -1,8 +1,13 @@
 ---
 // 全站外壳。三件事：① 引入设计变量/基础样式/主题 ② 页头页脚 ③ 给 body 打上"当前风格"的标记
+import { getCollection } from 'astro:content';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/themes.css';
+
+// 站头下拉要直接跳到任意一个二级页，所以这里也读一次内容集合
+const navStyles = (await getCollection('styles')).sort((a, b) => a.data.order - b.data.order);
+const here = Astro.url.pathname.replace(/\/+$/, '/');
 
 interface Props {
   title: string;
@@ -32,8 +37,35 @@ const {
       <div class="wrap site-head__inner">
         <a class="brand" href="/">美学风格分享站</a>
         <nav class="nav">
-          <a href="/styles/">风格库</a>
-          <a class="nav__more" href="/#about">关于</a>
+          <div class="nav__drop">
+            <a
+              class:list={['nav__dropbtn', { 'is-on': here.startsWith('/styles') }]}
+              href="/styles/"
+              aria-haspopup="true"
+            >
+              风格库<span class="nav__caret">▾</span>
+            </a>
+            <div class="nav__panel">
+              <ul>
+                {
+                  navStyles.map((s) => (
+                    <li>
+                      <a
+                        class:list={[{ 'is-on': here === `/styles/${s.id}/` }]}
+                        href={`/styles/${s.id}/`}
+                      >
+                        <span class="nav__no">{String(s.data.order).padStart(2, '0')}</span>
+                        <span>{s.data.name}</span>
+                      </a>
+                    </li>
+                  ))
+                }
+              </ul>
+              <a class="nav__all" href="/styles/">全部风格 · 四宫格 →</a>
+            </div>
+          </div>
+          <a class:list={[{ 'is-on': here === '/' }]} href="/">介绍</a>
+          <a href="/#about">关于</a>
         </nav>
       </div>
     </header>
