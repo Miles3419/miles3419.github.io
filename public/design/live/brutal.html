@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>粗野主义 BRUTALISM · 风格详情页 SHEET 04</title>
+<style>
+:root{
+  --bg:#1a1a1a;
+  --panel:#202020;
+  --ink:#d9d6cf;
+  --ink-dim:#9a9791;
+  --accent:#b5462f;
+  --hair:rgba(217,214,207,.26);
+  --hi:#d9ff00;
+  --sans:Helvetica, Arial, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono:"Courier New", monospace;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+.page{max-width:1320px;margin:0 auto;padding:20px 24px 22px;}
+
+/* ---------- 顶部标题条 ---------- */
+.sheet{
+  border:3px solid var(--accent);
+  padding:16px 20px 18px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:28px;
+}
+.sheet__head{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap;}
+.sheet__title{
+  margin:0;
+  font-size:clamp(38px,5.4vw,64px);
+  line-height:.92;
+  font-weight:800;
+  letter-spacing:-.01em;
+  color:#f2efe9;
+}
+.sheet__latin{
+  margin:0;
+  font-family:var(--mono);
+  font-size:13px;
+  letter-spacing:.42em;
+  color:var(--accent);
+  white-space:nowrap;
+}
+.sheet__tag{
+  margin:10px 0 0;
+  font-size:17px;
+  line-height:1.45;
+  color:var(--ink);
+  max-width:60ch;
+}
+.sheet__meta{
+  margin:12px 0 0;
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 26px;
+  font-family:var(--mono);
+  font-size:12px;
+  letter-spacing:.04em;
+}
+.sheet__meta div{display:flex;gap:8px;}
+.sheet__meta dt{color:var(--ink-dim);}
+.sheet__meta dd{margin:0;color:var(--ink);}
+.sheet__code{
+  flex:0 0 auto;
+  font-family:var(--mono);
+  font-size:12px;
+  line-height:1.9;
+  letter-spacing:.16em;
+  color:var(--ink-dim);
+  text-align:right;
+  border-left:1px solid var(--hair);
+  padding-left:18px;
+}
+
+/* ---------- 主体 ---------- */
+.layout{
+  display:grid;
+  grid-template-columns:3fr 1fr;
+  gap:18px;
+  margin-top:18px;
+  align-items:stretch;
+}
+.modules{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:.86fr 1.14fr;
+  gap:18px;
+  min-width:0;
+}
+.module{
+  border:3px solid var(--accent);
+  background:var(--panel);
+  padding:12px 14px 14px;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+}
+.module__head{
+  display:flex;
+  align-items:baseline;
+  gap:10px;
+  margin:0 0 10px;
+  padding-bottom:7px;
+  border-bottom:1px solid var(--hair);
+  font-family:var(--mono);
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+.module__head .idx{color:var(--ink-dim);letter-spacing:.1em;}
+.module__head .cn{
+  font-family:var(--sans);
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.06em;
+  color:var(--ink);
+  text-transform:none;
+}
+.module__body{flex:1;min-width:0;}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed;}
+th,td{border:1px solid var(--hair);padding:6px 9px;text-align:left;vertical-align:top;}
+th{
+  font-family:var(--mono);
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--ink-dim);
+  background:rgba(217,214,207,.07);
+}
+tbody td:first-child{
+  font-family:var(--mono);
+  font-size:11.5px;
+  letter-spacing:.06em;
+  color:var(--accent);
+  white-space:nowrap;
+}
+.spec td:first-child{width:74px;}
+.spec td:last-child{color:var(--ink);}
+.palette td:nth-child(1){width:38px;}
+.palette td:nth-child(2){width:84px;}
+.palette td:nth-child(3){width:78px;font-family:var(--mono);font-size:11.5px;letter-spacing:.02em;}
+.palette td:nth-child(4){width:46px;}
+.chip{
+  display:block;
+  width:26px;height:18px;
+  border:1px solid rgba(0,0,0,.55);
+  box-shadow:0 0 0 1px var(--hair);
+}
+
+/* 形式特征 */
+.features{list-style:none;margin:0;padding:0;font-size:13.5px;}
+.features li{
+  display:flex;
+  gap:10px;
+  padding:6px 0;
+  border-bottom:1px solid rgba(217,214,207,.12);
+  line-height:1.5;
+}
+.features li:last-child{border-bottom:0;}
+.features .n{
+  flex:0 0 auto;
+  font-family:var(--mono);
+  font-size:11.5px;
+  letter-spacing:.08em;
+  color:#1a1a1a;
+  background:var(--accent);
+  padding:1px 5px 0;
+  height:18px;
+}
+
+/* 简介 */
+.notes{font-size:13px;line-height:1.78;color:#c9c6bf;}
+.notes p{margin:0 0 9px;}
+.notes p:last-child{margin-bottom:0;}
+.notes mark{
+  background:var(--hi);
+  color:#141414;
+  padding:0 3px;
+  font-weight:700;
+}
+
+/* ---------- 右侧窄栏 ---------- */
+.rail{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:16px;
+  border:3px solid var(--accent);
+  background:var(--panel);
+  padding:12px 14px 14px;
+  min-width:0;
+}
+.rail__link{
+  font-family:var(--mono);
+  font-size:12px;
+  letter-spacing:.1em;
+  color:var(--ink);
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.rail__link:hover{color:var(--accent);}
+.rail__box{
+  aspect-ratio:1/1;
+  width:100%;
+  max-width:190px;
+  align-self:center;
+  background:#d9d6cf;
+  color:#1a1a1a;
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:6px;
+  font-family:var(--mono);
+  font-size:12px;
+  line-height:1.5;
+  letter-spacing:.1em;
+}
+.rail__box .big{
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.16em;
+  color:#1a1a1a;
+}
+.rail__box .rule{height:3px;background:#1a1a1a;}
+.rail__box .dim{color:#4a4a4a;}
+.rail__next{
+  font-family:var(--mono);
+  font-size:12px;
+  letter-spacing:.1em;
+  color:var(--ink);
+  text-decoration:none;
+  border-top:1px solid var(--hair);
+  padding-top:12px;
+  display:inline-block;
+}
+.rail__next:hover{color:var(--accent);}
+
+/* ---------- 底部跑马灯 ---------- */
+.marquee{
+  margin-top:18px;
+  border:3px solid var(--accent);
+  background:var(--panel);
+  overflow:hidden;
+  white-space:nowrap;
+}
+.marquee__track{
+  display:flex;
+  width:max-content;
+  animation:marquee 32s linear infinite;
+}
+.marquee__track span{
+  font-family:var(--mono);
+  font-size:12px;
+  letter-spacing:.22em;
+  color:var(--ink);
+  padding:9px 0 9px 0;
+  padding-right:64px;
+}
+.marquee__track span::first-letter{color:var(--accent);}
+@keyframes marquee{
+  from{transform:translateX(0);}
+  to{transform:translateX(-50%);}
+}
+@media (prefers-reduced-motion:reduce){
+  .marquee__track{animation:none;}
+  .marquee__track span:nth-child(2){display:none;}
+}
+
+/* ---------- 窄屏 ---------- */
+@media (max-width:1080px){
+  .layout{grid-template-columns:1fr;}
+  .rail{flex-direction:row;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+  .rail__box{max-width:160px;}
+}
+@media (max-width:760px){
+  .page{padding:14px 14px 16px;}
+  .sheet{flex-direction:column;gap:14px;}
+  .sheet__code{border-left:0;border-top:1px solid var(--hair);padding:10px 0 0;text-align:left;}
+  .modules{grid-template-columns:1fr;grid-template-rows:auto auto auto auto;}
+  .module{padding:11px 12px 12px;}
+  table{font-size:12.5px;}
+  th,td{padding:5px 7px;}
+}
+@media (max-width:460px){
+  .palette td:nth-child(2){width:auto;}
+  .palette td:nth-child(4){width:36px;}
+}
+</style>
+</head>
+<body>
+<main class="page">
+
+  <!-- 1. 顶部标题条 -->
+  <header class="sheet">
+    <div class="sheet__main">
+      <div class="sheet__head">
+        <h1 class="sheet__title">粗野主义</h1>
+        <p class="sheet__latin">BRUTALISM</p>
+      </div>
+      <p class="sheet__tag">混凝土不装修，结构就是装饰</p>
+      <dl class="sheet__meta">
+        <div><dt>年代</dt><dd>1950s–1970s</dd></div>
+        <div><dt>发源地</dt><dd>英国 · Alison &amp; Peter Smithson</dd></div>
+      </dl>
+    </div>
+    <div class="sheet__code">
+      <span>SHEET 04</span><br>
+      <span>REV.02</span>
+    </div>
+  </header>
+
+  <!-- 2. 主体：左 2×2 模块 + 右窄栏 -->
+  <div class="layout">
+
+    <div class="modules">
+
+      <!-- 规格表 -->
+      <section class="module">
+        <h2 class="module__head"><span class="idx">01</span><span class="cn">规格表</span><span class="idx">SPEC</span></h2>
+        <div class="module__body">
+          <table class="spec">
+            <thead>
+              <tr><th>项目</th><th>内容</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>年代</td><td>1950s–1970s</td></tr>
+              <tr><td>发源地</td><td>英国 · Alison &amp; Peter Smithson</td></tr>
+              <tr><td>字体</td><td>Helvetica（1960s 瑞士体系）· 中文替代 思源黑体 Heavy</td></tr>
+              <tr><td>代表作</td><td>伦敦 National Theatre（Denys Lasdun, 1976）</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 色板 -->
+      <section class="module">
+        <h2 class="module__head"><span class="idx">02</span><span class="cn">色板</span><span class="idx">PALETTE</span></h2>
+        <div class="module__body">
+          <table class="palette">
+            <thead>
+              <tr><th>ID</th><th>色名</th><th>HEX</th><th>样块</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>01</td><td>裸混凝土</td><td>#8A8B8C</td><td><span class="chip" style="background:#8A8B8C;"></span></td></tr>
+              <tr><td>02</td><td>阴影黑</td><td>#2B2B2B</td><td><span class="chip" style="background:#2B2B2B;"></span></td></tr>
+              <tr><td>03</td><td>灰泥白</td><td>#D9D6CF</td><td><span class="chip" style="background:#D9D6CF;"></span></td></tr>
+              <tr><td>04</td><td>铁锈红</td><td>#B5462F</td><td><span class="chip" style="background:#B5462F;"></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 形式特征 -->
+      <section class="module">
+        <h2 class="module__head"><span class="idx">03</span><span class="cn">形式特征</span><span class="idx">FEATURES</span></h2>
+        <div class="module__body">
+          <ol class="features">
+            <li><span class="n">01</span><span>暴露结构与材料，不做饰面</span></li>
+            <li><span class="n">02</span><span>大体量、重复单元、粗粝质感</span></li>
+            <li><span class="n">03</span><span>强阴影与硬边</span></li>
+            <li><span class="n">04</span><span>拒绝装饰与圆角</span></li>
+            <li><span class="n">05</span><span>材料只做本色</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 简介 -->
+      <section class="module">
+        <h2 class="module__head"><span class="idx">04</span><span class="cn">简介</span><span class="idx">NOTES</span></h2>
+        <div class="module__body">
+          <div class="notes">
+            <p>粗野主义诞生在 1950 年代的英国。Alison 与 Peter Smithson 用 “as found” 形容他们对既有材料与日常现实的兴趣；柯布西耶的马赛公寓（1952）把清水混凝土（béton brut）直接暴露在外——“粗野”这个名字就是从那来的。它相信材料不该被藏起来，结构本身就是装饰。</p>
+            <p>怎么认出来：大面积裸露的混凝土，模板接缝和浇筑痕迹都不修饰；体量厚重、重复，阴影边缘很硬；配色基本只有材料本色。</p>
+            <p>怎么用：去掉所有圆角、投影、渐变和装饰性留白；字号往两端走；用 1px 硬边线代替卡片阴影。</p>
+            <p>容易翻车的地方：粗野最怕“脏”。<mark>真正的粗野是克制的——结构清楚、对齐严格，只是不装修。</mark></p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- 右侧窄栏 -->
+    <aside class="rail">
+      <a class="rail__link" href="#">← 风格库</a>
+
+      <div class="rail__box">
+        <span class="big">BRUTALISM</span>
+        <span class="rule"></span>
+        <span>SHEET 04</span>
+        <span>REV.02</span>
+        <span class="dim">1950s–1970s</span>
+      </div>
+
+      <a class="rail__next" href="#">下一件 →</a>
+    </aside>
+
+  </div>
+
+  <!-- 3. 底部跑马灯 -->
+  <div class="marquee">
+    <div class="marquee__track">
+      <span>&lt;&lt;&lt; 粗野主义 / BRUTALISM / 内部数据表 / SHEET 04 / 1950s–1970s / 英国 &gt;&gt;&gt;</span>
+      <span aria-hidden="true">&lt;&lt;&lt; 粗野主义 / BRUTALISM / 内部数据表 / SHEET 04 / 1950s–1970s / 英国 &gt;&gt;&gt;</span>
+    </div>
+  </div>
+
+</main>
+</body>
+</html>
