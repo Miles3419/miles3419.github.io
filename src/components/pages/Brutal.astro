@@ -113,6 +113,13 @@ const sheet = `SHEET ${no}`;
                 <li><span class="n">{String(i + 1).padStart(2, '0')}</span><span>{t}</span></li>
               ))}
             </ol>
+                      <div class="sheetbox">
+              <span class="big">{nameEn.toUpperCase()}</span>
+              <span class="rule"></span>
+              <span>{sheet}</span>
+              <span>REV.02</span>
+              <span class="dim">{era}</span>
+            </div>
           </div>
         </section>
 
@@ -126,31 +133,10 @@ const sheet = `SHEET ${no}`;
         </section>
       </div>
 
-      <aside class="rail">
-        <a class="rail__link" href="/">← 风格库</a>
-
-        <div class="rail__box">
-          <span class="big">{nameEn.toUpperCase()}</span>
-          <span class="rule"></span>
-          <span>{sheet}</span>
-          <span>REV.02</span>
-          <span class="dim">{era}</span>
-        </div>
-
-        <a class="rail__next" href={nextHref}>下一件 →</a>
-      </aside>
-    </div>
-
-    <!-- 例图 -->
-    <section class="plates">
-      <h2 class="plates__head">
-        <span class="idx">05</span><span class="cn">例图</span><span class="idx">PLATES</span>
-        <span class="plates__note">AI 示意图 · 非实景</span>
-      </h2>
-      <div class="plates__grid">
+            <aside class="rail">
         <figure class="plate">
           <img src="/img/brutal/brutal-1.jpg" alt="粗野主义高层建筑仰视，混凝土表面有模板孔洞" loading="lazy" />
-          <figcaption><span class="pn">01</span>高层仰视 · 模板孔洞与竖向体量</figcaption>
+          <figcaption><span class="pn">01</span>高层仰视 · 模板孔洞</figcaption>
         </figure>
         <figure class="plate">
           <img src="/img/brutal/brutal-2.jpg" alt="混凝土阳台重复单元的斜向阴影" loading="lazy" />
@@ -158,10 +144,11 @@ const sheet = `SHEET ${no}`;
         </figure>
         <figure class="plate">
           <img src="/img/brutal/brutal-3.jpg" alt="粗野主义公共建筑立面，天空占上方三分之一" loading="lazy" />
-          <figcaption><span class="pn">03</span>公共建筑立面 · 天空占上三分之一</figcaption>
+          <figcaption><span class="pn">03</span>公共立面 · 天空占三分之一</figcaption>
         </figure>
-      </div>
-    </section>
+      </aside>
+    </div>
+
     <div class="marquee">
       <div class="marquee__track">
         <span>&lt;&lt;&lt; {name} / {nameEn.toUpperCase()} / 内部数据表 / {sheet} / {era} / {origin} &gt;&gt;&gt;</span>
@@ -673,5 +660,91 @@ const sheet = `SHEET ${no}`;
   @media (max-width: 460px) {
     .brut :global(.palette td:nth-child(2)) { width: auto; }
     .brut :global(.palette td:nth-child(4)) { width: 36px; }
+  }
+
+  /* ---------- 右栏改为例图列 ---------- */
+  .rail {
+    gap: 12px;
+    padding: 10px;
+    justify-content: flex-start;
+  }
+
+  .rail .plate {
+    margin: 0;
+    border: 2px solid var(--accent);
+    background: var(--panel);
+  }
+
+  .rail .plate img {
+    display: block;
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    filter: grayscale(0.35) contrast(1.05);
+  }
+
+  .rail .plate figcaption {
+    display: flex;
+    gap: 6px;
+    padding: 5px 7px 6px;
+    border-top: 1px solid var(--hair);
+    font-family: var(--mono);
+    font-size: 9.5px;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    color: var(--ink-dim);
+  }
+
+  .rail .plate .pn {
+    color: var(--accent);
+  }
+
+  /* ---------- 形式特征里那块信息牌（原右栏内容） ---------- */
+  .module__body {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sheetbox {
+    margin-top: auto;
+    padding: 12px 14px;
+    background: #d9d6cf;
+    color: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.5;
+    letter-spacing: 0.1em;
+  }
+
+  .sheetbox .big {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+  }
+
+  .sheetbox .rule {
+    height: 3px;
+    background: #1a1a1a;
+  }
+
+  .sheetbox .dim {
+    color: #4a4a4a;
+  }
+
+  @media (max-width: 1080px) {
+    .rail {
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .rail .plate {
+      flex: 1 1 0;
+      min-width: 0;
+    }
   }
 </style>
