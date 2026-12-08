@@ -1,0 +1,390 @@
+---
+/**
+ * 粗野主义详情页：按 MiniMax v2 稿 1:1 重做
+ * 结构 = 顶部标题条（左标题右 SHEET 编号）/ 2×2 黑框模块 / 右侧窄栏 / 通栏跑马灯
+ * 说明：本页不使用站点的两栏骨架，整块满版出血。
+ */
+interface Props {
+  name: string;
+  nameEn: string;
+  tagline: string;
+  era: string;
+  origin: string;
+  fonts: string[];
+  refs: string[];
+  palette: { hex: string; name: string }[];
+  traits: string[];
+  index: number;
+  total: number;
+  nextName: string;
+  nextHref: string;
+}
+
+const {
+  name,
+  nameEn,
+  tagline,
+  era,
+  origin,
+  fonts,
+  refs,
+  palette,
+  traits,
+  index,
+  total,
+  nextName,
+  nextHref,
+} = Astro.props;
+
+const no = String(index + 1).padStart(2, '0');
+const sheet = `SHEET ${no} / ${String(total).padStart(2, '0')}`;
+const rows = [
+  { k: '年代', v: era },
+  { k: '发源地', v: origin },
+  { k: '字体', v: fonts.join('；') },
+  { k: '代表作', v: refs.join('；') },
+];
+---
+
+<section class="brut">
+  <div class="brut__wrap">
+    <!-- ① 标题条 -->
+    <header class="bar">
+      <div class="bar__left">
+        <h1 class="bar__title">
+          {name}<span class="bar__en">{nameEn}</span>
+        </h1>
+        <p class="bar__tag">{tagline}</p>
+        <p class="bar__meta">
+          <span>年代 {era}</span>
+          <span>发源地 {origin}</span>
+        </p>
+      </div>
+      <div class="bar__right">
+        <span>SHEET {no}</span>
+        <span>REV.02</span>
+      </div>
+    </header>
+
+    <!-- ② 2×2 模块 + 右侧窄栏 -->
+    <div class="cols">
+      <div class="mods">
+        <section class="mod">
+          <h2 class="mod__h">规格表</h2>
+          <table class="tbl">
+            <thead>
+              <tr><th>项目</th><th>内容</th></tr>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr><td>{row.k}</td><td>{row.v}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+
+        <section class="mod">
+          <h2 class="mod__h">色板</h2>
+          <table class="tbl tbl--pal">
+            <thead>
+              <tr><th>ID</th><th>色名</th><th>HEX</th><th>样块</th></tr>
+            </thead>
+            <tbody>
+              {palette.map((c, i) => (
+                <tr>
+                  <td>{String(i + 1).padStart(2, '0')}</td>
+                  <td>{c.name}</td>
+                  <td>{c.hex.toUpperCase()}</td>
+                  <td><span class="sw" style={`background:${c.hex}`} /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+
+        <section class="mod">
+          <h2 class="mod__h">形式特征</h2>
+          <ol class="traits">
+            {traits.map((t, i) => (
+              <li>
+                <span class="no">{String(i + 1).padStart(2, '0')}</span>
+                <span>{t}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section class="mod mod--prose">
+          <h2 class="mod__h">简介</h2>
+          <div class="prose"><slot /></div>
+        </section>
+      </div>
+
+      <aside class="rail">
+        <a class="rail__back" href="/">← 风格库</a>
+        <div class="rail__box">
+          <span>{nameEn.toUpperCase()}</span>
+          <span>SHEET {no}</span>
+          <span>REV.02</span>
+        </div>
+        <a class="rail__next" href={nextHref}>下一件 →</a>
+      </aside>
+    </div>
+
+    <!-- ③ 通栏跑马灯 -->
+    <div class="marquee" aria-hidden="true">
+      <span>
+        &lt;&lt;&lt; {name} / {nameEn.toUpperCase()} / 内部数据表 / {sheet} / {era} / {origin} &gt;&gt;&gt;
+      </span>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* 满版出血：跳出站点 1120px 容器 */
+  .brut {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-top: 8px;
+    background: #2b2b2b;
+    color: #dedbd4;
+    font-family: var(--mono);
+  }
+
+  .brut__wrap {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 14px 20px 18px;
+  }
+
+  /* ---------- ① 标题条 ---------- */
+  .bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding-bottom: 12px;
+    border-bottom: 4px solid #d9d6cf;
+  }
+
+  .bar__title {
+    margin: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-family: var(--sans);
+    font-size: clamp(40px, 5.4vw, 62px);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: #f2f0ea;
+    text-transform: uppercase;
+  }
+
+  .bar__en {
+    font-family: var(--mono);
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    color: #8fa6c8;
+  }
+
+  .bar__tag {
+    margin: 8px 0 0;
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 700;
+    color: #f2f0ea;
+  }
+
+  .bar__meta {
+    display: flex;
+    gap: 22px;
+    margin: 6px 0 0;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: #9c9a94;
+  }
+
+  .bar__right {
+    display: grid;
+    justify-items: end;
+    gap: 2px;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: #9c9a94;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* ---------- ② 模块区 + 窄栏 ---------- */
+  .cols {
+    display: grid;
+    grid-template-columns: minmax(0, 2.9fr) minmax(0, 1fr);
+    gap: 14px;
+    padding-top: 14px;
+  }
+
+  .mods {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    align-content: start;
+  }
+
+  .mod {
+    padding: 10px 12px 12px;
+    border: 2px solid #dedbd4;
+    background: #1f1f1f;
+  }
+
+  .mod__h {
+    margin: 0 0 8px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #dedbd4;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: #cfd8e6;
+    text-transform: uppercase;
+  }
+
+  /* 表格 */
+  .tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+
+  .tbl th,
+  .tbl td {
+    padding: 4px 6px;
+    border: 1px solid #8a8882;
+    text-align: left;
+    vertical-align: middle;
+    color: #dedbd4;
+  }
+
+  .tbl th {
+    background: #333;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    color: #8fa6c8;
+    text-transform: uppercase;
+  }
+
+  .tbl--pal td:nth-child(3) {
+    white-space: nowrap;
+  }
+
+  .sw {
+    display: block;
+    width: 100%;
+    height: 16px;
+    border: 1px solid #8a8882;
+  }
+
+  /* 特征清单 */
+  .traits {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 11px;
+  }
+
+  .traits li {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 6px;
+    padding: 4px 0;
+    border-bottom: 1px solid #4a4a48;
+  }
+
+  .traits li:last-child {
+    border-bottom: 0;
+  }
+
+  .no {
+    color: #8fa6c8;
+  }
+
+  /* 简介 */
+  .prose :global(p) {
+    margin: 0 0 7px;
+    font-family: var(--sans);
+    font-size: 11px;
+    line-height: 1.75;
+    color: #cfccc5;
+  }
+
+  .prose :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .prose :global(strong) {
+    color: #f2f0ea;
+    font-weight: 700;
+  }
+
+  /* 右侧窄栏 */
+  .rail {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    gap: 14px;
+    padding: 10px 12px;
+    border: 2px solid #d9d6cf;
+    background: #242424;
+    font-size: 11px;
+  }
+
+  .rail__back,
+  .rail__next {
+    color: #8fa6c8;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .rail__back:hover,
+  .rail__next:hover {
+    color: #e8e35a;
+  }
+
+  .rail__box {
+    display: grid;
+    align-content: start;
+    gap: 4px;
+    padding: 10px;
+    border: 2px solid #d9d6cf;
+    background: #d9d6cf;
+    color: #141414;
+    align-self: start;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+  }
+
+  /* ---------- ③ 跑马灯 ---------- */
+  .marquee {
+    margin-top: 14px;
+    padding: 7px 0;
+    border-top: 4px solid #d9d6cf;
+    border-bottom: 4px solid #d9d6cf;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: #f2f0ea;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  @media (max-width: 900px) {
+    .cols {
+      grid-template-columns: 1fr;
+    }
+
+    .mods {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Brutal from '../../components/pages/Brutal.astro';
 
 export async function getStaticPaths() {
   const all = (await getCollection('styles')).sort(
@@ -37,6 +38,26 @@ const ticker = [...traits, era, origin, nameEn].join('  ·  ');
 ---
 
 <Base title={`${name} · 美学风格分享站`} description={tagline} visual={visual}>
+  {
+    visual === 'brutal' ? (
+      <Brutal
+        name={name}
+        nameEn={nameEn}
+        tagline={tagline}
+        era={era}
+        origin={origin}
+        fonts={fonts}
+        refs={refs}
+        palette={palette}
+        traits={traits}
+        index={index}
+        total={total}
+        nextName={next.data.name}
+        nextHref={`/styles/${next.id}/`}
+      >
+        <Content />
+      </Brutal>
+    ) : (
   <article class={`style${visual === 'y2k' ? ' style--dash' : ''}${visual === 'bauhaus' || visual === 'swiss' ? ' style--strip' : ''}`}>
     <div class="topbar">
       <a class="back" href="/">← 风格库</a>
@@ -250,6 +271,7 @@ const ticker = [...traits, era, origin, nameEn].join('  ·  ');
       </a>
     </nav>
   </article>
+    )}
 </Base>
 
 <style>

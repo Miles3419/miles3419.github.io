@@ -612,17 +612,12 @@
    红底 + 黑字 + 巨型标题 + 白墨块面板
    ============================================================ */
 [data-visual="brutal"] {
-  --paper: #c8102e;
-  --ink: #0a0a0a;
-  --muted: rgba(10, 10, 10, 0.72);
-  --accent: #0a0a0a;
-  --text-soft: #0a0a0a;
-  --line: 3px solid #0a0a0a;
-}
-
-[data-visual="brutal"] body,
-[data-visual="brutal"] {
-  background: #c8102e;
+  --paper: #2b2b2b;
+  --ink: #f2f0ea;
+  --muted: #9c9a94;
+  --accent: #e8e35a;
+  --text-soft: #cfccc5;
+  --line: 2px solid #6f6d68;
 }
 
 /* 标题：巨型、紧字距、压在红底上 */
