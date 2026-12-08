@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Brutal from '../../components/pages/Brutal.astro';
 import Bauhaus from '../../components/pages/Bauhaus.astro';
 import Swiss from '../../components/pages/Swiss.astro';
+import Y2k from '../../components/pages/Y2k.astro';
 
 export async function getStaticPaths() {
   const all = (await getCollection('styles')).sort(
@@ -41,7 +42,24 @@ const ticker = [...traits, era, origin, nameEn].join('  ·  ');
 
 <Base title={`${name} · 美学风格分享站`} description={tagline} visual={visual}>
   {
-    visual === 'swiss' ? (
+    visual === 'y2k' ? (
+      <Y2k
+        name={name}
+        nameEn={nameEn}
+        tagline={tagline}
+        era={era}
+        origin={origin}
+        fonts={fonts}
+        refs={refs}
+        palette={palette}
+        traits={traits}
+        index={index}
+        total={total}
+        nextHref={`/styles/${next.id}/`}
+      >
+        <Content />
+      </Y2k>
+    ) : visual === 'swiss' ? (
       <Swiss
         name={name}
         nameEn={nameEn}

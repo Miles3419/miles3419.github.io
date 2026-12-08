@@ -962,3 +962,33 @@
   background: #ffffff;
   border-top: 1px solid #111111;
 }
+/* Y2K 页：站头深色玻璃 + 霓虹描边 */
+[data-visual="y2k"] .site-head {
+  background: #0a0a0a;
+  border-bottom: 1px solid rgba(0, 229, 255, 0.35);
+}
+
+[data-visual="y2k"] .site-head .brand,
+[data-visual="y2k"] .site-head .nav a {
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #bff4ff;
+}
+
+[data-visual="y2k"] .site-head .brand::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #00e5ff;
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.9);
+  margin-right: 10px;
+}
+
+[data-visual="y2k"] .site-foot {
+  background: #0a0a0a;
+  border-top: 1px solid rgba(0, 229, 255, 0.3);
+}
