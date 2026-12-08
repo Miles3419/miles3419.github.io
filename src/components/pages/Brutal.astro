@@ -41,7 +41,7 @@ const sheet = `SHEET ${no}`;
 
 <div class="brut">
   <main class="page">
-    <header class="sheet">
+        <header class="sheet">
       <div class="sheet__main">
         <div class="sheet__head">
           <h1 class="sheet__title">{name}</h1>
@@ -59,90 +59,96 @@ const sheet = `SHEET ${no}`;
       </div>
     </header>
 
-    <div class="layout">
-      <div class="modules">
-        <section class="module">
-          <h2 class="module__head">
-            <span class="idx">01</span><span class="cn">规格表</span><span class="idx">SPEC</span>
-          </h2>
-          <div class="module__body">
-            <table class="spec">
-              <thead>
-                <tr><th>项目</th><th>内容</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>年代</td><td>{era}</td></tr>
-                <tr><td>发源地</td><td>{origin}</td></tr>
-                <tr><td>字体</td><td>{fonts.join(' · ')}</td></tr>
-                <tr><td>代表作</td><td>{refs.join('；')}</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
+    <!-- 首屏：一张大图先抓人 -->
+    <figure class="hero-shot">
+      <div class="ph"><span>图 01 待补</span></div>
+      <figcaption><span class="pn">01</span>高层仰视 · 模板孔洞与竖向体量</figcaption>
+    </figure>
 
-        <section class="module">
-          <h2 class="module__head">
-            <span class="idx">02</span><span class="cn">色板</span><span class="idx">PALETTE</span>
-          </h2>
-          <div class="module__body">
-            <table class="palette">
-              <thead>
-                <tr><th>ID</th><th>色名</th><th>HEX</th><th>样块</th></tr>
-              </thead>
-              <tbody>
-                {palette.map((c, i) => (
-                  <tr>
-                    <td>{String(i + 1).padStart(2, '0')}</td>
-                    <td>{c.name}</td>
-                    <td>{c.hex.toUpperCase()}</td>
-                    <td><span class="chip" style={`background:${c.hex}`} /></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section class="module">
-          <h2 class="module__head">
-            <span class="idx">03</span><span class="cn">形式特征</span><span class="idx">FEATURES</span>
-          </h2>
-          <div class="module__body">
-            <ol class="features">
-              {traits.map((t, i) => (
-                <li><span class="n">{String(i + 1).padStart(2, '0')}</span><span>{t}</span></li>
-              ))}
-            </ol>
-                      <div class="sheetbox">
-              <span class="big">{nameEn.toUpperCase()}</span>
-              <span class="rule"></span>
-              <span>{sheet}</span>
-              <span>REV.02</span>
-              <span class="dim">{era}</span>
-            </div>
-          </div>
-        </section>
-
-        <section class="module">
-          <h2 class="module__head">
-            <span class="idx">04</span><span class="cn">简介</span><span class="idx">NOTES</span>
-          </h2>
-          <div class="module__body">
-            <div class="notes"><slot /></div>
-          </div>
-        </section>
+    <!-- 第二排：两张辅图 + 信息牌 -->
+    <div class="shots">
+      <figure class="plate">
+        <div class="ph"><span>图 02 待补</span></div>
+        <figcaption><span class="pn">02</span>重复单元 · 斜向硬阴影</figcaption>
+      </figure>
+      <figure class="plate">
+        <div class="ph"><span>图 03 待补</span></div>
+        <figcaption><span class="pn">03</span>公共立面 · 天空占三分之一</figcaption>
+      </figure>
+      <div class="sheetbox">
+        <span class="big">{nameEn.toUpperCase()}</span>
+        <span class="rule"></span>
+        <span>{sheet}</span>
+        <span>REV.02</span>
+        <span class="dim">{era}</span>
       </div>
-
-            <aside class="rail">
-        <figure class="plate plate--empty"><div class="ph"><span>待补图</span></div><figcaption><span class="pn">01</span>高层仰视 · 模板孔洞</figcaption>
-        </figure>
-        <figure class="plate plate--empty"><div class="ph"><span>待补图</span></div><figcaption><span class="pn">02</span>重复单元 · 斜向硬阴影</figcaption>
-        </figure>
-        <figure class="plate plate--empty"><div class="ph"><span>待补图</span></div><figcaption><span class="pn">03</span>公共立面 · 天空占三分之一</figcaption>
-        </figure>
-      </aside>
     </div>
 
+    <div class="modules">
+      <section class="module">
+        <h2 class="module__head">
+          <span class="idx">01</span><span class="cn">规格表</span><span class="idx">SPEC</span>
+        </h2>
+        <div class="module__body">
+          <table class="spec">
+            <thead>
+              <tr><th>项目</th><th>内容</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>年代</td><td>{era}</td></tr>
+              <tr><td>发源地</td><td>{origin}</td></tr>
+              <tr><td>字体</td><td>{fonts.join(' · ')}</td></tr>
+              <tr><td>代表作</td><td>{refs.join('；')}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="module">
+        <h2 class="module__head">
+          <span class="idx">02</span><span class="cn">色板</span><span class="idx">PALETTE</span>
+        </h2>
+        <div class="module__body">
+          <table class="palette">
+            <thead>
+              <tr><th>ID</th><th>色名</th><th>HEX</th><th>样块</th></tr>
+            </thead>
+            <tbody>
+              {palette.map((c, i) => (
+                <tr>
+                  <td>{String(i + 1).padStart(2, '0')}</td>
+                  <td>{c.name}</td>
+                  <td>{c.hex.toUpperCase()}</td>
+                  <td><span class="chip" style={`background:${c.hex}`} /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="module">
+        <h2 class="module__head">
+          <span class="idx">03</span><span class="cn">形式特征</span><span class="idx">FEATURES</span>
+        </h2>
+        <div class="module__body">
+          <ol class="features">
+            {traits.map((t, i) => (
+              <li><span class="n">{String(i + 1).padStart(2, '0')}</span><span>{t}</span></li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section class="module">
+        <h2 class="module__head">
+          <span class="idx">04</span><span class="cn">简介</span><span class="idx">NOTES</span>
+        </h2>
+        <div class="module__body">
+          <div class="notes"><slot /></div>
+        </div>
+      </section>
+    </div>
     <div class="marquee">
       <div class="marquee__track">
         <span>&lt;&lt;&lt; {name} / {nameEn.toUpperCase()} / 内部数据表 / {sheet} / {era} / {origin} &gt;&gt;&gt;</span>
@@ -777,5 +783,109 @@ const sheet = `SHEET ${no}`;
     height: 22px;
     padding: 2px 7px 0;
     font-size: 12px;
+  }
+
+  /* ============================================================
+     首屏大图 + 第二排辅图（替换原来的右栏例图）
+     ============================================================ */
+  .hero-shot {
+    margin: 18px 0 0;
+    border: 3px solid var(--accent);
+    background: var(--panel);
+  }
+
+  .hero-shot .ph {
+    display: grid;
+    place-items: center;
+    height: clamp(300px, 34vw, 420px);
+    background: repeating-linear-gradient(
+      45deg,
+      rgba(217, 214, 207, 0.05) 0 8px,
+      transparent 8px 16px
+    );
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.24em;
+    color: var(--ink-dim);
+  }
+
+  .hero-shot img {
+    display: block;
+    width: 100%;
+    height: clamp(300px, 34vw, 420px);
+    object-fit: cover;
+    filter: grayscale(0.3) contrast(1.05);
+  }
+
+  .hero-shot figcaption {
+    display: flex;
+    gap: 10px;
+    padding: 8px 12px 9px;
+    border-top: 1px solid var(--hair);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    color: var(--ink-dim);
+  }
+
+  .hero-shot .pn {
+    color: var(--accent);
+  }
+
+  .shots {
+    display: grid;
+    grid-template-columns: 1fr 1fr 0.86fr;
+    gap: 18px;
+    margin-top: 18px;
+    align-items: stretch;
+  }
+
+  .shots .plate {
+    margin: 0;
+    border: 3px solid var(--accent);
+    background: var(--panel);
+  }
+
+  .shots .ph {
+    display: grid;
+    place-items: center;
+    height: 186px;
+    border-bottom: 1px solid var(--hair);
+    background: repeating-linear-gradient(
+      45deg,
+      rgba(217, 214, 207, 0.05) 0 8px,
+      transparent 8px 16px
+    );
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--ink-dim);
+  }
+
+  .shots .plate figcaption {
+    display: flex;
+    gap: 8px;
+    padding: 6px 10px 7px;
+    border-top: 1px solid var(--hair);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    color: var(--ink-dim);
+  }
+
+  .shots .sheetbox {
+    margin-top: 0;
+    justify-content: center;
+  }
+
+  /* 模块区变成整宽 2×2 */
+  .modules {
+    margin-top: 18px;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+  }
+
+  @media (max-width: 900px) {
+    .shots { grid-template-columns: 1fr; }
   }
 </style>
