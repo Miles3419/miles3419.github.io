@@ -37,7 +37,7 @@ const ticker = [...traits, era, origin, nameEn].join('  ·  ');
 ---
 
 <Base title={`${name} · 美学风格分享站`} description={tagline} visual={visual}>
-  <article class={`style${visual === 'y2k' ? ' style--dash' : ''}${visual === 'bauhaus' ? ' style--strip' : ''}`}>
+  <article class={`style${visual === 'y2k' ? ' style--dash' : ''}${visual === 'bauhaus' || visual === 'swiss' ? ' style--strip' : ''}`}>
     <div class="topbar">
       <a class="back" href="/">← 风格库</a>
       <span class="folio">
@@ -671,5 +671,36 @@ const ticker = [...traits, era, origin, nameEn].join('  ·  ');
       height: 200px;
       margin-top: 0;
     }
+  }
+
+  /* ---------- 瑞士：同一套条带骨架，但标题走「巨型字」 ---------- */
+  [data-visual="swiss"].style--strip .hero {
+    padding-bottom: 10px;
+  }
+
+  [data-visual="swiss"].style--strip .hero__title {
+    font-size: clamp(44px, 7.2vw, 92px);
+    line-height: 0.94;
+    letter-spacing: -0.05em;
+    font-weight: 700;
+  }
+
+  [data-visual="swiss"].style--strip .hero__row {
+    display: block;
+  }
+
+  [data-visual="swiss"].style--strip .en {
+    display: block;
+    margin-top: 8px;
+  }
+
+  [data-visual="swiss"].style--strip .tagline {
+    margin-top: 14px;
+    max-width: 26ch;
+    font-size: 16px;
+  }
+
+  [data-visual="swiss"].style--strip .specimen {
+    height: clamp(200px, 24vw, 260px);
   }
 </style>
