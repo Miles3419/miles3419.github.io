@@ -766,3 +766,15 @@
   -webkit-text-stroke-color: var(--y2k-acid);
   text-shadow: 0 0 24px rgba(217, 255, 0, 0.6);
 }
+/* 粗野页：站点页头压薄，把高度让给稿子的满版布局 */
+[data-visual="brutal"] .site-head {
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+[data-visual="brutal"] .site-head a,
+[data-visual="brutal"] .site-head span,
+[data-visual="brutal"] .site-head p {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}

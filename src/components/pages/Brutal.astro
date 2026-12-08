@@ -1,8 +1,7 @@
 ---
 /**
- * 粗野主义详情页：按 MiniMax v2 稿 1:1 重做
- * 结构 = 顶部标题条（左标题右 SHEET 编号）/ 2×2 黑框模块 / 右侧窄栏 / 通栏跑马灯
- * 说明：本页不使用站点的两栏骨架，整块满版出血。
+ * 粗野主义详情页 —— 样式由 MiniMax 产出的 brutal.html 原样搬入（不改一个数值），
+ * 只把静态文字换成数据表达式。原文件留存：public/design/live/brutal.html
  */
 interface Props {
   name: string;
@@ -37,354 +36,546 @@ const {
 } = Astro.props;
 
 const no = String(index + 1).padStart(2, '0');
-const sheet = `SHEET ${no} / ${String(total).padStart(2, '0')}`;
-const rows = [
-  { k: '年代', v: era },
-  { k: '发源地', v: origin },
-  { k: '字体', v: fonts.join('；') },
-  { k: '代表作', v: refs.join('；') },
-];
+const sheet = `SHEET ${no}`;
 ---
 
-<section class="brut">
-  <div class="brut__wrap">
-    <!-- ① 标题条 -->
-    <header class="bar">
-      <div class="bar__left">
-        <h1 class="bar__title">
-          {name}<span class="bar__en">{nameEn}</span>
-        </h1>
-        <p class="bar__tag">{tagline}</p>
-        <p class="bar__meta">
-          <span>年代 {era}</span>
-          <span>发源地 {origin}</span>
-        </p>
+<div class="brut">
+  <main class="page">
+    <header class="sheet">
+      <div class="sheet__main">
+        <div class="sheet__head">
+          <h1 class="sheet__title">{name}</h1>
+          <p class="sheet__latin">{nameEn.toUpperCase()}</p>
+        </div>
+        <p class="sheet__tag">{tagline}</p>
+        <dl class="sheet__meta">
+          <div><dt>年代</dt><dd>{era}</dd></div>
+          <div><dt>发源地</dt><dd>{origin}</dd></div>
+        </dl>
       </div>
-      <div class="bar__right">
-        <span>SHEET {no}</span>
+      <div class="sheet__code">
+        <span>{sheet}</span><br />
         <span>REV.02</span>
       </div>
     </header>
 
-    <!-- ② 2×2 模块 + 右侧窄栏 -->
-    <div class="cols">
-      <div class="mods">
-        <section class="mod">
-          <h2 class="mod__h">规格表</h2>
-          <table class="tbl">
-            <thead>
-              <tr><th>项目</th><th>内容</th></tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr><td>{row.k}</td><td>{row.v}</td></tr>
+    <div class="layout">
+      <div class="modules">
+        <section class="module">
+          <h2 class="module__head">
+            <span class="idx">01</span><span class="cn">规格表</span><span class="idx">SPEC</span>
+          </h2>
+          <div class="module__body">
+            <table class="spec">
+              <thead>
+                <tr><th>项目</th><th>内容</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>年代</td><td>{era}</td></tr>
+                <tr><td>发源地</td><td>{origin}</td></tr>
+                <tr><td>字体</td><td>{fonts.join(' · ')}</td></tr>
+                <tr><td>代表作</td><td>{refs.join('；')}</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="module">
+          <h2 class="module__head">
+            <span class="idx">02</span><span class="cn">色板</span><span class="idx">PALETTE</span>
+          </h2>
+          <div class="module__body">
+            <table class="palette">
+              <thead>
+                <tr><th>ID</th><th>色名</th><th>HEX</th><th>样块</th></tr>
+              </thead>
+              <tbody>
+                {palette.map((c, i) => (
+                  <tr>
+                    <td>{String(i + 1).padStart(2, '0')}</td>
+                    <td>{c.name}</td>
+                    <td>{c.hex.toUpperCase()}</td>
+                    <td><span class="chip" style={`background:${c.hex}`} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="module">
+          <h2 class="module__head">
+            <span class="idx">03</span><span class="cn">形式特征</span><span class="idx">FEATURES</span>
+          </h2>
+          <div class="module__body">
+            <ol class="features">
+              {traits.map((t, i) => (
+                <li><span class="n">{String(i + 1).padStart(2, '0')}</span><span>{t}</span></li>
               ))}
-            </tbody>
-          </table>
+            </ol>
+          </div>
         </section>
 
-        <section class="mod">
-          <h2 class="mod__h">色板</h2>
-          <table class="tbl tbl--pal">
-            <thead>
-              <tr><th>ID</th><th>色名</th><th>HEX</th><th>样块</th></tr>
-            </thead>
-            <tbody>
-              {palette.map((c, i) => (
-                <tr>
-                  <td>{String(i + 1).padStart(2, '0')}</td>
-                  <td>{c.name}</td>
-                  <td>{c.hex.toUpperCase()}</td>
-                  <td><span class="sw" style={`background:${c.hex}`} /></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </section>
-
-        <section class="mod">
-          <h2 class="mod__h">形式特征</h2>
-          <ol class="traits">
-            {traits.map((t, i) => (
-              <li>
-                <span class="no">{String(i + 1).padStart(2, '0')}</span>
-                <span>{t}</span>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section class="mod mod--prose">
-          <h2 class="mod__h">简介</h2>
-          <div class="prose"><slot /></div>
+        <section class="module">
+          <h2 class="module__head">
+            <span class="idx">04</span><span class="cn">简介</span><span class="idx">NOTES</span>
+          </h2>
+          <div class="module__body">
+            <div class="notes"><slot /></div>
+          </div>
         </section>
       </div>
 
       <aside class="rail">
-        <a class="rail__back" href="/">← 风格库</a>
+        <a class="rail__link" href="/">← 风格库</a>
+
         <div class="rail__box">
-          <span>{nameEn.toUpperCase()}</span>
-          <span>SHEET {no}</span>
+          <span class="big">{nameEn.toUpperCase()}</span>
+          <span class="rule"></span>
+          <span>{sheet}</span>
           <span>REV.02</span>
+          <span class="dim">{era}</span>
         </div>
+
         <a class="rail__next" href={nextHref}>下一件 →</a>
       </aside>
     </div>
 
-    <!-- ③ 通栏跑马灯 -->
-    <div class="marquee" aria-hidden="true">
-      <span>
-        &lt;&lt;&lt; {name} / {nameEn.toUpperCase()} / 内部数据表 / {sheet} / {era} / {origin} &gt;&gt;&gt;
-      </span>
+    <div class="marquee">
+      <div class="marquee__track">
+        <span>&lt;&lt;&lt; {name} / {nameEn.toUpperCase()} / 内部数据表 / {sheet} / {era} / {origin} &gt;&gt;&gt;</span>
+        <span aria-hidden="true">&lt;&lt;&lt; {name} / {nameEn.toUpperCase()} / 内部数据表 / {sheet} / {era} / {origin} &gt;&gt;&gt;</span>
+      </div>
     </div>
-  </div>
-</section>
+  </main>
+</div>
 
 <style>
-  /* 满版出血：跳出站点 1120px 容器 */
+  /* ===== 以下 CSS 由 MiniMax 的 brutal.html 原样搬入 ===== */
   .brut {
+    --bg: #1a1a1a;
+    --panel: #202020;
+    --ink: #d9d6cf;
+    --ink-dim: #9a9791;
+    --accent: #b5462f;
+    --hair: rgba(217, 214, 207, 0.26);
+    --hi: #d9ff00;
+    --sans: Helvetica, Arial, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --mono: 'Courier New', monospace;
+
     width: 100vw;
     margin-left: calc(50% - 50vw);
-    margin-top: 8px;
-    background: #2b2b2b;
-    color: #dedbd4;
-    font-family: var(--mono);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
   }
 
-  .brut__wrap {
+  .page {
     max-width: 1320px;
     margin: 0 auto;
-    padding: 14px 20px 18px;
+    padding: 20px 24px 22px;
   }
 
-  /* ---------- ① 标题条 ---------- */
-  .bar {
+  .sheet {
+    border: 3px solid var(--accent);
+    padding: 16px 20px 18px;
     display: flex;
-    justify-content: space-between;
     align-items: flex-start;
-    gap: 20px;
-    padding-bottom: 12px;
-    border-bottom: 4px solid #d9d6cf;
+    justify-content: space-between;
+    gap: 28px;
   }
 
-  .bar__title {
-    margin: 0;
+  .sheet__head {
     display: flex;
     align-items: baseline;
-    gap: 12px;
+    gap: 20px;
     flex-wrap: wrap;
-    font-family: var(--sans);
-    font-size: clamp(40px, 5.4vw, 62px);
-    font-weight: 900;
-    line-height: 0.95;
-    letter-spacing: -0.03em;
-    color: #f2f0ea;
-    text-transform: uppercase;
   }
 
-  .bar__en {
+  .sheet__title {
+    margin: 0;
+    font-size: clamp(38px, 5.4vw, 64px);
+    line-height: 0.92;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #f2efe9;
+  }
+
+  .sheet__latin {
+    margin: 0;
     font-family: var(--mono);
-    font-size: 15px;
-    font-weight: 400;
-    letter-spacing: 0.22em;
-    color: #8fa6c8;
-  }
-
-  .bar__tag {
-    margin: 8px 0 0;
-    font-family: var(--sans);
-    font-size: 15px;
-    font-weight: 700;
-    color: #f2f0ea;
-  }
-
-  .bar__meta {
-    display: flex;
-    gap: 22px;
-    margin: 6px 0 0;
-    font-size: 11px;
-    letter-spacing: 0.06em;
-    color: #9c9a94;
-  }
-
-  .bar__right {
-    display: grid;
-    justify-items: end;
-    gap: 2px;
-    font-size: 11px;
-    letter-spacing: 0.16em;
-    color: #9c9a94;
-    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.42em;
+    color: var(--accent);
     white-space: nowrap;
   }
 
-  /* ---------- ② 模块区 + 窄栏 ---------- */
-  .cols {
-    display: grid;
-    grid-template-columns: minmax(0, 2.9fr) minmax(0, 1fr);
-    gap: 14px;
-    padding-top: 14px;
+  .sheet__tag {
+    margin: 10px 0 0;
+    font-size: 17px;
+    line-height: 1.45;
+    color: var(--ink);
+    max-width: 60ch;
   }
 
-  .mods {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-    align-content: start;
-  }
-
-  .mod {
-    padding: 10px 12px 12px;
-    border: 2px solid #dedbd4;
-    background: #1f1f1f;
-  }
-
-  .mod__h {
-    margin: 0 0 8px;
-    padding-bottom: 5px;
-    border-bottom: 2px solid #dedbd4;
+  .sheet__meta {
+    margin: 12px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 26px;
     font-family: var(--mono);
     font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    color: #cfd8e6;
-    text-transform: uppercase;
+    letter-spacing: 0.04em;
   }
 
-  /* 表格 */
-  .tbl {
+  .sheet__meta div {
+    display: flex;
+    gap: 8px;
+  }
+
+  .sheet__meta :global(dt) {
+    color: var(--ink-dim);
+  }
+
+  .sheet__meta :global(dd) {
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .sheet__code {
+    flex: 0 0 auto;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.9;
+    letter-spacing: 0.16em;
+    color: var(--ink-dim);
+    text-align: right;
+    border-left: 1px solid var(--hair);
+    padding-left: 18px;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 18px;
+    margin-top: 18px;
+    align-items: stretch;
+  }
+
+  .modules {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 0.86fr 1.14fr;
+    gap: 18px;
+    min-width: 0;
+  }
+
+  .module {
+    border: 3px solid var(--accent);
+    background: var(--panel);
+    padding: 12px 14px 14px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .module__head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0 0 10px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid var(--hair);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .module__head .idx {
+    color: var(--ink-dim);
+    letter-spacing: 0.1em;
+  }
+
+  .module__head .cn {
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    text-transform: none;
+  }
+
+  .module__body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .brut :global(table) {
     width: 100%;
     border-collapse: collapse;
-    font-size: 11px;
+    font-size: 13px;
+    table-layout: fixed;
   }
 
-  .tbl th,
-  .tbl td {
-    padding: 4px 6px;
-    border: 1px solid #8a8882;
+  .brut :global(th),
+  .brut :global(td) {
+    border: 1px solid var(--hair);
+    padding: 6px 9px;
     text-align: left;
-    vertical-align: middle;
-    color: #dedbd4;
+    vertical-align: top;
   }
 
-  .tbl th {
-    background: #333;
-    font-weight: 400;
-    letter-spacing: 0.12em;
-    color: #8fa6c8;
+  .brut :global(th) {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
+    color: var(--ink-dim);
+    background: rgba(217, 214, 207, 0.07);
   }
 
-  .tbl--pal td:nth-child(3) {
+  .brut :global(tbody td:first-child) {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+    color: var(--accent);
     white-space: nowrap;
   }
 
-  .sw {
-    display: block;
-    width: 100%;
-    height: 16px;
-    border: 1px solid #8a8882;
+  .brut :global(.spec td:first-child) {
+    width: 74px;
   }
 
-  /* 特征清单 */
-  .traits {
+  .brut :global(.spec td:last-child) {
+    color: var(--ink);
+  }
+
+  .brut :global(.palette td:nth-child(1)) {
+    width: 38px;
+  }
+
+  .brut :global(.palette td:nth-child(2)) {
+    width: 84px;
+  }
+
+  .brut :global(.palette td:nth-child(3)) {
+    width: 78px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.02em;
+  }
+
+  .brut :global(.palette td:nth-child(4)) {
+    width: 46px;
+  }
+
+  .chip {
+    display: block;
+    width: 26px;
+    height: 18px;
+    border: 1px solid rgba(0, 0, 0, 0.55);
+    box-shadow: 0 0 0 1px var(--hair);
+  }
+
+  .features {
+    list-style: none;
     margin: 0;
     padding: 0;
-    list-style: none;
-    font-size: 11px;
+    font-size: 13.5px;
   }
 
-  .traits li {
-    display: grid;
-    grid-template-columns: 26px minmax(0, 1fr);
-    gap: 6px;
-    padding: 4px 0;
-    border-bottom: 1px solid #4a4a48;
+  .features :global(li) {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(217, 214, 207, 0.12);
+    line-height: 1.5;
   }
 
-  .traits li:last-child {
+  .features :global(li:last-child) {
     border-bottom: 0;
   }
 
-  .no {
-    color: #8fa6c8;
+  .features .n {
+    flex: 0 0 auto;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    color: #1a1a1a;
+    background: var(--accent);
+    padding: 1px 5px 0;
+    height: 18px;
   }
 
-  /* 简介 */
-  .prose :global(p) {
-    margin: 0 0 7px;
-    font-family: var(--sans);
-    font-size: 11px;
-    line-height: 1.75;
-    color: #cfccc5;
+  .notes :global(p) {
+    margin: 0 0 9px;
+    font-size: 13px;
+    line-height: 1.78;
+    color: #c9c6bf;
   }
 
-  .prose :global(p:last-child) {
+  .notes :global(p:last-child) {
     margin-bottom: 0;
   }
 
-  .prose :global(strong) {
-    color: #f2f0ea;
+  .notes :global(mark) {
+    background: var(--hi);
+    color: #141414;
+    padding: 0 3px;
     font-weight: 700;
   }
 
-  /* 右侧窄栏 */
   .rail {
-    display: grid;
-    grid-template-rows: auto auto 1fr;
-    gap: 14px;
-    padding: 10px 12px;
-    border: 2px solid #d9d6cf;
-    background: #242424;
-    font-size: 11px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    border: 3px solid var(--accent);
+    background: var(--panel);
+    padding: 12px 14px 14px;
+    min-width: 0;
   }
 
-  .rail__back,
-  .rail__next {
-    color: #8fa6c8;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+  .rail__link {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
-  .rail__back:hover,
-  .rail__next:hover {
-    color: #e8e35a;
+  .rail__link:hover {
+    color: var(--accent);
   }
 
   .rail__box {
-    display: grid;
-    align-content: start;
-    gap: 4px;
-    padding: 10px;
-    border: 2px solid #d9d6cf;
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    max-width: 190px;
+    align-self: center;
     background: #d9d6cf;
-    color: #141414;
-    align-self: start;
-    font-size: 10px;
-    letter-spacing: 0.16em;
-  }
-
-  /* ---------- ③ 跑马灯 ---------- */
-  .marquee {
-    margin-top: 14px;
-    padding: 7px 0;
-    border-top: 4px solid #d9d6cf;
-    border-bottom: 4px solid #d9d6cf;
+    color: #1a1a1a;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    font-family: var(--mono);
     font-size: 12px;
-    letter-spacing: 0.12em;
-    color: #f2f0ea;
-    text-transform: uppercase;
-    white-space: nowrap;
-    overflow: hidden;
+    line-height: 1.5;
+    letter-spacing: 0.1em;
   }
 
-  @media (max-width: 900px) {
-    .cols {
-      grid-template-columns: 1fr;
-    }
+  .rail__box .big {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: #1a1a1a;
+  }
 
-    .mods {
-      grid-template-columns: 1fr;
+  .rail__box .rule {
+    height: 3px;
+    background: #1a1a1a;
+  }
+
+  .rail__box .dim {
+    color: #4a4a4a;
+  }
+
+  .rail__next {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--ink);
+    text-decoration: none;
+    border-top: 1px solid var(--hair);
+    padding-top: 12px;
+    display: inline-block;
+  }
+
+  .rail__next:hover {
+    color: var(--accent);
+  }
+
+  .marquee {
+    margin-top: 18px;
+    border: 3px solid var(--accent);
+    background: var(--panel);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .marquee__track {
+    display: flex;
+    width: max-content;
+    animation: marquee 32s linear infinite;
+  }
+
+  .marquee__track span {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    color: var(--ink);
+    padding: 9px 0;
+    padding-right: 64px;
+  }
+
+  .marquee__track span::first-letter {
+    color: var(--accent);
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__track {
+      animation: none;
     }
+    .marquee__track span:nth-child(2) {
+      display: none;
+    }
+  }
+
+  @media (max-width: 1080px) {
+    .layout { grid-template-columns: 1fr; }
+    .rail {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .rail__box { max-width: 160px; }
+  }
+
+  @media (max-width: 760px) {
+    .page { padding: 14px 14px 16px; }
+    .sheet { flex-direction: column; gap: 14px; }
+    .sheet__code {
+      border-left: 0;
+      border-top: 1px solid var(--hair);
+      padding: 10px 0 0;
+      text-align: left;
+    }
+    .modules { grid-template-columns: 1fr; grid-template-rows: auto auto auto auto; }
+    .module { padding: 11px 12px 12px; }
+    .brut :global(table) { font-size: 12.5px; }
+    .brut :global(th),
+    .brut :global(td) { padding: 5px 7px; }
+  }
+
+  @media (max-width: 460px) {
+    .brut :global(.palette td:nth-child(2)) { width: auto; }
+    .brut :global(.palette td:nth-child(4)) { width: 36px; }
   }
 </style>
