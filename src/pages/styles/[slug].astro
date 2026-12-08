@@ -37,7 +37,7 @@ const ticker = [...traits, era, origin, nameEn].join('  ·  ');
 ---
 
 <Base title={`${name} · 美学风格分享站`} description={tagline} visual={visual}>
-  <article class="style">
+  <article class={`style${visual === 'y2k' ? ' style--dash' : ''}`}>
     <div class="topbar">
       <a class="back" href="/">← 风格库</a>
       <span class="folio">
@@ -509,5 +509,106 @@ const ticker = [...traits, era, origin, nameEn].join('  ·  ');
     .grid {
       grid-template-columns: 1fr;
     }
+  }
+
+  /* ============================================================
+     Y2K 专用骨架：3 块面板并排 + 右侧竖栏（MiniMax v2 稿）
+     放在同一份 scoped 样式里、排在基础规则之后，
+     优先级相同但顺序在后，所以能覆盖 .grid / .col 的基础设定。
+     ============================================================ */
+  .style--dash {
+    --panel-border: 1px solid rgba(0, 229, 255, 0.24);
+    --panel-bg: rgba(255, 255, 255, 0.035);
+  }
+
+  .style--dash .topbar {
+    border-bottom: 1px solid rgba(0, 229, 255, 0.3);
+  }
+
+  .style--dash .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.15fr);
+    grid-template-areas:
+      "hero hero hero rail1"
+      "spec band traits rail2";
+    gap: 12px;
+    padding-top: 12px;
+  }
+
+  .style--dash .col {
+    display: contents;
+  }
+
+  .style--dash .hero {
+    grid-area: hero;
+    padding: 14px 16px;
+    border: var(--panel-border);
+    border-radius: 14px;
+    background: var(--panel-bg);
+  }
+
+  .style--dash .col--left > .block:nth-of-type(1) {
+    grid-area: spec;
+  }
+
+  .style--dash .col--left > .block:nth-of-type(2) {
+    grid-area: band;
+  }
+
+  .style--dash .col--right > .block:nth-of-type(1) {
+    grid-area: rail1;
+  }
+
+  .style--dash .col--right > .block:nth-of-type(2) {
+    grid-area: traits;
+  }
+
+  .style--dash .col--right > .block:nth-of-type(3) {
+    grid-area: rail2;
+  }
+
+  .style--dash .block {
+    padding: 12px 12px 14px;
+    border: var(--panel-border);
+    border-radius: 14px;
+    background: var(--panel-bg);
+  }
+
+  .style--dash .hero__title {
+    font-size: clamp(30px, 3vw, 40px);
+  }
+
+  .style--dash .tagline {
+    font-size: 14px;
+  }
+
+  .style--dash .specs > div {
+    padding: 4px 0;
+  }
+
+  .style--dash .band {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .style--dash .swatch {
+    grid-template-rows: 52px auto auto;
+    border-left: 0;
+  }
+
+  .style--dash .hex {
+    font-size: 7px;
+  }
+
+  .style--dash .cname {
+    font-size: 8px;
+  }
+
+  .style--dash .t-text {
+    font-size: 11px;
+  }
+
+  .style--dash .prose :global(p) {
+    font-size: 11px;
+    line-height: 1.65;
   }
 </style>
