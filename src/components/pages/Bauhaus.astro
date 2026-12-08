@@ -120,16 +120,20 @@ const tailShort = y2.slice(-2);
       <h2 class="block__head"><span class="sq"></span><span class="cn">图例</span><span class="en">Plates</span></h2>
       <div class="plates__row">
         <figure class="plate">
-          <div class="plate__slot"><span>图 01 待补</span></div>
-          <figcaption class="plate__cap"><span class="sq"></span><span>图 01 — 德绍包豪斯校舍立面：玻璃幕墙与混凝土框架的错位（Gropius, 1926）</span></figcaption>
+          <img src="/img/bauhaus/ref-1.jpg" alt="BAUHAUS AUSSTELLUNG 1923 展览海报，对角线构成" loading="lazy" />
+          <figcaption class="plate__cap"><span class="sq"></span><span>图 01 — 展览海报：黑对角线切分版面，红黄蓝三色块咬合</span></figcaption>
         </figure>
         <figure class="plate">
-          <div class="plate__slot"><span>图 02 待补</span></div>
-          <figcaption class="plate__cap"><span class="sq"></span><span>图 02 — 魏玛时期车间构成：基本形分区与原色色块</span></figcaption>
+          <img src="/img/bauhaus/ref-2.jpg" alt="GRAPHIC DESIGN 符号表海报，几何图形网格" loading="lazy" />
+          <figcaption class="plate__cap"><span class="sq"></span><span>图 02 — 符号表：圆、方、三角与条纹排成方格，重复而不对称</span></figcaption>
         </figure>
         <figure class="plate">
-          <div class="plate__slot"><span>图 03 待补</span></div>
-          <figcaption class="plate__cap"><span class="sq"></span><span>图 03 — Kandinsky《点线面》：以圆、方、三角与对角线组织画面</span></figcaption>
+          <img src="/img/bauhaus/ref-3.jpg" alt="四联包豪斯展览海报合集" loading="lazy" />
+          <figcaption class="plate__cap"><span class="sq"></span><span>图 03 — 四联海报：同一套几何语法，四种构图分配</span></figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="/img/bauhaus/ref-4.jpg" alt="包豪斯家具与灯具海报，蓝黄红三色分区" loading="lazy" />
+          <figcaption class="plate__cap"><span class="sq"></span><span>图 04 — 家具与灯具：色块分区 + 单线勾物，功能即装饰</span></figcaption>
         </figure>
       </div>
     </section>
@@ -652,5 +656,29 @@ const tailShort = y2.slice(-2);
     .palette { gap: 8px; }
     .palette .sw { height: 44px; }
     .palette .hex { font-size: 9.5px; }
+  }
+
+  /* 图例：四张完整海报，不裁切 */
+  .plates__row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .plate img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: var(--rule);
+    background: var(--paper);
+  }
+
+  .plate__slot { display: none; }
+
+  @media (max-width: 1080px) {
+    .plates__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 720px) {
+    .plates__row { grid-template-columns: 1fr; }
   }
 </style>
