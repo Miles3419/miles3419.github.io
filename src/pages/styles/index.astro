@@ -50,13 +50,14 @@ const cover: Record<string, { img: string; alt: string }> = {
 <style>
   /* ============ 首屏四宫格：一屏看懂四种风格 ============ */
   .quad {
-    /* 满版出血：四宫格贴到窗口边缘 */
+    /* 满版出血：四宫格贴到窗口边缘，并铺满首屏（不留白边） */
     width: 100vw;
     margin-left: calc(50% - 50vw);
+    margin-bottom: 0;
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 1fr 1fr;
-    min-height: calc(100vh - 120px);
+    min-height: calc(100vh - 78px);
     border-top: 1px solid var(--rule);
     border-left: 1px solid var(--rule);
   }
@@ -308,5 +309,16 @@ const cover: Record<string, { img: string; alt: string }> = {
       grid-template-rows: 200px auto;
       padding: 18px 16px 16px;
     }
+  }
+</style>
+
+<style is:global>
+  /* 风格库是整屏四宫格：隐藏站脚，避免深色格子硬切到浅色页脚 */
+  .site-foot {
+    display: none;
+  }
+
+  main.wrap {
+    padding-bottom: 0;
   }
 </style>
