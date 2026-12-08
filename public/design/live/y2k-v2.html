@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Y2K 千禧未来 · 风格详情页 ACID / FROSTED</title>
+<style>
+:root{
+  --void:#0B0B08;
+  --acid:#D4FF00;
+  --acid-soft:rgba(212,255,0,.42);
+  --acid-faint:rgba(212,255,0,.10);
+  --cyan:#00E5FF;
+  --violet:#B026FF;
+  --magenta:#FF3CAC;
+  --chrome:#C8CCD0;
+  --txt:#E9EDE2;
+  --dim:#8A9184;
+  --sans:Helvetica, Arial, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono:"Courier New", monospace;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  position:relative;
+  background-color:var(--void);
+  background-image:
+    radial-gradient(1100px 620px at 10% -14%, rgba(212,255,0,.14), transparent 60%),
+    radial-gradient(820px 520px at 92% -8%, rgba(176,38,255,.13), transparent 58%),
+    radial-gradient(760px 560px at 80% 108%, rgba(255,60,172,.07), transparent 60%);
+  background-attachment:fixed;
+  color:var(--txt);
+  font-family:var(--sans);
+  font-size:14px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+/* 整页印刷颗粒 / 扫描线 */
+body::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  background-image:
+    repeating-linear-gradient(180deg, rgba(255,255,255,.022) 0 1px, rgba(0,0,0,0) 1px 3px),
+    radial-gradient(rgba(255,255,255,.022) .5px, transparent .9px);
+  background-size:auto, 2px 2px;
+}
+.page{
+  position:relative;
+  z-index:1;
+  max-width:1320px;
+  margin:0 auto;
+  padding:20px 22px 26px;
+}
+
+/* ---------- 磨砂面板：不透明暗色 + 细颗粒 + 内高光 + 1px 酸色描边 ---------- */
+.frost{
+  border:1px solid var(--acid-soft);
+  border-radius:12px;
+  background-color:rgba(21,23,18,.93);
+  background-image:
+    radial-gradient(rgba(255,255,255,.055) .8px, transparent 1.2px),
+    radial-gradient(rgba(0,0,0,.55) .8px, transparent 1.2px),
+    linear-gradient(180deg, rgba(212,255,0,.07), rgba(212,255,0,0) 58%);
+  background-size:3px 3px, 3px 3px, 100% 100%;
+  background-position:0 0, 1px 1px, 0 0;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.20),
+    inset 0 0 46px rgba(212,255,0,.055),
+    0 0 24px rgba(212,255,0,.10);
+}
+
+/* ---------- 酸性金属铬字 ---------- */
+.chrome{
+  margin:0;
+  font-size:clamp(44px,6vw,78px);
+  line-height:.95;
+  font-weight:800;
+  letter-spacing:.01em;
+  background:linear-gradient(180deg,
+    #FFFFFF 0%,
+    #F0FF9C 16%,
+    #C8F000 34%,
+    #5E6A00 47%,
+    #FFFFFF 50%,
+    #D4FF00 54%,
+    #7C8A00 74%,
+    #F2FFC4 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 0 rgba(0,0,0,.6)) drop-shadow(0 0 26px rgba(212,255,0,.32));
+}
+
+/* ---------- 顶栏 ---------- */
+.nav{
+  display:flex;align-items:center;gap:18px;
+  padding:11px 16px;margin-bottom:18px;flex-wrap:wrap;
+}
+.nav__logo{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:inherit;}
+.nav__logo b{
+  font-family:var(--mono);font-size:19px;font-weight:700;letter-spacing:.18em;
+  background:linear-gradient(180deg,#FFFFFF 0%,#F0FF9C 20%,#C8F000 40%,#5E6A00 48%,#FFFFFF 50%,#D4FF00 56%,#7C8A00 76%,#F2FFC4 100%);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+}
+.nav__logo span{font-size:13px;color:var(--dim);letter-spacing:.14em;}
+.nav__links{display:flex;gap:9px;flex-wrap:wrap;}
+.pill{
+  display:inline-block;
+  padding:6px 14px;
+  border-radius:999px;
+  border:1px solid rgba(212,255,0,.55);
+  background:linear-gradient(180deg, rgba(212,255,0,.14), rgba(212,255,0,.04));
+  color:#F2FFC7;
+  font-size:12.5px;letter-spacing:.04em;
+  text-decoration:none;white-space:nowrap;
+  box-shadow:0 0 14px rgba(212,255,0,.16), inset 0 1px 0 rgba(255,255,255,.22);
+}
+.pill:hover{color:#0B0B08;background:linear-gradient(180deg,#E4FF4A,#B8E000);border-color:#D4FF00;}
+.pill--solid{
+  color:#0B0B08;
+  background:linear-gradient(180deg,#E8FF63,#B4E000);
+  border-color:#D4FF00;
+  box-shadow:0 0 20px rgba(212,255,0,.48), inset 0 1px 0 rgba(255,255,255,.5);
+  font-weight:700;
+}
+.pill--solid:hover{color:#0B0B08;background:linear-gradient(180deg,#F2FF8C,#C8F000);}
+.pill--ghost{border-color:rgba(176,38,255,.55);background:linear-gradient(180deg, rgba(176,38,255,.16), rgba(176,38,255,.04));color:#F0D9FF;box-shadow:0 0 14px rgba(176,38,255,.20), inset 0 1px 0 rgba(255,255,255,.20);}
+.pill--ghost:hover{color:#12001F;background:linear-gradient(180deg,#C463FF,#9B1BE6);border-color:#B026FF;}
+.nav__right{
+  margin-left:auto;display:flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--dim);
+}
+.dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--acid);
+  box-shadow:0 0 10px var(--acid), 0 0 20px rgba(212,255,0,.5);
+}
+
+/* ---------- 主区 ---------- */
+.hero{
+  display:grid;
+  grid-template-columns:1.15fr .82fr .82fr;
+  gap:18px;align-items:stretch;margin-bottom:18px;
+}
+.hero__text{padding:20px 22px 22px;display:flex;flex-direction:column;}
+.kicker{
+  margin:0;
+  font-family:var(--mono);font-size:11px;letter-spacing:.26em;
+  color:var(--acid);text-transform:uppercase;
+  text-shadow:0 0 14px rgba(212,255,0,.45);
+}
+.latin{
+  margin:10px 0 0;
+  font-family:var(--mono);font-size:13px;letter-spacing:.42em;
+  color:#EFFFC0;
+  text-shadow:0 0 16px rgba(212,255,0,.40);
+}
+.tag{
+  margin:16px 0 0;
+  padding:11px 14px;
+  border-radius:10px;
+  border:1px solid rgba(212,255,0,.30);
+  background:linear-gradient(180deg, rgba(212,255,0,.11), rgba(212,255,0,.03));
+  font-size:16px;line-height:1.5;color:#F1F8DC;
+}
+.meta{
+  margin:16px 0 0;
+  display:flex;flex-wrap:wrap;gap:6px 26px;
+  font-family:var(--mono);font-size:11.5px;color:var(--dim);
+}
+.meta div{display:flex;gap:8px;}
+.meta dt{color:#63695C;}
+.meta dd{margin:0;color:var(--txt);}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:18px;}
+.cta .pill{padding:9px 20px;font-size:13px;}
+
+/* ---------- 图位 ---------- */
+.plate{margin:0;display:flex;flex-direction:column;}
+.slot{
+  flex:1;min-height:236px;
+  border-radius:12px;
+  border:1px solid rgba(212,255,0,.34);
+  background-color:rgba(16,18,14,.92);
+  background-image:
+    radial-gradient(rgba(255,255,255,.05) .8px, transparent 1.2px),
+    radial-gradient(rgba(0,0,0,.5) .8px, transparent 1.2px),
+    radial-gradient(120% 90% at 50% 118%, rgba(212,255,0,.16), rgba(0,0,0,0) 62%);
+  background-size:3px 3px, 3px 3px, 100% 100%;
+  background-position:0 0, 1px 1px, 0 0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16), inset 0 0 40px rgba(212,255,0,.07), 0 0 22px rgba(212,255,0,.10);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.slot::after{
+  content:"";
+  position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(180deg, rgba(212,255,0,.035) 0 2px, rgba(0,0,0,0) 2px 6px);
+}
+.slot b{
+  position:relative;z-index:1;
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.24em;
+  color:var(--acid);
+  text-shadow:0 0 12px rgba(212,255,0,.65);
+  background:rgba(11,11,8,.80);
+  border:1px solid rgba(212,255,0,.45);
+  border-radius:999px;
+  padding:7px 15px;
+}
+.cap{
+  display:flex;gap:9px;margin-top:10px;
+  font-family:var(--mono);font-size:10.5px;line-height:1.65;
+  color:var(--dim);letter-spacing:.02em;
+}
+.cap b{
+  color:var(--acid);font-weight:700;white-space:nowrap;flex:0 0 auto;
+  text-shadow:0 0 10px rgba(212,255,0,.5);
+}
+
+/* ---------- 信息行 ---------- */
+.row2{
+  display:grid;grid-template-columns:1.15fr 1fr .9fr;
+  gap:18px;align-items:stretch;margin-bottom:18px;
+}
+.row3{
+  display:grid;grid-template-columns:.9fr 2.05fr;
+  gap:18px;align-items:stretch;margin-bottom:18px;
+}
+.panel{padding:16px 18px 18px;display:flex;flex-direction:column;}
+.panel__head{
+  display:flex;align-items:center;gap:10px;
+  margin:0 0 12px;
+  font-family:var(--mono);font-size:10.5px;font-weight:700;
+  letter-spacing:.24em;text-transform:uppercase;color:var(--acid);
+}
+.panel__head .cn{
+  font-family:var(--sans);font-size:15px;font-weight:700;
+  letter-spacing:.12em;color:var(--txt);text-transform:none;
+}
+.panel__head .en{margin-left:auto;color:var(--dim);font-weight:400;letter-spacing:.18em;}
+
+/* 规格表 */
+.spec{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12.5px;}
+.spec th,.spec td{
+  border:1px solid rgba(212,255,0,.22);
+  padding:7px 9px;text-align:left;vertical-align:top;
+}
+.spec th{
+  background:linear-gradient(180deg, rgba(212,255,0,.18), rgba(212,255,0,.07));
+  color:#EFFFBC;
+  font-family:var(--mono);font-size:9.5px;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;
+}
+.spec td:first-child{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+  color:var(--magenta);white-space:nowrap;
+  text-shadow:0 0 10px rgba(255,60,172,.35);
+}
+
+/* 色板 */
+.pal__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:9px;}
+.pal__sw{
+  display:block;height:50px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 0 16px rgba(212,255,0,.14);
+}
+.pal__hex{
+  display:block;margin-top:7px;
+  font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.01em;color:var(--txt);
+}
+.pal__nm{display:block;margin-top:2px;font-size:11.5px;line-height:1.3;color:var(--dim);}
+
+/* 形式特征 */
+.feats{list-style:none;margin:0;padding:0;}
+.feats li{
+  display:flex;gap:11px;
+  padding:8px 0;
+  border-bottom:1px solid rgba(212,255,0,.16);
+  font-size:12.5px;line-height:1.5;
+}
+.feats li:first-child{border-top:1px solid rgba(212,255,0,.16);}
+.feats .n{
+  flex:0 0 auto;
+  font-family:var(--mono);font-size:11px;font-weight:700;
+  color:#0B0B08;background:var(--acid);
+  border-radius:999px;padding:1px 7px;height:19px;line-height:17px;
+  box-shadow:0 0 12px rgba(212,255,0,.55);
+}
+.feats li:nth-child(4) .n{background:var(--magenta);color:#22071A;}
+.feats li:nth-child(5) .n{background:var(--cyan);color:#04191F;}
+
+/* 简介 */
+.notes__body{display:grid;grid-template-columns:1fr 1fr;gap:12px 26px;}
+.notes__body p{margin:0;font-size:12.5px;line-height:1.8;color:#D6DCC9;}
+.notes__body p:nth-child(even){padding-left:26px;border-left:1px solid rgba(212,255,0,.18);}
+
+/* ---------- 跑马灯 ---------- */
+.ticker{display:flex;align-items:center;gap:14px;padding:11px 16px;overflow:hidden;}
+.ticker__view{flex:1;overflow:hidden;white-space:nowrap;}
+.ticker__track{display:flex;width:max-content;animation:slide 30s linear infinite;}
+.ticker__track span{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.24em;
+  color:#E4FF7A;
+  text-shadow:0 0 14px rgba(212,255,0,.50);
+  padding:3px 70px 3px 0;
+}
+@keyframes slide{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.ticker__next{
+  flex:0 0 auto;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;
+  color:#E4FF7A;text-decoration:none;white-space:nowrap;
+  text-shadow:0 0 12px rgba(212,255,0,.40);
+}
+.ticker__next:hover{color:var(--magenta);text-shadow:0 0 12px rgba(255,60,172,.55);}
+@media (prefers-reduced-motion:reduce){
+  .ticker__track{animation:none;}
+  .ticker__track span:nth-child(2){display:none;}
+}
+
+/* ---------- 窄屏 ---------- */
+@media (max-width:1100px){
+  .hero{grid-template-columns:1fr 1fr;}
+  .hero__text{grid-column:1/3;}
+  .row2{grid-template-columns:1fr 1fr;}
+  .row2 .plate{grid-column:1/3;}
+  .row3{grid-template-columns:1fr;}
+  .notes__body{grid-template-columns:1fr;}
+  .notes__body p:nth-child(even){padding-left:0;border-left:0;}
+}
+@media (max-width:760px){
+  .page{padding:14px 14px 20px;}
+  .nav{gap:12px;}
+  .nav__right{margin-left:0;}
+  .hero{grid-template-columns:1fr;}
+  .hero__text{grid-column:auto;}
+  .row2{grid-template-columns:1fr;}
+  .row2 .plate{grid-column:auto;}
+  .chrome{font-size:clamp(40px,12vw,58px);}
+  .tag{font-size:14.5px;}
+  .slot{min-height:180px;}
+  .pal__list{gap:6px;}
+  .pal__sw{height:40px;}
+  .pal__hex{font-size:9px;}
+  .pal__nm{font-size:10.5px;}
+  .ticker__next{display:none;}
+}
+</style>
+</head>
+<body>
+<main class="page">
+
+  <!-- 顶栏 -->
+  <nav class="nav frost">
+    <a class="nav__logo" href="#"><b>Y2K</b><span>千禧未来 / STYLE 04</span></a>
+    <div class="nav__links">
+      <a class="pill" href="#">← 风格库</a>
+      <a class="pill" href="#">规格</a>
+      <a class="pill" href="#">色板</a>
+      <a class="pill pill--ghost" href="#">特征</a>
+    </div>
+    <div class="nav__right">
+      <span class="dot"></span>
+      <span>04:20:00</span>
+    </div>
+  </nav>
+
+  <!-- 标题区 + 图 01 + 图 02 -->
+  <section class="hero">
+
+    <div class="hero__text frost">
+      <p class="kicker">STYLE 04 — 1997 / 2004</p>
+      <h1 class="chrome">千禧未来</h1>
+      <p class="latin">Y2K FUTURISM</p>
+      <p class="tag">铬合金、透明塑料，和“未来终于来了”的兴奋</p>
+      <dl class="meta">
+        <div><dt>年代</dt><dd>1997–2004</dd></div>
+        <div><dt>发源地</dt><dd>欧美 / 日本 · iMac G3（1998）、Matrix（1999）</dd></div>
+      </dl>
+      <div class="cta">
+        <a class="pill pill--solid" href="#">进入风格库</a>
+        <a class="pill pill--ghost" href="#">下一件 →</a>
+      </div>
+    </div>
+
+    <figure class="plate">
+      <div class="slot"><b>图 01 待补</b></div>
+      <figcaption class="cap"><b>图 01</b><span>Apple iMac G3 产品页（1998）：半透明彩色外壳与圆角界面</span></figcaption>
+    </figure>
+
+    <figure class="plate">
+      <div class="slot"><b>图 02 待补</b></div>
+      <figcaption class="cap"><b>图 02</b><span>《The Matrix》绿色代码雨：数字雨的字符网格与单色荧光</span></figcaption>
+    </figure>
+
+  </section>
+
+  <!-- 图 03 + 规格表 + 色板 -->
+  <section class="row2">
+
+    <figure class="plate">
+      <div class="slot"><b>图 03 待补</b></div>
+      <figcaption class="cap"><b>图 03</b><span>千禧年间的 CD-ROM 与网页设计：金属质感按钮、镜面渐变与气泡图标</span></figcaption>
+    </figure>
+
+    <section class="panel frost">
+      <h2 class="panel__head"><span class="cn">规格表</span><span class="en">Spec</span></h2>
+      <table class="spec">
+        <thead>
+          <tr><th>项目</th><th>内容</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>年代</td><td>1997–2004</td></tr>
+          <tr><td>发源地</td><td>欧美 / 日本 · iMac G3（1998）、Matrix（1999）</td></tr>
+          <tr><td>字体</td><td>Eurostile / Microgramma（宽体未来感）· Silkscreen（像素字）· 中文替代 优设标题黑</td></tr>
+          <tr><td>代表作</td><td>Apple iMac G3 产品页（1998）·《The Matrix》绿色代码雨 · 千禧年间的 CD-ROM 与网页设计</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel frost">
+      <h2 class="panel__head"><span class="cn">色板</span><span class="en">Palette</span></h2>
+      <ul class="pal__list">
+        <li><span class="pal__sw" style="background:linear-gradient(160deg,#F2F5F7,#9AA3AA 45%,#E9EEF1 48%,#6B747B 72%,#C6CDD2);"></span><span class="pal__hex">#C8CCD0</span><span class="pal__nm">液态铬</span></li>
+        <li><span class="pal__sw" style="background:#00E5FF;box-shadow:0 0 20px rgba(0,229,255,.6);"></span><span class="pal__hex">#00E5FF</span><span class="pal__nm">荧光青</span></li>
+        <li><span class="pal__sw" style="background:#B026FF;box-shadow:0 0 20px rgba(176,38,255,.6);"></span><span class="pal__hex">#B026FF</span><span class="pal__nm">电子紫</span></li>
+        <li><span class="pal__sw" style="background:#FF3CAC;box-shadow:0 0 20px rgba(255,60,172,.55);"></span><span class="pal__hex">#FF3CAC</span><span class="pal__nm">糖果品红</span></li>
+        <li><span class="pal__sw" style="background:#0A0A0A;box-shadow:inset 0 0 12px rgba(255,255,255,.16);"></span><span class="pal__hex">#0A0A0A</span><span class="pal__nm">深空黑</span></li>
+      </ul>
+    </section>
+
+  </section>
+
+  <!-- 形式特征 + 简介 -->
+  <section class="row3">
+
+    <section class="panel frost">
+      <h2 class="panel__head"><span class="cn">形式特征</span><span class="en">Features</span></h2>
+      <ul class="feats">
+        <li><span class="n">01</span><span>金属渐变与镜面高光，像液体铬</span></li>
+        <li><span class="n">02</span><span>半透明塑料、玻璃、气泡形</span></li>
+        <li><span class="n">03</span><span>3D 立体字、外发光、描边</span></li>
+        <li><span class="n">04</span><span>像素与故障（glitch）混搭</span></li>
+        <li><span class="n">05</span><span>高饱和撞色 + 深色底</span></li>
+      </ul>
+    </section>
+
+    <section class="panel frost">
+      <h2 class="panel__head"><span class="cn">简介</span><span class="en">Notes</span></h2>
+      <div class="notes__body">
+        <p>1997 到 2004 年之间的那段“未来终于来了”的视觉情绪：互联网泡沫、透明塑料外壳、金属质感、闪个不停的界面。它今天被当作怀旧美学，但它当时真的相信自己在设计未来。</p>
+        <p>怎么认出来：有金属反光、有半透明、有光晕；颜色饱和度极高但底色很黑；字体要么极宽，要么极小（像素字）；经常出现球体、气泡、斜切的椭圆。</p>
+        <p>怎么用：底色压到接近纯黑；主色只用一到两个高饱和荧光色；金属质感靠渐变 + 一道锐利高光；标题可以 3D 或描边，正文必须老实。</p>
+        <p>容易翻车：Y2K 天生“什么都发光”，信息层级很难做。把发光只留给标题和按钮，正文和背景保持安静。</p>
+      </div>
+    </section>
+
+  </section>
+
+  <!-- 跑马灯 -->
+  <div class="ticker frost">
+    <span class="dot"></span>
+    <div class="ticker__view">
+      <div class="ticker__track">
+        <span>&lt;&lt;&lt; Y2K / 千禧未来 / 1997–2004 / 铬合金 · 磨砂 · 酸性荧光 · 像素 / iMac G3 · Matrix &gt;&gt;&gt;</span>
+        <span aria-hidden="true">&lt;&lt;&lt; Y2K / 千禧未来 / 1997–2004 / 铬合金 · 磨砂 · 酸性荧光 · 像素 / iMac G3 · Matrix &gt;&gt;&gt;</span>
+      </div>
+    </div>
+    <a class="ticker__next" href="#">下一件 →</a>
+  </div>
+
+</main>
+</body>
+</html>
