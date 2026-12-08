@@ -778,3 +778,119 @@
   font-size: 10px;
   letter-spacing: 0.12em;
 }
+/* ============================================================
+   粗野页的站头 / 站脚：把留白换成结构感（红条 + 斜纹条 + 等宽标签）
+   ============================================================ */
+[data-visual="brutal"] .site-head {
+  padding: 0;
+  background: #141414;
+  border-bottom: 3px solid #b5462f;
+}
+
+[data-visual="brutal"] .site-head::after {
+  content: "";
+  display: block;
+  height: 7px;
+  background: repeating-linear-gradient(
+    90deg,
+    #b5462f 0 14px,
+    #141414 14px 28px
+  );
+}
+
+[data-visual="brutal"] .site-head__inner {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+[data-visual="brutal"] .site-head .brand,
+[data-visual="brutal"] .site-head .nav a {
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #d9d6cf;
+}
+
+[data-visual="brutal"] .site-head .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+[data-visual="brutal"] .site-head .brand::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  background: #b5462f;
+  flex: 0 0 auto;
+}
+
+[data-visual="brutal"] .site-head .nav a {
+  display: inline-block;
+  padding: 3px 12px;
+  border: 2px solid #b5462f;
+}
+
+[data-visual="brutal"] .site-head .nav a:hover {
+  background: #b5462f;
+  color: #141414;
+}
+
+/* ---------- 站脚 ---------- */
+[data-visual="brutal"] .site-foot {
+  padding: 0;
+  background: #141414;
+  border-top: 3px solid #b5462f;
+}
+
+[data-visual="brutal"] .site-foot::before {
+  content: "";
+  display: block;
+  height: 7px;
+  background: repeating-linear-gradient(
+    90deg,
+    #141414 0 14px,
+    #b5462f 14px 28px
+  );
+}
+
+[data-visual="brutal"] .site-foot__inner {
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9a9791;
+}
+
+/* 中间插一排方块 + 一句说明，把横向空白切开 */
+[data-visual="brutal"] .site-foot__inner {
+  position: relative;
+}
+
+[data-visual="brutal"] .site-foot__inner::before {
+  content: "■■■ 内部数据表 / SHEET 04 / REV.02 / 1950s–1970s";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: #5c5a56;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  [data-visual="brutal"] .site-foot__inner::before {
+    content: none;
+  }
+}
