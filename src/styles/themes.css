@@ -674,3 +674,100 @@
   color: #f2f0ea;
   border-color: #0a0a0a;
 }
+/* ============================================================
+   Y2K v2：按用户参考（TROPIC SESSION / JAMIE TILLER / 61.3）
+   酸性黄绿 + 颗粒噪点 + 星爆 + 棋盘格
+   ============================================================ */
+[data-visual="y2k"] {
+  --accent: #d9ff00;
+  --y2k-acid: #d9ff00;
+  --y2k-grain: rgba(255, 255, 255, 0.5);
+}
+
+/* 颗粒噪点：整页叠一层，模拟印刷网点 */
+[data-visual="y2k"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.9) 0.5px, transparent 0.6px),
+    radial-gradient(rgba(0, 0, 0, 0.9) 0.5px, transparent 0.6px);
+  background-size: 3px 3px, 4px 4px;
+  background-position: 0 0, 1px 2px;
+}
+
+/* 标题下加一枚酸性星爆 */
+[data-visual="y2k"] .hero::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  top: 16px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    var(--y2k-acid) 0 5deg,
+    transparent 5deg 14deg
+  );
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+[data-visual="y2k"] .hero {
+  position: relative;
+}
+
+/* 胶囊、编号改成酸性黄绿 */
+[data-visual="y2k"] .metaline span {
+  border-color: rgba(217, 255, 0, 0.55);
+  background: rgba(217, 255, 0, 0.1);
+  color: var(--y2k-acid);
+}
+
+[data-visual="y2k"] .hero__pills span {
+  border-color: rgba(217, 255, 0, 0.55);
+  background: rgba(217, 255, 0, 0.12);
+  color: var(--y2k-acid);
+}
+
+[data-visual="y2k"] .t-no,
+[data-visual="y2k"] .kicker {
+  color: var(--y2k-acid);
+}
+
+/* 跑马灯上方压一条棋盘格 */
+[data-visual="y2k"] .ticker {
+  position: relative;
+  padding-top: 16px;
+}
+
+[data-visual="y2k"] .ticker::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 10px;
+  background:
+    repeating-conic-gradient(
+      #0f3d2e 0 25%,
+      var(--y2k-acid) 0 50%
+    )
+    0 0 / 20px 20px;
+  opacity: 0.85;
+}
+
+/* 样式稿：加一层酸性辉光，贴近 TROPIC 那种荧光感 */
+[data-visual="y2k"] .specimen--y2k {
+  box-shadow: 0 0 60px rgba(217, 255, 0, 0.12);
+}
+
+[data-visual="y2k"] .y-glass span {
+  -webkit-text-stroke-color: var(--y2k-acid);
+  text-shadow: 0 0 24px rgba(217, 255, 0, 0.6);
+}
