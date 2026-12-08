@@ -49,7 +49,11 @@ a {
 
 /* ---------- 页头 ---------- */
 .site-head {
+  position: sticky;
+  top: 0;
+  z-index: 50;
   border-bottom: var(--line);
+  background: var(--paper);
 }
 
 .site-head__inner {

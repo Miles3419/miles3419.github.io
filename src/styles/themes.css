@@ -894,3 +894,7 @@
     content: none;
   }
 }
+/* 粗野页：吸顶时保持深色底，避免内容透出 */
+[data-visual="brutal"] .site-head {
+  background: #141414;
+}
