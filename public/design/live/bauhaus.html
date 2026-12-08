@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>包豪斯 BAUHAUS · 风格详情页</title>
+<style>
+:root{
+  --paper:#F5F3EF;
+  --ink:#1A1A1A;
+  --red:#D62828;
+  --yellow:#F4C430;
+  --blue:#1B4D9B;
+  --sans:Helvetica, Arial, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono:"Courier New", monospace;
+  --rule:2px solid var(--ink);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:14px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.page{max-width:1320px;margin:0 auto;padding:0 24px 22px;}
+
+/* ---------- 顶部三色硬分色条 ---------- */
+.tribar{display:flex;height:10px;margin:0 -24px 22px;}
+.tribar span{flex:1;}
+.tribar .r{background:var(--red);}
+.tribar .y{background:var(--yellow);}
+.tribar .b{background:var(--blue);}
+
+/* ---------- 通用模块 ---------- */
+.block{border:var(--rule);}
+.block__head{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0;
+  padding:8px 12px;
+  border-bottom:var(--rule);
+  font-family:var(--mono);
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+}
+.block__head .sq{width:12px;height:12px;background:var(--ink);flex:0 0 auto;}
+.block__head .cn{
+  font-family:var(--sans);
+  font-size:15px;
+  font-weight:800;
+  letter-spacing:.14em;
+  color:var(--ink);
+  text-transform:none;
+}
+.block__head .en{color:var(--ink);opacity:.55;margin-left:auto;}
+
+/* ---------- 标题区 ---------- */
+.head{
+  display:grid;
+  grid-template-columns:1.62fr 1fr;
+  gap:18px;
+  align-items:stretch;
+  margin-bottom:18px;
+}
+.head__main{padding:18px 4px 14px 0;}
+.head__title{
+  margin:0;
+  font-size:clamp(46px,7.2vw,92px);
+  line-height:.86;
+  font-weight:900;
+  letter-spacing:-.015em;
+}
+.head__latin{
+  margin:12px 0 0;
+  font-family:var(--mono);
+  font-size:15px;
+  letter-spacing:.62em;
+  color:var(--red);
+}
+.head__tag{
+  margin:16px 0 0;
+  padding-left:14px;
+  border-left:6px solid var(--red);
+  font-size:21px;
+  line-height:1.35;
+  font-weight:700;
+}
+.head__meta{
+  margin:18px 0 0;
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 28px;
+  font-family:var(--mono);
+  font-size:12px;
+  letter-spacing:.04em;
+}
+.head__meta div{display:flex;gap:8px;}
+.head__meta dt{opacity:.55;}
+.head__meta dd{margin:0;font-weight:700;}
+.head__side{
+  border:var(--rule);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:14px 16px 16px;
+  background:var(--ink);
+  color:var(--paper);
+}
+.head__side .rows{
+  font-family:var(--mono);
+  font-size:12px;
+  line-height:1.9;
+  letter-spacing:.04em;
+}
+.head__side .rows b{font-weight:700;color:var(--yellow);}
+.head__side .year{
+  font-family:var(--mono);
+  font-size:44px;
+  line-height:1;
+  font-weight:700;
+  letter-spacing:.02em;
+  color:var(--paper);
+}
+.head__side .year i{font-style:normal;color:var(--red);}
+.head__side .tri{
+  align-self:flex-end;
+  width:74px;
+  height:64px;
+  background:var(--yellow);
+  clip-path:polygon(50% 0,100% 100%,0 100%);
+}
+
+/* ---------- 几何拼贴区 ---------- */
+.collage{
+  position:relative;
+  height:178px;
+  border:var(--rule);
+  overflow:hidden;
+  margin-bottom:18px;
+  background:var(--paper);
+}
+.collage .g{position:absolute;background:var(--ink);opacity:.22;}
+.collage .v{top:0;bottom:0;width:1px;}
+.collage .h{left:0;right:0;height:1px;}
+.collage .circle{
+  position:absolute;left:8%;top:12%;
+  width:132px;height:132px;border-radius:50%;
+  background:var(--red);z-index:3;
+}
+.collage .square{
+  position:absolute;left:26%;top:24%;
+  width:104px;height:104px;background:var(--blue);z-index:2;
+}
+.collage .tri{
+  position:absolute;left:50%;top:18%;
+  width:126px;height:110px;background:var(--yellow);
+  clip-path:polygon(50% 0,100% 100%,0 100%);z-index:4;
+}
+.collage .bar{
+  position:absolute;left:62%;top:-34%;
+  width:7px;height:190px;background:var(--ink);
+  transform:rotate(-33deg);z-index:5;
+}
+.collage .cap{
+  position:absolute;right:12px;bottom:8px;z-index:6;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;
+  text-transform:uppercase;opacity:.7;
+}
+
+/* ---------- 三栏信息带 ---------- */
+.trio{
+  display:grid;
+  grid-template-columns:1.05fr 1.15fr 1fr;
+  gap:18px;
+  margin-bottom:18px;
+  align-items:stretch;
+}
+.trio > .block{display:flex;flex-direction:column;}
+
+/* 规格表 */
+.spec{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px;}
+.spec th,.spec td{border:var(--rule);padding:8px 10px;text-align:left;vertical-align:top;}
+.spec th{
+  font-family:var(--mono);
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  background:var(--ink);
+  color:var(--paper);
+}
+.spec td:first-child{
+  font-family:var(--mono);
+  font-size:11.5px;
+  letter-spacing:.1em;
+  color:var(--red);
+  white-space:nowrap;
+}
+
+/* 色板 */
+.palette{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:10px;
+  padding:14px 12px;
+}
+.palette li{list-style:none;}
+.palette .sw{display:block;width:100%;height:54px;border:var(--rule);}
+.palette .hex{
+  display:block;margin-top:7px;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.02em;font-weight:700;
+}
+.palette .nm{
+  display:block;margin-top:2px;
+  font-size:12px;line-height:1.3;color:var(--ink);opacity:.8;
+}
+
+/* 形式特征 */
+.feats{list-style:none;margin:0;padding:12px 12px 14px;}
+.feats li{
+  display:flex;gap:10px;
+  padding:8px 0;
+  border-bottom:1px solid rgba(26,26,26,.22);
+  font-size:13px;line-height:1.45;
+}
+.feats li:last-child{border-bottom:0;padding-bottom:0;}
+.feats .n{
+  flex:0 0 auto;
+  width:22px;height:22px;
+  background:var(--ink);color:var(--paper);
+  font-family:var(--mono);font-size:11px;font-weight:700;
+  text-align:center;line-height:22px;letter-spacing:.04em;
+}
+.feats li:nth-child(3) .n{background:var(--red);}
+.feats li:nth-child(4) .n{background:var(--blue);}
+.feats li:nth-child(5) .n{background:var(--yellow);color:var(--ink);}
+
+/* ---------- 简介 ---------- */
+.notes{margin-bottom:18px;}
+.notes__body{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px 26px;
+  padding:14px 14px 16px;
+}
+.notes__body p{margin:0;font-size:13.5px;line-height:1.78;}
+.notes__body p:last-child{
+  padding-left:14px;
+  border-left:6px solid var(--red);
+}
+
+/* ---------- 图例区 ---------- */
+.plates{margin-bottom:18px;}
+.plates__row{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  padding:14px;
+}
+.plate{margin:0;}
+.plate__slot{
+  height:112px;
+  border:var(--rule);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--paper);
+}
+.plate__slot span{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.2em;
+  color:var(--ink);
+  background:var(--paper);
+  border:var(--rule);
+  padding:5px 10px;
+}
+.plate__cap{
+  display:flex;
+  gap:8px;
+  align-items:flex-start;
+  margin-top:8px;
+  font-family:var(--mono);
+  font-size:10.5px;
+  line-height:1.6;
+  letter-spacing:.04em;
+}
+.plate__cap .sq{width:10px;height:10px;margin-top:4px;flex:0 0 auto;background:var(--ink);}
+.plate:nth-child(2) .plate__cap .sq{background:var(--red);}
+.plate:nth-child(3) .plate__cap .sq{background:var(--blue);}
+
+/* ---------- 底部跑马灯 ---------- */
+.ticker{
+  display:flex;
+  align-items:stretch;
+  border:var(--rule);
+  overflow:hidden;
+  white-space:nowrap;
+}
+.ticker__marks{display:flex;flex:0 0 auto;}
+.ticker__marks span{width:26px;}
+.ticker__marks .r{background:var(--red);}
+.ticker__marks .y{background:var(--yellow);}
+.ticker__marks .b{background:var(--blue);}
+.ticker__view{flex:1;overflow:hidden;}
+.ticker__track{
+  display:flex;
+  width:max-content;
+  animation:slide 30s linear infinite;
+}
+.ticker__track span{
+  font-family:var(--mono);
+  font-size:12px;
+  letter-spacing:.26em;
+  padding:9px 70px 9px 0;
+  color:var(--ink);
+}
+@keyframes slide{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@media (prefers-reduced-motion:reduce){
+  .ticker__track{animation:none;}
+  .ticker__track span:nth-child(2){display:none;}
+}
+
+/* ---------- 窄屏 ---------- */
+@media (max-width:1080px){
+  .head{grid-template-columns:1fr;}
+  .head__main{padding-right:0;}
+  .head__side{flex-direction:row;align-items:center;gap:22px;}
+  .head__side .year{font-size:34px;}
+  .trio{grid-template-columns:1fr 1fr;}
+  .trio > .block:nth-child(3){grid-column:1 / -1;}
+  .notes__body{grid-template-columns:1fr;}
+}
+@media (max-width:720px){
+  .page{padding:0 14px 18px;}
+  .tribar{margin:0 -14px 16px;}
+  .head__title{font-size:clamp(40px,13vw,64px);}
+  .head__latin{font-size:12px;letter-spacing:.42em;}
+  .head__tag{font-size:17px;}
+  .collage{height:150px;}
+  .collage .circle{width:96px;height:96px;}
+  .collage .square{width:78px;height:78px;}
+  .collage .tri{width:92px;height:80px;}
+  .trio{grid-template-columns:1fr;}
+  .trio > .block:nth-child(3){grid-column:auto;}
+  .plates__row{grid-template-columns:1fr;}
+  .palette{gap:8px;}
+  .palette .sw{height:44px;}
+  .palette .hex{font-size:9.5px;}
+}
+</style>
+</head>
+<body>
+<main class="page">
+
+  <!-- 顶部三色硬分色条 -->
+  <div class="tribar"><span class="r"></span><span class="y"></span><span class="b"></span></div>
+
+  <!-- 1) 标题区 -->
+  <header class="head">
+    <div class="head__main">
+      <h1 class="head__title">包豪斯</h1>
+      <p class="head__latin">BAUHAUS</p>
+      <p class="head__tag">形式追随功能，把世界还原成圆、方、三角</p>
+      <dl class="head__meta">
+        <div><dt>年代</dt><dd>1919–1933</dd></div>
+        <div><dt>发源地</dt><dd>德国 · 魏玛 / 德绍</dd></div>
+      </dl>
+    </div>
+
+    <div class="head__side">
+      <div class="rows">
+        <b>DESCHAU</b> 1919<br>
+        <b>DESSAU</b> 1925<br>
+        <b>BERLIN</b> 1932
+      </div>
+      <div class="year">19<i>19</i>—33</div>
+      <div class="tri"></div>
+    </div>
+  </header>
+
+  <!-- 几何拼贴区 -->
+  <section class="collage" aria-label="几何构成拼贴">
+    <span class="g v" style="left:8%;"></span>
+    <span class="g v" style="left:16%;"></span>
+    <span class="g v" style="left:24%;"></span>
+    <span class="g v" style="left:32%;"></span>
+    <span class="g v" style="left:40%;"></span>
+    <span class="g v" style="left:48%;"></span>
+    <span class="g v" style="left:56%;"></span>
+    <span class="g v" style="left:64%;"></span>
+    <span class="g v" style="left:72%;"></span>
+    <span class="g v" style="left:80%;"></span>
+    <span class="g v" style="left:88%;"></span>
+    <span class="g v" style="left:96%;"></span>
+    <span class="g h" style="top:25%;"></span>
+    <span class="g h" style="top:50%;"></span>
+    <span class="g h" style="top:75%;"></span>
+    <span class="bar"></span>
+    <span class="square"></span>
+    <span class="circle"></span>
+    <span class="tri"></span>
+    <span class="cap">图版 01 — 基本形构成</span>
+  </section>
+
+  <!-- 2) 规格表 3) 色板 4) 形式特征 -->
+  <div class="trio">
+
+    <section class="block">
+      <h2 class="block__head"><span class="sq"></span><span class="cn">规格表</span><span class="en">Spec</span></h2>
+      <table class="spec">
+        <thead>
+          <tr><th>项目</th><th>内容</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>年代</td><td>1919–1933</td></tr>
+          <tr><td>发源地</td><td>德国 · 魏玛 / 德绍</td></tr>
+          <tr><td>字体</td><td>Futura（1927，Paul Renner）· 中文替代 思源黑体</td></tr>
+          <tr><td>代表作</td><td>德绍包豪斯校舍（Gropius, 1926）· Kandinsky《点线面》</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="block">
+      <h2 class="block__head"><span class="sq" style="background:var(--red);"></span><span class="cn">色板</span><span class="en">Palette</span></h2>
+      <ul class="palette">
+        <li><span class="sw" style="background:#D62828;"></span><span class="hex">#D62828</span><span class="nm">包豪斯红</span></li>
+        <li><span class="sw" style="background:#F4C430;"></span><span class="hex">#F4C430</span><span class="nm">芥末黄</span></li>
+        <li><span class="sw" style="background:#1B4D9B;"></span><span class="hex">#1B4D9B</span><span class="nm">普鲁士蓝</span></li>
+        <li><span class="sw" style="background:#F5F3EF;"></span><span class="hex">#F5F3EF</span><span class="nm">石灰白</span></li>
+        <li><span class="sw" style="background:#1A1A1A;"></span><span class="hex">#1A1A1A</span><span class="nm">炭黑</span></li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2 class="block__head"><span class="sq" style="background:var(--blue);"></span><span class="cn">形式特征</span><span class="en">Features</span></h2>
+      <ol class="feats">
+        <li><span class="n">01</span><span>只用基本几何形：圆、方、三角</span></li>
+        <li><span class="n">02</span><span>三原色加黑白，几乎不调中间色</span></li>
+        <li><span class="n">03</span><span>非对称构图，靠对角线制造动势</span></li>
+        <li><span class="n">04</span><span>无衬线排印，字号层级拉开</span></li>
+        <li><span class="n">05</span><span>功能主义：装饰必须能解释自己的用途</span></li>
+      </ol>
+    </section>
+
+  </div>
+
+  <!-- 5) 简介正文 -->
+  <section class="block notes">
+    <h2 class="block__head"><span class="sq" style="background:var(--yellow);"></span><span class="cn">简介</span><span class="en">Notes</span></h2>
+    <div class="notes__body">
+      <p>包豪斯不是一种配色风格，而是一场把工艺、艺术和工业生产拧在一起的教育实验。1919 年 Gropius 在魏玛创办，1933 年在柏林关闭，但它定下的视觉语法——几何、原色、无衬线、功能优先——塑造了后来所有的现代主义设计。</p>
+      <p>怎么认出来：画面里几乎只有圆、方、三角；颜色只用红黄蓝加黑白；构图很少居中，喜欢把元素压到一条对角线或一边。</p>
+      <p>怎么用：先定网格，把主体放在网格交点而不是正中；颜色控制在 4 个以内，其中一个必须是纯色块；装饰只用几何形。</p>
+      <p>容易翻车：把红黄蓝用成均匀三色会像儿童玩具。真正的包豪斯有主次——一个主色占大面积，另外两色只做小面积强调。</p>
+    </div>
+  </section>
+
+  <!-- 6) 图例区 -->
+  <section class="block plates">
+    <h2 class="block__head"><span class="sq"></span><span class="cn">图例</span><span class="en">Plates</span></h2>
+    <div class="plates__row">
+      <figure class="plate">
+        <div class="plate__slot"><span>图 01 待补</span></div>
+        <figcaption class="plate__cap"><span class="sq"></span><span>图 01 — 德绍包豪斯校舍立面：玻璃幕墙与混凝土框架的错位（Gropius, 1926）</span></figcaption>
+      </figure>
+      <figure class="plate">
+        <div class="plate__slot"><span>图 02 待补</span></div>
+        <figcaption class="plate__cap"><span class="sq"></span><span>图 02 — 魏玛时期车间构成：基本形分区与原色色块</span></figcaption>
+      </figure>
+      <figure class="plate">
+        <div class="plate__slot"><span>图 03 待补</span></div>
+        <figcaption class="plate__cap"><span class="sq"></span><span>图 03 — Kandinsky《点线面》：以圆、方、三角与对角线组织画面</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 7) 底部跑马灯 -->
+  <div class="ticker">
+    <div class="ticker__marks"><span class="r"></span><span class="y"></span><span class="b"></span></div>
+    <div class="ticker__view">
+      <div class="ticker__track">
+        <span>&lt;&lt;&lt; 包豪斯 / BAUHAUS / 1919–1933 / 德国 · 魏玛 · 德绍 / 几何 · 原色 · 功能 &gt;&gt;&gt;</span>
+        <span aria-hidden="true">&lt;&lt;&lt; 包豪斯 / BAUHAUS / 1919–1933 / 德国 · 魏玛 · 德绍 / 几何 · 原色 · 功能 &gt;&gt;&gt;</span>
+      </div>
+    </div>
+  </div>
+
+</main>
+</body>
+</html>

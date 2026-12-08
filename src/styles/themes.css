@@ -898,3 +898,35 @@
 [data-visual="brutal"] .site-head {
   background: #141414;
 }
+/* 包豪斯页：站头米白底 + 黑线，底边接一条三色条 */
+[data-visual="bauhaus"] .site-head {
+  background: #f5f3ef;
+  border-bottom: 2px solid #1a1a1a;
+}
+
+/* 三色条由页面自身的 .tribar 提供，站头不再重复画一条 */
+
+[data-visual="bauhaus"] .site-head .brand,
+[data-visual="bauhaus"] .site-head .nav a {
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #1a1a1a;
+}
+
+[data-visual="bauhaus"] .site-head .nav a {
+  padding: 2px 10px;
+  border: 2px solid #1a1a1a;
+}
+
+[data-visual="bauhaus"] .site-head .nav a:hover {
+  background: #d62828;
+  border-color: #d62828;
+  color: #f5f3ef;
+}
+
+[data-visual="bauhaus"] .site-foot {
+  background: #f5f3ef;
+  border-top: 2px solid #1a1a1a;
+}
