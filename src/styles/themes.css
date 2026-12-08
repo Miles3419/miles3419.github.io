@@ -930,3 +930,35 @@
   background: #f5f3ef;
   border-top: 2px solid #1a1a1a;
 }
+/* 瑞士页：站头纯白 + 细线，等宽标签，单红方块 */
+[data-visual="swiss"] .site-head {
+  background: #ffffff;
+  border-bottom: 1px solid #111111;
+}
+
+[data-visual="swiss"] .site-head .brand,
+[data-visual="swiss"] .site-head .nav a {
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #111111;
+}
+
+[data-visual="swiss"] .site-head .brand::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  background: #e2231a;
+  margin-right: 9px;
+}
+
+[data-visual="swiss"] .site-head .nav a:hover {
+  color: #e2231a;
+}
+
+[data-visual="swiss"] .site-foot {
+  background: #ffffff;
+  border-top: 1px solid #111111;
+}

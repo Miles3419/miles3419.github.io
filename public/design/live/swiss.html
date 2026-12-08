@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>瑞士国际主义 SWISS INTERNATIONAL TYPOGRAPHIC STYLE · 风格详情页</title>
+<style>
+:root{
+  --paper:#FFFFFF;
+  --ink:#111111;
+  --grey:#6E6E6E;
+  --line:#DCDCDC;
+  --light:#F2F2F2;
+  --red:#E2231A;
+  --sans:Helvetica, Arial, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono:"Courier New", monospace;
+  --gap:20px;
+  --pad:24px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:14px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.page{max-width:1320px;margin:0 auto;padding:16px var(--pad) 18px;position:relative;}
+
+/* ---------- 可见 12 栏网格 ---------- */
+.gridlines{
+  position:absolute;
+  top:0;bottom:0;left:var(--pad);right:var(--pad);
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:0 var(--gap);
+  pointer-events:none;
+  z-index:0;
+}
+.gridlines i{border-left:1px solid #E8E8E8;}
+.gridlines i:last-child{border-right:1px solid #E8E8E8;}
+
+/* ---------- 12 栏内容行 ---------- */
+.row{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:0 var(--gap);
+  margin-bottom:var(--gap);
+  position:relative;
+  z-index:1;
+}
+.row:last-child{margin-bottom:0;}
+
+/* ---------- 标题区 ---------- */
+.hero{grid-column:1/6;}
+.hero__top{
+  display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+  border-bottom:1px solid var(--ink);
+  padding-bottom:7px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--grey);
+}
+.hero__top a{color:var(--grey);text-decoration:none;}
+.hero__top a:hover{color:var(--red);}
+.hero h1{
+  margin:16px 0 0;
+  font-size:clamp(40px,5.6vw,76px);
+  line-height:.9;
+  font-weight:800;
+  letter-spacing:-.02em;
+}
+.hero__latin{
+  margin:14px 0 0;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.3em;
+  line-height:1.9;
+  color:var(--grey);
+  text-transform:uppercase;
+}
+.hero__tag{
+  margin:18px 0 0;
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  font-size:20px;
+  line-height:1.4;
+  font-weight:400;
+}
+.hero__tag .sq{width:11px;height:11px;background:var(--red);flex:0 0 auto;margin-top:7px;}
+.hero__meta{
+  margin:18px 0 0;
+  display:flex;flex-wrap:wrap;gap:4px 30px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:var(--grey);
+}
+.hero__meta div{display:flex;gap:8px;}
+.hero__meta dd{margin:0;color:var(--ink);}
+
+/* ---------- 图位 ---------- */
+.slot-a{grid-column:6/9;}
+.slot-b{grid-column:9/13;}
+.slot-c{grid-column:1/5;}
+.plate{margin:0;display:flex;flex-direction:column;}
+.slot{
+  flex:1;
+  min-height:248px;
+  border:1px solid var(--line);
+  background:var(--light);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.slot span{
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.2em;
+  color:var(--grey);
+  background:var(--paper);
+  border:1px solid var(--line);
+  padding:6px 11px;
+}
+.cap{
+  display:flex;
+  gap:9px;
+  margin-top:9px;
+  font-family:var(--mono);
+  font-size:10px;
+  line-height:1.6;
+  letter-spacing:.02em;
+  color:var(--grey);
+}
+.cap b{color:var(--ink);font-weight:700;white-space:nowrap;flex:0 0 auto;}
+
+/* ---------- 模块通用 ---------- */
+.mod{
+  border-top:1px solid var(--ink);
+  padding-top:9px;
+  display:flex;
+  flex-direction:column;
+}
+.mod__head{
+  display:flex;align-items:baseline;gap:10px;
+  margin:0 0 12px;
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--ink);
+}
+.mod__head .cn{
+  font-family:var(--sans);
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:none;
+}
+.mod__head .en{margin-left:auto;color:var(--grey);font-weight:400;}
+
+/* 规格表 */
+.spec{grid-column:5/9;}
+.spec table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12.5px;}
+.spec th,.spec td{
+  border:1px solid var(--line);
+  padding:7px 9px;
+  text-align:left;
+  vertical-align:top;
+}
+.spec th{
+  background:var(--ink);
+  color:var(--paper);
+  font-family:var(--mono);
+  font-size:9.5px;
+  font-weight:700;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+.spec td:first-child{
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.1em;
+  color:var(--grey);
+  white-space:nowrap;
+}
+
+/* 色板 */
+.pal{grid-column:9/13;}
+.pal__list{
+  list-style:none;margin:0;padding:0;
+  display:grid;grid-template-columns:repeat(5,1fr);gap:10px;
+}
+.pal__sw{height:46px;border:1px solid var(--line);display:block;}
+.pal__hex{
+  display:block;margin-top:7px;
+  font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.01em;
+}
+.pal__nm{
+  display:block;margin-top:2px;
+  font-size:11.5px;line-height:1.3;color:var(--grey);
+}
+
+/* 形式特征 */
+.feats{grid-column:1/5;}
+.feats ol{list-style:none;margin:0;padding:0;}
+.feats li{
+  display:flex;gap:12px;
+  padding:8px 0;
+  border-bottom:1px solid var(--line);
+  font-size:12.5px;line-height:1.5;
+}
+.feats li:first-child{border-top:1px solid var(--line);}
+.feats .n{
+  flex:0 0 auto;width:22px;
+  font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--grey);
+}
+
+/* 简介 */
+.notes{grid-column:5/13;}
+.notes__body{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0 26px;
+}
+.notes__body p{margin:0 0 11px;font-size:13px;line-height:1.78;}
+.notes__body p:nth-child(even){padding-left:26px;border-left:1px solid var(--line);}
+.notes__body p:last-child{margin-bottom:0;}
+
+/* ---------- 底部细线 + 跑马灯 ---------- */
+.ticker{
+  grid-column:1/13;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  border-top:1px solid var(--ink);
+  padding-top:10px;
+}
+.ticker__sq{width:10px;height:10px;background:var(--red);flex:0 0 auto;}
+.ticker__view{flex:1;overflow:hidden;white-space:nowrap;}
+.ticker__track{display:flex;width:max-content;animation:slide 34s linear infinite;}
+.ticker__track span{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.24em;
+  color:var(--ink);
+  padding:3px 70px 3px 0;
+}
+@keyframes slide{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.ticker__next{
+  flex:0 0 auto;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.14em;
+  color:var(--ink);
+  text-decoration:none;
+  white-space:nowrap;
+}
+.ticker__next:hover{color:var(--red);}
+@media (prefers-reduced-motion:reduce){
+  .ticker__track{animation:none;}
+  .ticker__track span:nth-child(2){display:none;}
+}
+
+/* ---------- 窄屏 ---------- */
+@media (max-width:1180px){
+  .hero{grid-column:1/13;}
+  .slot-a{grid-column:1/7;}
+  .slot-b{grid-column:7/13;}
+  .slot-c{grid-column:1/7;}
+  .spec{grid-column:7/13;}
+  .pal{grid-column:1/7;}
+  .feats{grid-column:7/13;}
+  .notes{grid-column:1/13;}
+  .notes__body{grid-template-columns:1fr;}
+  .notes__body p:nth-child(even){padding-left:0;border-left:0;}
+}
+@media (max-width:820px){
+  :root{--gap:10px;--pad:16px;}
+  .row > *{grid-column:1/13 !important;}
+  .hero h1{font-size:clamp(36px,10.5vw,60px);}
+  .hero__tag{font-size:17px;}
+  .slot{min-height:180px;}
+  .pal__list{grid-template-columns:repeat(5,1fr);gap:6px;}
+  .pal__sw{height:38px;}
+  .pal__hex{font-size:9px;}
+  .pal__nm{font-size:10.5px;}
+  .ticker__next{display:none;}
+}
+</style>
+</head>
+<body>
+<main class="page">
+
+  <!-- 可见 12 栏网格 -->
+  <div class="gridlines" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+
+  <!-- 第一行：标题 + 图 01 + 图 02 -->
+  <div class="row">
+
+    <header class="hero">
+      <div class="hero__top">
+        <a href="#">← 风格库</a>
+        <span>SHEET 03 / REV.01</span>
+      </div>
+      <h1>瑞士国际主义</h1>
+      <p class="hero__latin">Swiss / International<br>Typographic Style</p>
+      <p class="hero__tag"><span class="sq"></span><span>网格是秩序的语法，留白也是内容</span></p>
+      <dl class="hero__meta">
+        <div><dt>年代</dt><dd>1950s–1970s</dd></div>
+        <div><dt>发源地</dt><dd>瑞士 · 巴塞尔 / 苏黎世</dd></div>
+      </dl>
+    </header>
+
+    <figure class="plate slot-a">
+      <div class="slot"><span>图 01 待补</span></div>
+      <figcaption class="cap"><b>图 01</b><span>Josef Müller-Brockmann《Grid Systems in Graphic Design》封面：12 栏网格与字体层级示意</span></figcaption>
+    </figure>
+
+    <figure class="plate slot-b">
+      <div class="slot"><span>图 02 待补</span></div>
+      <figcaption class="cap"><b>图 02</b><span>Armin Hofmann《Graphic Design Manual》内页：圆、方与红色色块构成的非对称版面</span></figcaption>
+    </figure>
+
+  </div>
+
+  <!-- 第二行：图 03 + 规格表 + 色板 -->
+  <div class="row">
+
+    <figure class="plate slot-c">
+      <div class="slot"><span>图 03 待补</span></div>
+      <figcaption class="cap"><b>图 03</b><span>苏黎世机场导视系统：Helvetica 字体与模块化图标保证远距离可读</span></figcaption>
+    </figure>
+
+    <section class="mod spec">
+      <h2 class="mod__head"><span class="cn">规格表</span><span class="en">Spec</span></h2>
+      <table>
+        <thead>
+          <tr><th>项目</th><th>内容</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>年代</td><td>1950s–1970s</td></tr>
+          <tr><td>发源地</td><td>瑞士 · 巴塞尔 / 苏黎世</td></tr>
+          <tr><td>字体</td><td>Helvetica（1957，Miedinger / Hoffmann）· Univers（1957，Frutiger）· 中文替代 思源黑体</td></tr>
+          <tr><td>代表作</td><td>Josef Müller-Brockmann《Grid Systems》· Armin Hofmann《Graphic Design Manual》· 苏黎世机场导视</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="mod pal">
+      <h2 class="mod__head"><span class="cn">色板</span><span class="en">Palette</span></h2>
+      <ul class="pal__list">
+        <li><span class="pal__sw" style="background:#E2231A;"></span><span class="pal__hex">#E2231A</span><span class="pal__nm">瑞士红</span></li>
+        <li><span class="pal__sw" style="background:#111111;"></span><span class="pal__hex">#111111</span><span class="pal__nm">墨黑</span></li>
+        <li><span class="pal__sw" style="background:#FFFFFF;"></span><span class="pal__hex">#FFFFFF</span><span class="pal__nm">纯白</span></li>
+        <li><span class="pal__sw" style="background:#F2F2F2;"></span><span class="pal__hex">#F2F2F2</span><span class="pal__nm">浅灰</span></li>
+        <li><span class="pal__sw" style="background:#6E6E6E;"></span><span class="pal__hex">#6E6E6E</span><span class="pal__nm">中灰</span></li>
+      </ul>
+    </section>
+
+  </div>
+
+  <!-- 第三行：形式特征 + 简介 -->
+  <div class="row">
+
+    <section class="mod feats">
+      <h2 class="mod__head"><span class="cn">形式特征</span><span class="en">Features</span></h2>
+      <ol>
+        <li><span class="n">01</span><span>严格数学网格，所有元素对齐到列线</span></li>
+        <li><span class="n">02</span><span>左对齐、顶对齐，坚决不居中</span></li>
+        <li><span class="n">03</span><span>字号对比极端：巨大标题配极小图注</span></li>
+        <li><span class="n">04</span><span>客观摄影，不用插画和装饰</span></li>
+        <li><span class="n">05</span><span>大量留白，信息密度靠网格而非堆叠</span></li>
+      </ol>
+    </section>
+
+    <section class="mod notes">
+      <h2 class="mod__head"><span class="cn">简介</span><span class="en">Notes</span></h2>
+      <div class="notes__body">
+        <p>1950 年代在瑞士成型的一套排印方法，核心不是好看，而是可检索、可复制、可规模化的秩序。Müller-Brockmann 的《Grid Systems》把网格写成了施工规范。</p>
+        <p>怎么认出来：所有文字贴一条看不见的线（通常左对齐）；标题和正文字号差很远，但都用同一套无衬线；画面大量空白，却一点不空。</p>
+        <p>怎么用：先设 12 栏网格，把所有内容强行塞进去；标题用字重而不是字号强调；颜色只用一个强调色；图片一律去色或统一色温。</p>
+        <p>容易翻车：只学了留白没学网格，结果是松散而不是克制。判断标准：横着划几条辅助线，元素对不齐就不算。</p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- 底部细线 + 跑马灯 -->
+  <div class="row">
+    <div class="ticker">
+      <span class="ticker__sq"></span>
+      <div class="ticker__view">
+        <div class="ticker__track">
+          <span>&lt;&lt;&lt; 瑞士国际主义 / SWISS INTERNATIONAL TYPOGRAPHIC STYLE / 1950s–1970s / 瑞士 · 巴塞尔 · 苏黎世 / 网格 · 留白 · 客观 &gt;&gt;&gt;</span>
+          <span aria-hidden="true">&lt;&lt;&lt; 瑞士国际主义 / SWISS INTERNATIONAL TYPOGRAPHIC STYLE / 1950s–1970s / 瑞士 · 巴塞尔 · 苏黎世 / 网格 · 留白 · 客观 &gt;&gt;&gt;</span>
+        </div>
+      </div>
+      <a class="ticker__next" href="#">下一件 →</a>
+    </div>
+  </div>
+
+</main>
+</body>
+</html>
