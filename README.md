@@ -233,3 +233,20 @@ Cloudflare 会自动构建并发布。本地预览仍然用 `npm run dev`。
 - 关掉那个黑色窗口即停止
 - 不能直接双击 `index.html`：页面里是 `/img/...` 这类绝对路径，`file://` 下会全部失效，页面变白板
 - 脚本源码也在仓库里：`scripts/preview-server.mjs` 和 `scripts/启动预览.cmd`
+
+---
+
+## 部署到 GitHub Pages（当前方案）
+
+Cloudflare 的 `pages.dev` 在这台机器上被加速器（Steam++/Watt Toolkit）的 hosts 规则拦成了 `0.0.0.0`，
+`dash.cloudflare.com` 也连不通，所以改用 GitHub Pages——实测 `miles3419.github.io` 可以正常打开。
+
+**前提：仓库要叫 `miles3419.github.io`**（GitHub 用户站），这样站点在根路径 `/`，
+代码里的 `/img/...`、`/styles/...` 这些绝对路径不用改。
+
+1. 仓库 Settings → 顶部 Rename → 改成 `miles3419.github.io`
+2. Settings → Pages → Source 选 **GitHub Actions**（不要选 Deploy from a branch）
+3. push 之后工作流自动构建，地址是 `https://miles3419.github.io/`
+
+工作流文件：`.github/workflows/deploy.yml`
+站点域名：`astro.config.mjs` 里的 `site`，或仓库 Settings → Variables 里加 `SITE_URL` 覆盖。

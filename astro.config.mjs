@@ -9,7 +9,7 @@ import { defineConfig } from 'astro/config';
 // 把临时文件排除掉，这类抽风就不会再出现。
 export default defineConfig({
   // 部署时用环境变量覆盖：Cloudflare Pages 里加 SITE_URL=https://你的项目.pages.dev
-  site: process.env.SITE_URL || 'https://example.com',
+  site: process.env.SITE_URL || 'https://miles3419.github.io',
   server: {
     port: 4321,
     host: '127.0.0.1',
