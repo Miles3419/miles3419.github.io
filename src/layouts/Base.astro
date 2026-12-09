@@ -21,6 +21,11 @@ const {
   description = '把「美」拆成可以抄的参数：色板、字体、版式、参考图。',
   visual = 'editorial',
 } = Astro.props;
+
+// 站点根（上线时改 astro.config.mjs 的 site 即可，这里自动跟随）
+const origin = (Astro.site ?? new URL('https://example.com')).origin;
+const canonical = new URL(Astro.url.pathname, origin).href;
+const ogImage = new URL('/og.png', origin).href;
 ---
 
 <!doctype html>
@@ -30,6 +35,26 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <!-- 图标 -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content={visual === 'y2k' ? '#0b0b08' : '#faf9f6'} />
+
+    <!-- 分享卡片（微信 / QQ / 微博 / X 都读这一套） -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="美学风格分享站" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
   </head>
 
   <body data-visual={visual}>
