@@ -10,14 +10,13 @@ const total = styles.length;
 const traits = styles.reduce((n, s) => n + s.data.traits.length, 0);
 ---
 
-<Base title="美学风格分享站 · 把「美」拆成可以抄的参数">
+<Base title="美学风格分享站 · 把「美」拆成可以拿来用的参数">
   <!-- ① 开头：这是什么 -->
   <section class="hero">
     <p class="kicker">Vol. 01 · {String(total).padStart(2, '0')} 种风格 · 持续增补</p>
-    <h1>把「美」拆成<br />可以抄的参数</h1>
+    <h1>把「美」拆成<br />可以拿来用的参数</h1>
     <p class="lede">
-      这里不做风格赏析，只做拆解：一种风格长什么样、由哪几个参数构成、
-      怎么在自己的东西里复现。每种风格一页，看完就能上手。
+      这里不做风格赏析，只分享收集来的风格提示词<span class="nb">（仅供教学分享使用）</span>
     </p>
     <p class="cta">
       <a class="btn" href="/styles/">进入风格库 <span>→</span></a>
@@ -80,15 +79,7 @@ const traits = styles.reduce((n, s) => n + s.data.traits.length, 0);
     <h2 class="sec">关于这一站</h2>
     <div class="about__body">
       <p>
-        这是一个还在长的个人项目。内容手工整理，风格页的视觉各自模仿它描述的那套语言——
-        包豪斯页是包豪斯的版式，瑞士页是瑞士的网格，Y2K 页是 Y2K 的质感。
-      </p>
-      <p>
         页内例图用的是设计师原作（魏因加特、卡森、鲁德尼克等），仅作教学引用；
-        如果你要把它用于商业项目，请替换成自己拍的照片或取得授权的素材。
-      </p>
-      <p class="about__next">
-        下一步：继续加风格、补每页的实拍例图、把「怎么抄」写成可以复制的代码片段。
       </p>
     </div>
   </section>
@@ -110,8 +101,13 @@ const traits = styles.reduce((n, s) => n + s.data.traits.length, 0);
     letter-spacing: -0.02em;
   }
 
+  /* 括号里的内容整体不拆行 */
+  .nb {
+    white-space: nowrap;
+  }
+
   .lede {
-    max-width: 40ch;
+    max-width: 60ch;
     margin: var(--space-3) 0 0;
     font-size: 16px;
     line-height: 1.7;
