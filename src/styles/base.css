@@ -245,3 +245,8 @@ a {
   background-color: #ffffff;
   opacity: 1;
 }
+/* 「风格库」点了只展开菜单（JS 拦截跳转）；没 JS 时仍是一个正常链接 */
+.nav__drop.is-open .nav__panel {
+  visibility: visible;
+  transform: translateY(0);
+}

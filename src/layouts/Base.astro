@@ -67,10 +67,12 @@ const ogImage = new URL('/og.png', origin).href;
               class:list={['nav__dropbtn', { 'is-on': here.startsWith('/styles') }]}
               href="/styles/"
               aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="style-menu"
             >
               风格库<span class="nav__caret">▾</span>
             </a>
-            <div class="nav__panel">
+            <div class="nav__panel" id="style-menu">
               <ul>
                 {
                   navStyles.map((s) => (
@@ -105,5 +107,32 @@ const ogImage = new URL('/og.png', origin).href;
         <span>Vol. 01 — 2026</span>
       </div>
     </footer>
-  </body>
+
+    <!-- 只做一件事：点「风格库」展开菜单，而不是跳走。没有 JS 时靠 CSS hover 也能用 -->
+    <script is:inline>
+      (() => {
+        const drop = document.querySelector('.nav__drop');
+        const btn = drop && drop.querySelector('.nav__dropbtn');
+        if (!drop || !btn) return;
+
+        const setOpen = (open) => {
+          drop.classList.toggle('is-open', open);
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        };
+
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          setOpen(!drop.classList.contains('is-open'));
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!drop.contains(e.target)) setOpen(false);
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') setOpen(false);
+        });
+      })();
+    </script>  </body>
 </html>
