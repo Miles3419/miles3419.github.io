@@ -342,8 +342,9 @@ body {
 /* 当前页：下划线抬进盒子内部，避免和主题给导航加的边框撞在一起 */
 .nav a.is-on {
   text-decoration: underline;
+  text-decoration-color: var(--accent);
   text-decoration-thickness: 2px;
-  text-underline-offset: 2px;
+  text-underline-offset: 4px;
   text-decoration-skip-ink: none;
 }
 
