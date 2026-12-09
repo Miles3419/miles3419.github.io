@@ -285,9 +285,10 @@ const traits = styles.reduce((n, s) => n + s.data.traits.length, 0);
 
   .about__body {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-2) var(--space-4);
-    max-width: 900px;
+    /* 单列：一段话独占一行，不再被两栏切成半宽 */
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+    max-width: 1120px;
   }
 
   .about__body p {
