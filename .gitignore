@@ -3,3 +3,7 @@ dist/
 .astro/
 *.log
 _shot-*.png
+
+_*.png
+*.tmpdir/
+
