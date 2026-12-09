@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>移动端自检</title>
+<style>
+  body { font: 12px/1.6 Consolas, monospace; margin: 0; padding: 14px; background: #fff; color: #111; }
+  h1 { font-size: 13px; margin: 0 0 10px; letter-spacing: .08em; }
+  table { border-collapse: collapse; margin-bottom: 14px; }
+  th, td { border: 1px solid #ccc; padding: 4px 8px; text-align: left; }
+  th { background: #f2f2f2; }
+  .bad { color: #c8102e; font-weight: 700; }
+  .ok { color: #1b7f3a; }
+  #stage { display: flex; gap: 12px; align-items: flex-start; }
+  .phone { width: 340px; height: 640px; border: 1px solid #999; overflow: hidden; }
+  .phone iframe { width: 340px; height: 640px; border: 0; }
+</style>
+</head>
+<body>
+  <h1>移动端自检 — 横向溢出检查（iframe 真实渲染 390 / 768 宽）</h1>
+  <table id="tbl">
+    <thead><tr><th>页面</th><th>视口宽</th><th>文档宽</th><th>溢出</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <div id="stage"></div>
+
+<script>
+  const pages = [
+    ['/', '一级页 介绍'],
+    ['/styles/', '风格库 四宫格'],
+    ['/styles/bauhaus/', '包豪斯'],
+    ['/styles/swiss-international/', '瑞士'],
+    ['/styles/y2k/', 'Y2K'],
+    ['/styles/brutalism/', '粗野'],
+    ['/nope-404/', '404']
+  ];
+  const widths = [390, 768];
+  const tbody = document.querySelector('#tbl tbody');
+
+  const load = (url, w) => new Promise((resolve) => {
+    const f = document.createElement('iframe');
+    f.style.cssText = `width:${w}px;height:720px;border:0;position:absolute;left:-9999px;top:0`;
+    f.src = url;
+    f.onload = () => setTimeout(() => resolve(f), 350);
+    document.body.appendChild(f);
+  });
+
+  (async () => {
+    for (const [url, label] of pages) {
+      for (const w of widths) {
+        const f = await load(url, w);
+        let docW = 0, clientW = 0;
+        try {
+          const d = f.contentDocument.documentElement;
+          docW = d.scrollWidth;
+          clientW = d.clientWidth;
+        } catch (e) {}
+        const over = docW - clientW;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${label} <span style="color:#888">${url}</span></td>
+          <td>${w}</td><td>${docW}</td>
+          <td class="${over > 1 ? 'bad' : 'ok'}">${over > 1 ? '+' + over + 'px 溢出' : '正常'}</td>`;
+        tbody.appendChild(tr);
+        f.remove();
+      }
+    }
+    // 三个 390 宽的窗格并排，肉眼对比首屏
+    const stage = document.querySelector('#stage');
+    for (const u of ['/styles/bauhaus/', '/styles/swiss-international/', '/styles/y2k/']) {
+      const wrap = document.createElement('div');
+      wrap.className = 'phone';
+      wrap.style.width = '340px';
+      wrap.innerHTML = `<iframe src="${u}" style="width:340px"></iframe>`;
+      stage.appendChild(wrap);
+    }
+  })();
+</script>
+</body>
+</html>

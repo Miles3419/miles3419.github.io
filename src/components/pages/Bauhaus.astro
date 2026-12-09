@@ -592,7 +592,8 @@ const tailShort = y2.slice(-2);
   .ticker__marks .y { background: var(--yellow); }
   .ticker__marks .b { background: var(--blue); }
 
-  .ticker__view { flex: 1; overflow: hidden; }
+  .ticker__view {
+    min-width: 0; flex: 1; overflow: hidden; }
 
   .ticker__track {
     display: flex;

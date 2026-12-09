@@ -250,3 +250,62 @@ a {
   visibility: visible;
   transform: translateY(0);
 }
+/* 满版出血用的 100vw 在带滚动条时可能多出几像素，禁止整页横向滚动 */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* ---------- 窄屏（≤640px）：站头不要挤成竖排 ---------- */
+@media (max-width: 640px) {
+  .site-head__inner {
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0 8px;
+  }
+
+  .brand {
+    font-size: 13px;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+
+  .nav {
+    flex: 0 0 auto;
+    gap: 10px;
+  }
+
+  .nav a,
+  .nav .nav__dropbtn {
+    white-space: nowrap;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+
+  .nav__caret {
+    font-size: 7px;
+  }
+
+  .nav__panel {
+    right: 0;
+    min-width: 190px;
+  }
+}
+
+@media (max-width: 400px) {
+  .brand {
+    font-size: 12px;
+  }
+
+  .nav {
+    gap: 8px;
+  }
+
+  .nav a,
+  .nav .nav__dropbtn {
+    font-size: 9.5px;
+  }
+}

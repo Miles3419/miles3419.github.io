@@ -425,7 +425,8 @@ body::before{
 
 /* ---------- 跑马灯 ---------- */
 .ticker{display:flex;align-items:center;gap:14px;padding:11px 16px;overflow:hidden;}
-.ticker__view{flex:1;overflow:hidden;white-space:nowrap;}
+.ticker__view{
+    min-width: 0;flex:1;overflow:hidden;white-space:nowrap;}
 .ticker__track{display:flex;width:max-content;animation:slide 30s linear infinite;}
 .ticker__track span{
   font-family:var(--mono);font-size:11.5px;letter-spacing:.24em;
