@@ -8,7 +8,8 @@ import { defineConfig } from 'astro/config';
 // 并报 EBUSY（文件被占用），结果样式热更新就断了——页面变成"半裸"的 HTML。
 // 把临时文件排除掉，这类抽风就不会再出现。
 export default defineConfig({
-  site: 'https://example.com',
+  // 部署时用环境变量覆盖：Cloudflare Pages 里加 SITE_URL=https://你的项目.pages.dev
+  site: process.env.SITE_URL || 'https://example.com',
   server: {
     port: 4321,
     host: '127.0.0.1',

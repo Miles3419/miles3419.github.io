@@ -190,3 +190,38 @@ public/
   img/<style>/               各风格例图
   design/                    MiniMax 出的原始设计稿与 HTML（存档，不参与构建）
 ```
+
+---
+
+## 部署到 Cloudflare Pages
+
+本项目是纯静态站，构建命令 `npm run build`，输出目录 `dist`。
+
+1. 登录 https://dash.cloudflare.com/ → 左侧 **Workers & Pages** → **Create** → **Pages** → **Connect to Git**
+2. 授权 GitHub，选中仓库 `Miles3419/-`
+3. 构建配置填：
+
+   | 字段 | 值 |
+   |---|---|
+   | Framework preset | Astro |
+   | Build command | `npm run build` |
+   | Build output directory | `dist` |
+   | Node version | 20（环境变量 `NODE_VERSION=20`，或仓库里的 `.nvmrc` 自动生效） |
+
+4. 环境变量（Settings → Environment variables）：
+
+   ```
+   SITE_URL = https://<项目名>.pages.dev
+   ```
+
+   sitemap、canonical、og:url 都读这个变量。以后换自定义域名，改这一条再重新部署即可。
+
+5. 点 **Save and Deploy**，首次约 1–2 分钟。
+
+### 之后每次更新
+
+```bash
+git add -A && git commit -m "改了点什么" && git push
+```
+
+Cloudflare 会自动构建并发布。本地预览仍然用 `npm run dev`。
