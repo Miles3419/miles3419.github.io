@@ -225,3 +225,11 @@ git add -A && git commit -m "改了点什么" && git push
 ```
 
 Cloudflare 会自动构建并发布。本地预览仍然用 `npm run dev`。
+
+## 本地预览（离线）
+
+双击 `启动网站.cmd` → 自动起一个本地服务器并打开浏览器（http://127.0.0.1:8099/）。
+
+- 关掉那个黑色窗口即停止
+- 不能直接双击 `index.html`：页面里是 `/img/...` 这类绝对路径，`file://` 下会全部失效，页面变白板
+- 脚本源码也在仓库里：`scripts/preview-server.mjs` 和 `scripts/启动预览.cmd`
