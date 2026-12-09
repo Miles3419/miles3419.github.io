@@ -339,9 +339,16 @@ body {
   transform: translateY(1px);
 }
 
-/* 当前页：下划线只落在文字上，间距统一 */
+/* 当前页：下划线抬进盒子内部，避免和主题给导航加的边框撞在一起 */
 .nav a.is-on {
   text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
+  text-decoration-skip-ink: none;
+}
+
+/* 主题给导航加了 2px 边框的页面（粗野 / 包豪斯），底部多留一点空间放这条线 */
+.nav a,
+.nav .nav__dropbtn {
+  padding-bottom: 6px;
 }
