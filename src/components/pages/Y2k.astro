@@ -20,6 +20,10 @@ interface Props {
 
 const { name, nameEn, tagline, era, origin, fonts, refs, palette, traits, index, total, nextHref } = Astro.props;
 const no = String(index + 1).padStart(2, '0');
+import { promptsFor, sizing } from '../../lib/prompts';
+
+const prompts = promptsFor('y2k');
+
 ---
 
 <div class="yk">
@@ -113,6 +117,27 @@ const no = String(index + 1).padStart(2, '0');
       <section class="panel frost">
         <h2 class="panel__head"><span class="cn">简介</span><span class="en">Notes</span></h2>
         <div class="notes__body"><slot /></div>
+      </section>
+    </section>
+
+    <section class="prompts-row">
+      <section class="panel frost prompts">
+        <h2 class="panel__head"><span class="cn">提示词</span><span class="en">Prompts</span></h2>
+        <ol class="pmt">
+          {prompts.map((p, i) => (
+            <li>
+              <details open={i === 0}>
+                <summary>
+                  <span class="pmt__no">{p.id}</span>
+                  <span class="pmt__use">{p.use}</span>
+                  <span class="pmt__title">{p.title}</span>
+                  <span class="pmt__meta">{sizing(p)}</span>
+                </summary>
+                <p class="pmt__body">{p.prompt}</p>
+              </details>
+            </li>
+          ))}
+        </ol>
       </section>
     </section>
 
@@ -644,4 +669,47 @@ body::before{
     position: relative;
     z-index: 2;
   }
+
+  /* ---------- 提示词 ---------- */
+  .prompts-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    margin-bottom: 18px;
+  }
+
+  .pmt { margin: 0; padding: 0; list-style: none; }
+
+  .pmt li { border-bottom: 1px solid rgba(212, 255, 0, 0.16); }
+  .pmt li:first-child { border-top: 1px solid rgba(212, 255, 0, 0.16); }
+
+  .pmt summary {
+    display: grid;
+    grid-template-columns: 64px 104px minmax(0, 1fr) 200px;
+    gap: 14px;
+    align-items: baseline;
+    padding: 9px 2px;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .pmt summary::-webkit-details-marker { display: none; }
+  .pmt summary:hover .pmt__title { color: #d4ff00; }
+
+  .pmt__no { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: #d4ff00; }
+  .pmt__use { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; color: var(--dim); }
+  .pmt__title { font-size: 14px; color: var(--txt); }
+  .pmt__meta { font-family: var(--mono); font-size: 10px; color: var(--dim); text-align: right; }
+
+  .pmt__body {
+    margin: 0 0 12px 182px;
+    padding: 11px 13px;
+    background: rgba(0, 0, 0, 0.55);
+    border-left: 2px solid #d4ff00;
+    border-radius: 0 4px 4px 0;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.8;
+    color: #e8f2cf;
+  }
+
 </style>

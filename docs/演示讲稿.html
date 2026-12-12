@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>美学风格分享站 · 演示讲稿</title>
+<style>
+  @page { size: A4; margin: 14mm 14mm 12mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #e9e6dd;
+    font-family: "Source Han Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+    color: #141414;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 10mm auto;
+    padding: 14mm;
+    background: #faf9f6;
+    box-shadow: 0 10px 40px rgba(0,0,0,.18);
+    position: relative;
+  }
+  @media print {
+    body { background: #fff; }
+    /* 打印时整体缩到 88%，保证每页内容不溢出到第三页 */
+    .page { zoom: 0.88; }
+    .page { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; page-break-after: always; }
+    .page:last-child { page-break-after: auto; }
+  }
+
+  /* 页眉 */
+  .head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #141414; padding-bottom: 6px; }
+  .head b { font-family: Georgia, "Source Han Serif SC", serif; font-size: 15px; letter-spacing: .02em; }
+  .head span { font-family: Consolas, monospace; font-size: 9px; letter-spacing: .16em; color: #6b6b6b; }
+
+  h1 { font-family: Georgia, "Source Han Serif SC", serif; font-size: 30px; line-height: 1.1; margin: 14px 0 4px; letter-spacing: -.01em; }
+  .sub { font-size: 11px; color: #6b6b6b; margin: 0 0 16px; }
+
+  h2 { font-family: Consolas, monospace; font-size: 9.5px; letter-spacing: .2em; text-transform: uppercase; color: #b4401f; margin: 16px 0 6px; font-weight: 400; }
+  h3 { font-size: 14px; margin: 10px 0 4px; }
+
+  p, li { font-size: 11.5px; line-height: 1.65; }
+  p { margin: 0 0 7px; }
+  ul, ol { margin: 0 0 8px; padding-left: 17px; }
+  li { margin-bottom: 3px; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+  .card { border-top: 2px solid #141414; padding-top: 7px; }
+  .card .tag { font-family: Consolas, monospace; font-size: 9px; letter-spacing: .18em; color: #b4401f; }
+  .card .big { font-family: Georgia, serif; font-size: 22px; margin: 2px 0 2px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; }
+  th, td { text-align: left; font-size: 10.5px; line-height: 1.5; padding: 4px 6px; border-bottom: 1px solid #ddd9cc; vertical-align: top; }
+  th { font-family: Consolas, monospace; font-size: 9px; letter-spacing: .12em; color: #6b6b6b; font-weight: 400; border-bottom: 1px solid #141414; }
+  td code, p code { font-family: Consolas, monospace; font-size: 10px; background: #f0ede4; padding: 1px 4px; }
+
+  pre {
+    background: #141414;
+    color: #f2efe6;
+    font-family: Consolas, monospace;
+    font-size: 10px;
+    line-height: 1.55;
+    padding: 9px 11px;
+    margin: 6px 0 10px;
+    overflow: hidden;
+  }
+
+  .say {
+    border-left: 3px solid #b4401f;
+    padding: 2px 0 2px 10px;
+    margin: 8px 0;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+  .say b { color: #b4401f; }
+
+  .note { font-size: 10px; color: #6b6b6b; line-height: 1.6; }
+  .foot { position: absolute; bottom: 8mm; left: 14mm; right: 14mm; display: flex; justify-content: space-between; font-family: Consolas, monospace; font-size: 8.5px; color: #8a8578; border-top: 1px solid #ddd9cc; padding-top: 5px; }
+  @media print { .foot { position: fixed; bottom: 0; left: 0; right: 0; } }
+
+  .kbd { font-family: Consolas, monospace; font-size: 10px; border: 1px solid #c9c4b4; border-bottom-width: 2px; border-radius: 3px; padding: 0 4px; }
+  .flow { font-family: Consolas, monospace; font-size: 10px; line-height: 1.9; color: #141414; }
+</style>
+</head>
+<body>
+
+<!-- ==================== 第 1 页 ==================== -->
+<section class="page">
+  <div class="head">
+    <b>美学风格分享站 · 演示讲稿</b>
+    <span>PAGE 01 / 02 — 技术分层</span>
+  </div>
+
+  <h1>HTML / CSS / JS 分别在哪里</h1>
+  <p class="sub">讲清"是什么"→ 再讲"怎么实现"→ 最后给可验证的数字</p>
+
+  <h2>开场 · 三句话（30 秒）</h2>
+  <div class="say">
+    「这是一个把设计风格拆成参数的小站，每种风格一页，给色板、字体、版式规则和例图。」<br />
+    「现在有四种：包豪斯、瑞士国际主义、Y2K、粗野主义。」<br />
+    「<b>每一页的视觉就是它介绍的那种风格</b>——不是同一套模板换配色。」
+  </div>
+
+  <h2>核心数字 · 三列</h2>
+  <div class="cols3">
+    <div class="card">
+      <div class="tag">HTML</div>
+      <div class="big">~1,600 行</div>
+      <p class="note">结构：页头、标题、图片位、表格</p>
+    </div>
+    <div class="card">
+      <div class="tag">CSS</div>
+      <div class="big">~5,000 行</div>
+      <p class="note">占全项目 80%：变量 + 基础 + 四套皮肤</p>
+    </div>
+    <div class="card">
+      <div class="tag">JAVASCRIPT</div>
+      <div class="big">18 行</div>
+      <p class="note">只做一件事：下拉菜单开合</p>
+    </div>
+  </div>
+  <p class="note" style="margin-top:6px">CSS 明细：<code>tokens.css</code> 51 行 + <code>base.css</code> 353 行 + <code>themes.css</code> 1011 行 + 各页面内嵌约 3,581 行。</p>
+
+  <h2>一 · HTML：说清"这里是什么"</h2>
+  <p>标签是<b>语义</b>，不是样式。长什么样由 CSS 决定，但读屏软件和搜索引擎靠标签理解结构。</p>
+<pre>&lt;header class="site-head"&gt;
+  &lt;nav class="nav"&gt;
+    &lt;a href="/styles/"&gt;风格库&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;</pre>
+  <p>文件对应：<code>src/layouts/Base.astro</code>（外壳）、<code>src/pages/*.astro</code>（页面）、<code>src/content/styles/*.md</code>（内容，构建时变成 HTML）。</p>
+
+  <h2>二 · CSS：外观是"规则匹配元素"</h2>
+  <p>三个手法撑起整个站：</p>
+  <ul>
+    <li><b>变量</b>：<code>--accent: #b4401f</code>，改一处全站变。</li>
+    <li><b>属性选择器</b>：<code>[data-visual="y2k"]</code> —— 给 <code>&lt;body&gt;</code> 一个标记，整套皮肤就换掉，这是"四页四种风格"的实现方式。</li>
+    <li><b>Grid</b>：<code>grid-template-columns: 1fr 1fr</code> —— 四宫格、12 栏网格都靠它。</li>
+  </ul>
+  <p class="note">响应式：<code>@media (max-width: 640px)</code> 让四宫格在窄屏变单列。</p>
+
+  <h2>三 · JS：全站只有 18 行</h2>
+<pre>btn.addEventListener('click', (e) =&gt; {
+  e.preventDefault();      // 拦掉跳转
+  e.stopPropagation();
+  setOpen(!drop.classList.contains('is-open'));
+});</pre>
+  <p>原则：<b>JS 只改 class，样式交给 CSS。</b>另外 58 行 TypeScript（<code>sitemap.xml.ts</code>、<code>content.config.ts</code>）在构建时执行，不进浏览器。</p>
+
+  <h2>怎么讲（三句台词）</h2>
+  <div class="say">
+    「HTML 是结构，说的是"这是什么"，不是"长什么样"。」<br />
+    「CSS 是主体，接近 5000 行。四页四种风格靠 <code>data-visual</code> 标记切皮肤，不是写四份网站。」<br />
+    「JS 只有 18 行，只做下拉菜单。<b>关掉 JS 网站照样能看。</b>」
+  </div>
+
+  <h2>现场可验证（比讲十句有用）</h2>
+  <ul>
+    <li>右键「查看网页源代码」：<b>能看到完整文字</b> → 说明 HTML 是构建时生成的，不是 JS 渲染。</li>
+    <li>在源码里搜 <code>addEventListener</code>：<b>只有一处</b> → 说明 JS 极少。</li>
+    <li>把窗口拉窄到手机宽度：四宫格变单列，导航缩小。</li>
+  </ul>
+
+  <div class="foot"><span>美学风格分享站 · 演示讲稿</span><span>01 / 02</span></div>
+</section>
+
+<!-- ==================== 第 2 页 ==================== -->
+<section class="page">
+  <div class="head">
+    <b>美学风格分享站 · 演示讲稿</b>
+    <span>PAGE 02 / 02 — 工作流与部署</span>
+  </div>
+
+  <h1>Git 与自动发布</h1>
+  <p class="sub">讲清"版本快照"→ 再讲"推送即上线"</p>
+
+  <h2>项目真实数据</h2>
+  <div class="cols3">
+    <div class="card">
+      <div class="tag">COMMITS</div>
+      <div class="big">66 次</div>
+      <p class="note">12-07 21:39 → 12-09 10:37</p>
+    </div>
+    <div class="card">
+      <div class="tag">BRANCH</div>
+      <div class="big">main</div>
+      <p class="note">单分支，小项目不需要复杂策略</p>
+    </div>
+    <div class="card">
+      <div class="tag">DEPLOY</div>
+      <div class="big">~1 分钟</div>
+      <p class="note">push 到线上生效</p>
+    </div>
+  </div>
+
+  <h2>一 · Git 是什么</h2>
+  <p><b>给整个文件夹拍快照的机器。</b>Git 装在本机，GitHub 是网上的备份——不是一回事，Git 完全能离线用。</p>
+  <div class="flow">
+    工作区（你改的文件） → 暂存区（git add） → 本地仓库（git commit） → GitHub（git push）
+  </div>
+  <p class="note">为什么要"暂存区"：一次改动里可能混了两件事，<code>git add</code> 让你挑——<b>一次提交只讲一件事</b>。</p>
+
+  <h2>二 · 一条 commit 存了什么</h2>
+  <ul>
+    <li><b>哈希</b>：唯一指纹，如 <code>a3ec451</code></li>
+    <li><b>父提交</b>：指向上一份快照 → 历史是一条单向链</li>
+    <li><b>作者与时间</b></li>
+    <li><b>说明</b>：这次改了什么</li>
+    <li><b>快照</b>：那一刻所有文件的内容（内部去重，很省空间）</li>
+  </ul>
+  <p>所以"回退"不是撤销操作，而是<b>把指针移回之前的快照</b>。</p>
+
+  <h2>三 · 提交说明的类型前缀（低成本高回报）</h2>
+  <table>
+    <tr><th>前缀</th><th>含义</th><th>本项目实例</th></tr>
+    <tr><td><code>feat:</code></td><td>新功能</td><td>Y2K 换用 MiniMax v2 稿</td></tr>
+    <tr><td><code>fix:</code></td><td>修 bug</td><td>下划线不再和红框重合</td></tr>
+    <tr><td><code>design:</code></td><td>纯视觉调整</td><td>导航去方框改红色下划线</td></tr>
+    <tr><td><code>chore:</code></td><td>杂务</td><td>预览服务器脚本入库</td></tr>
+    <tr><td><code>ci:</code> / <code>docs:</code></td><td>部署配置 / 文档</td><td>加 Pages 工作流</td></tr>
+  </table>
+
+  <h2>四 · 推送即发布（演示重点）</h2>
+<pre>本地改代码
+   │  git commit
+   ▼
+git push  ──────►  GitHub 收到提交
+                      │  自动触发 .github/workflows/deploy.yml
+                      ▼
+                 安装依赖 → 构建 → 上传 → 发布
+                      │
+                      ▼
+        https://miles3419.github.io/  更新（约 1 分钟）</pre>
+  <div class="say">
+    「部署不是我去传文件，是 <b>Git 提交触发的</b>。我推一行改动，一分钟线上就变了——构建和发布全在 GitHub 上自动完成。<b>我从来没登录过服务器。</b>」
+  </div>
+
+  <h2>五 · 日常只用 5 条命令</h2>
+  <table>
+    <tr><th>命令</th><th>作用</th></tr>
+    <tr><td><code>git status</code></td><td>我现在改了什么</td></tr>
+    <tr><td><code>git add -A</code></td><td>全部加入暂存区</td></tr>
+    <tr><td><code>git commit -m "fix: …"</code></td><td>存档</td></tr>
+    <tr><td><code>git push</code></td><td>推到 GitHub，同时触发部署</td></tr>
+    <tr><td><code>git log --oneline -10</code></td><td>看最近 10 次提交</td></tr>
+  </table>
+
+  <h2>六 · 两条红线</h2>
+  <ul>
+    <li><b><code>git checkout -- 文件</code> 会撤销该文件的全部未提交改动</b>——不是"撤销上一步"，是"回到上次提交"。先 <code>git status</code> + <code>git diff</code> 再动手。</li>
+    <li><b><code>git push --force</code> 会覆盖远端历史</b>——除非清楚后果，不要用。</li>
+  </ul>
+
+  <h2>七 · 现场可演示的三个动作</h2>
+  <ul>
+    <li>仓库 <code>/commits/main</code>：66 次提交，每次能点开看改了什么</li>
+    <li>点任意一条 commit：显示具体哪几行变了，修 bug 的全过程都在</li>
+    <li>仓库右下 <b>Deployments</b>：每次推送都记一次部署，成功失败可查</li>
+  </ul>
+
+  <h2>八 · 演示前检查清单</h2>
+  <table>
+    <tr><th>检查</th><th>说明</th></tr>
+    <tr><td>用线上地址</td><td><code>https://miles3419.github.io/</code>，别用本地 4321（会随会话断开）</td></tr>
+    <tr><td>网络能开</td><td>国内访问 GitHub Pages 有时需要加速器，提前打开一次确认</td></tr>
+    <tr><td>浏览器缩放 100%</td><td>别开着 125% 演示，会影响四宫格的观感</td></tr>
+  </table>
+
+  <div class="foot"><span>美学风格分享站 · 演示讲稿</span><span>02 / 02</span></div>
+</section>
+
+</body>
+</html>

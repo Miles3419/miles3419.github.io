@@ -21,6 +21,10 @@ const { name, nameEn, tagline, era, origin, fonts, refs, palette, traits } =
 const [y1, y2] = era.split(/[–—-]/).map((s) => s.trim());
 const headShort = y1.slice(0, 2);
 const tailShort = y2.slice(-2);
+import { promptsFor, sizing } from '../../lib/prompts';
+
+const prompts = promptsFor('bauhaus');
+
 ---
 
 <div class="bh">
@@ -125,6 +129,25 @@ const tailShort = y2.slice(-2);
     </section>
 
 
+
+    <section class="block prompts">
+      <h2 class="block__head"><span class="sq" style="background:var(--blue);"></span><span class="cn">提示词</span><span class="en">Prompts</span></h2>
+      <ol class="pmt">
+        {prompts.map((p, i) => (
+          <li>
+            <details open={i === 0}>
+              <summary>
+                <span class="pmt__no">{p.id}</span>
+                <span class="pmt__use">{p.use}</span>
+                <span class="pmt__title">{p.title}</span>
+                <span class="pmt__meta">{sizing(p)}</span>
+              </summary>
+              <p class="pmt__body">{p.prompt}</p>
+            </details>
+          </li>
+        ))}
+      </ol>
+    </section>
 
     <div class="ticker">
       <div class="ticker__marks"><span class="r"></span><span class="y"></span><span class="b"></span></div>
@@ -715,4 +738,42 @@ const tailShort = y2.slice(-2);
   }
 
   .plates { margin-bottom: 18px; }
+
+  /* ---------- 提示词 ---------- */
+  .prompts { margin-bottom: 0; }
+
+  .pmt { margin: 0; padding: 0; list-style: none; }
+
+  .pmt li { border-bottom: 1px solid var(--rule); }
+
+  .pmt summary {
+    display: grid;
+    grid-template-columns: 62px 104px minmax(0, 1fr) 190px;
+    gap: 12px;
+    align-items: baseline;
+    padding: 9px 12px;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .pmt summary::-webkit-details-marker { display: none; }
+  .pmt summary:hover { background: rgba(0, 0, 0, 0.035); }
+  .pmt summary:hover .pmt__title { color: var(--red); }
+
+  .pmt__no { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; color: var(--red); }
+  .pmt__use { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; color: #6b645c; }
+  .pmt__title { font-size: 14px; }
+  .pmt__meta { font-family: var(--mono); font-size: 10px; color: #6b645c; text-align: right; }
+
+  .pmt__body {
+    margin: 0 12px 12px 12px;
+    padding: 10px 12px;
+    background: #efece4;
+    border-left: 3px solid var(--blue);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.75;
+    color: #33302a;
+  }
+
 </style>

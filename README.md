@@ -250,3 +250,18 @@ Cloudflare 的 `pages.dev` 在这台机器上被加速器（Steam++/Watt Toolkit
 
 工作流文件：`.github/workflows/deploy.yml`
 站点域名：`astro.config.mjs` 里的 `site`，或仓库 Settings → Variables 里加 `SITE_URL` 覆盖。
+
+---
+
+## 提示词（MOSS-Image）
+
+四个风格页底部各有一个「提示词」区块，内容来自：
+
+- `src/data/moss-prompts.json`（原始文件：`D:\minimax工作区\MOSS-Image_提示词库.json`）
+- `src/lib/prompts.ts` 按 `visual` 取对应风格的条目并生成参数摘要
+
+每条提示词用原生 `<details>` 折叠：标题行显示 `编号 / 用途 / 标题 / 尺寸·steps·CFG`，
+点开显示英文提示词全文。**不需要 JS**，第一条默认展开。
+
+要更新提示词：替换 `src/data/moss-prompts.json` 后重新推送即可——
+`style` 字段的值必须仍是 `Y2K` / `Brutalism` / `Swiss International Style` / `Bauhaus`。

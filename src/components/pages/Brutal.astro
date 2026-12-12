@@ -37,6 +37,10 @@ const {
 
 const no = String(index + 1).padStart(2, '0');
 const sheet = `SHEET ${no}`;
+import { promptsFor, sizing } from '../../lib/prompts';
+
+const prompts = promptsFor('brutal');
+
 ---
 
 <div class="brut">
@@ -153,6 +157,29 @@ const sheet = `SHEET ${no}`;
         </div>
       </section>
     </div>
+    <section class="module prompts">
+      <h2 class="module__head">
+        <span class="idx">05</span><span class="cn">提示词</span><span class="idx">PROMPTS</span>
+      </h2>
+      <div class="module__body">
+        <ol class="pmt">
+          {prompts.map((p, i) => (
+            <li>
+              <details open={i === 0}>
+                <summary>
+                  <span class="pmt__no">{p.id}</span>
+                  <span class="pmt__use">{p.use}</span>
+                  <span class="pmt__title">{p.title}</span>
+                  <span class="pmt__meta">{sizing(p)}</span>
+                </summary>
+                <p class="pmt__body">{p.prompt}</p>
+              </details>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
     <div class="marquee">
       <div class="marquee__track">
         <span>&lt;&lt;&lt; {name} / {nameEn.toUpperCase()} / 内部数据表 / {sheet} / {era} / {origin} &gt;&gt;&gt;</span>
@@ -1094,4 +1121,41 @@ const sheet = `SHEET ${no}`;
     .mix2 { grid-template-columns: 1fr; }
     .mix2 .notes { column-count: 1; }
   }
+
+  /* ---------- 提示词 ---------- */
+  .module.prompts { margin-top: 14px; }
+
+  .pmt { margin: 0; padding: 0; list-style: none; }
+
+  .pmt li { border-bottom: 1px solid var(--hair); }
+
+  .pmt summary {
+    display: grid;
+    grid-template-columns: 66px 110px minmax(0, 1fr) 200px;
+    gap: 14px;
+    align-items: baseline;
+    padding: 8px 0;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .pmt summary::-webkit-details-marker { display: none; }
+  .pmt summary:hover .pmt__title { color: var(--accent); }
+
+  .pmt__no { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--accent); font-weight: 700; }
+  .pmt__use { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; color: var(--ink-dim); }
+  .pmt__title { font-size: 14px; color: var(--ink); }
+  .pmt__meta { font-family: var(--mono); font-size: 10px; color: var(--ink-dim); text-align: right; }
+
+  .pmt__body {
+    margin: 0 0 12px 190px;
+    padding: 10px 12px;
+    background: #0d0d0d;
+    border-left: 3px solid var(--accent);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.8;
+    color: #d9d6cf;
+  }
+
 </style>

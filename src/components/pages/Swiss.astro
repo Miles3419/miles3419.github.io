@@ -23,6 +23,10 @@ const { name, nameEn, tagline, era, origin, fonts, refs, palette, traits, index,
 
 const no = String(index + 1).padStart(2, '0');
 const sheet = `SHEET ${no} / ${String(total).padStart(2, '0')}`;
+import { promptsFor, sizing } from '../../lib/prompts';
+
+const prompts = promptsFor('swiss');
+
 ---
 
 <div class="sw">
@@ -109,6 +113,27 @@ const sheet = `SHEET ${no} / ${String(total).padStart(2, '0')}`;
       <section class="mod notes">
         <h2 class="mod__head"><span class="cn">简介</span><span class="en">Notes</span></h2>
         <div class="notes__body"><slot /></div>
+      </section>
+    </div>
+
+    <div class="row">
+      <section class="mod prompts">
+        <h2 class="mod__head"><span class="cn">提示词</span><span class="en">Prompts</span></h2>
+        <ol class="pmt">
+          {prompts.map((p, i) => (
+            <li>
+              <details open={i === 0}>
+                <summary>
+                  <span class="pmt__no">{p.id}</span>
+                  <span class="pmt__use">{p.use}</span>
+                  <span class="pmt__title">{p.title}</span>
+                  <span class="pmt__meta">{sizing(p)}</span>
+                </summary>
+                <p class="pmt__body">{p.prompt}</p>
+              </details>
+            </li>
+          ))}
+        </ol>
       </section>
     </div>
 
@@ -580,4 +605,41 @@ const sheet = `SHEET ${no} / ${String(total).padStart(2, '0')}`;
     .pal__nm { font-size: 10.5px; }
     .ticker__next { display: none; }
   }
+
+  /* ---------- 提示词 ---------- */
+  .prompts { grid-column: 1 / 13; }
+
+  .pmt { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+
+  .pmt li { border-bottom: 1px solid var(--line); }
+
+  .pmt summary {
+    display: grid;
+    grid-template-columns: 58px 96px minmax(0, 1fr) 200px;
+    gap: 14px;
+    align-items: baseline;
+    padding: 9px 0;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .pmt summary::-webkit-details-marker { display: none; }
+  .pmt summary:hover .pmt__title { color: var(--red); }
+
+  .pmt__no { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; color: var(--red); }
+  .pmt__use { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; color: var(--grey); }
+  .pmt__title { font-size: 14px; letter-spacing: 0.01em; }
+  .pmt__meta { font-family: var(--mono); font-size: 10px; color: var(--grey); text-align: right; }
+
+  .pmt__body {
+    margin: 0 0 12px 168px;
+    padding: 10px 12px;
+    background: var(--light);
+    border-left: 2px solid var(--red);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.75;
+    color: #33302a;
+  }
+
 </style>
