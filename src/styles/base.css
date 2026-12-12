@@ -353,3 +353,24 @@ body {
 .nav .nav__dropbtn {
   padding-bottom: 6px;
 }
+/* ---------- 下拉菜单：行距放松，当前项改用"红字+左侧竖条"，不用下划线 ---------- */
+.nav__panel li a {
+  padding: 11px 10px;
+  line-height: 1.5;
+  gap: 12px;
+}
+
+.nav__panel li + li {
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.nav__panel li a.is-on {
+  text-decoration: none;
+  font-weight: 700;
+  color: var(--accent) !important;
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.nav__all {
+  padding: 12px 10px 8px;
+}
