@@ -1158,4 +1158,62 @@ const prompts = promptsFor('brutal');
     color: #d9d6cf;
   }
 
+
+  /* 窄屏：提示词行改成竖排——固定列宽在手机上会把版心撑破 */
+  @media (max-width: 720px) {
+    .pmt summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 10px;
+      padding: 10px 2px;
+    }
+
+    .pmt__no,
+    .pmt__use { flex: 0 0 auto; }
+
+    .pmt__title {
+      flex: 1 1 100%;
+      font-size: 14px;
+      margin-top: 2px;
+    }
+
+    .pmt__meta {
+      flex: 1 1 100%;
+      text-align: left;
+      margin-top: 2px;
+    }
+
+    .pmt__body {
+      margin-left: 0;
+      margin-right: 0;
+      font-size: 11px;
+    }
+  }
+
+  /* 窄屏兜底：提示词区块里的长英文必须换行，且任何一层都不能超出版心 */
+  @media (max-width: 720px) {
+    .pmt,
+    .pmt li,
+    .pmt details,
+    .pmt summary,
+    .pmt__body {
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .pmt__body {
+      margin: 0 0 12px 0 !important;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      white-space: normal;
+    }
+
+    .pmt__title,
+    .pmt__meta {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+  }
 </style>
