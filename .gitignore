@@ -7,3 +7,7 @@ _shot-*.png
 _*.png
 *.tmpdir/
 
+
+# MOSS 生成的原图太大（单张 1-3MB），只入库网页尺寸版本
+public/img/gen/*.png
+
