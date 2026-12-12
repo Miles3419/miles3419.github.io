@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import Y2k from '../../components/pages/Y2k.astro';
+import { loadStyle } from '../../lib/style-page';
+
+const { data, index, total, nextId, Content } = await loadStyle('y2k');
+const { name, nameEn, era, origin, tagline, palette, fonts, traits, refs, visual } = data;
+---
+
+<Base title={`${name} · 美学风格分享站`} description={tagline} visual={visual}>
+  <Y2k
+    name={name}
+    nameEn={nameEn}
+    tagline={tagline}
+    era={era}
+    origin={origin}
+    fonts={fonts}
+    refs={refs}
+    palette={palette}
+    traits={traits}
+    index={index}
+    total={total}
+    nextHref={`/styles/${nextId}/`}
+  >
+    <Content />
+  </Y2k>
+</Base>

@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import Brutal from '../../components/pages/Brutal.astro';
+import { loadStyle } from '../../lib/style-page';
+
+const { data, index, total, nextId, Content } = await loadStyle('brutalism');
+const { name, nameEn, era, origin, tagline, palette, fonts, traits, refs, visual } = data;
+---
+
+<Base title={`${name} · 美学风格分享站`} description={tagline} visual={visual}>
+  <Brutal
+    name={name}
+    nameEn={nameEn}
+    tagline={tagline}
+    era={era}
+    origin={origin}
+    fonts={fonts}
+    refs={refs}
+    palette={palette}
+    traits={traits}
+    index={index}
+    total={total}
+    nextHref={`/styles/${nextId}/`}
+  >
+    <Content />
+  </Brutal>
+</Base>

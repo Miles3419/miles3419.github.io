@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import Bauhaus from '../../components/pages/Bauhaus.astro';
+import { loadStyle } from '../../lib/style-page';
+
+const { data, index, total, nextId, Content } = await loadStyle('bauhaus');
+const { name, nameEn, era, origin, tagline, palette, fonts, traits, refs, visual } = data;
+---
+
+<Base title={`${name} · 美学风格分享站`} description={tagline} visual={visual}>
+  <Bauhaus
+    name={name}
+    nameEn={nameEn}
+    tagline={tagline}
+    era={era}
+    origin={origin}
+    fonts={fonts}
+    refs={refs}
+    palette={palette}
+    traits={traits}
+    index={index}
+    total={total}
+    nextHref={`/styles/${nextId}/`}
+  >
+    <Content />
+  </Bauhaus>
+</Base>
