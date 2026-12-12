@@ -265,3 +265,37 @@ Cloudflare 的 `pages.dev` 在这台机器上被加速器（Steam++/Watt Toolkit
 
 要更新提示词：替换 `src/data/moss-prompts.json` 后重新推送即可——
 `style` 字段的值必须仍是 `Y2K` / `Brutalism` / `Swiss International Style` / `Bauhaus`。
+
+---
+
+## 国内访问优化
+
+### 已做：图片压到实际显示尺寸
+
+海报统一压到 **640px 宽 / q80**（页面里实际只显示 250–320px，2 倍屏够用）。
+
+| 页面 | 改前 | 改后 |
+|---|---|---|
+| 粗野 | 639 KB | 473 KB |
+| 包豪斯 | 504 KB | 319 KB |
+| 瑞士 | 462 KB | 255 KB |
+| Y2K | 685 KB | 333 KB |
+| **合计** | **2291 KB** | **1381 KB（-40%）** |
+
+### 待做：Gitee Pages 国内镜像（解决跨境延迟）
+
+实测：GitHub Pages 的 HTML 500–800 ms 尚可，但**一张 84 KB 的图片要 4 秒**——
+瓶颈是到 Fastly 节点的跨境链路，压图片治不了根。
+
+步骤：
+
+1. gitee.com 注册并**实名认证**（个人中心 → 实名认证）
+2. 新建**公开**仓库，例如 `aesthetic-site`
+3. 改 `scripts/deploy-gitee.ps1` 开头的 `$GiteeRepo` 为你的仓库地址
+4. 运行 `pwsh -File scripts/deploy-gitee.ps1`
+5. Gitee 仓库 → 服务 → **Gitee Pages** → 分支选 `pages` → 启动
+
+地址形如 `https://用户名.gitee.io/aesthetic-site/`。
+
+> 脚本已处理一个坑：Gitee Pages 会忽略 `_` 开头的目录，而 Astro 的资源目录叫 `_astro`，
+> 脚本会把它改名成 `assets` 并同步改写 HTML 里的引用路径。
