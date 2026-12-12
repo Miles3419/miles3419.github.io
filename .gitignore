@@ -11,3 +11,7 @@ _*.png
 # MOSS 生成的原图太大（单张 1-3MB），只入库网页尺寸版本
 public/img/gen/*.png
 
+
+# 本地素材（生成图原图），不进站点也不进仓库
+local-assets/
+
